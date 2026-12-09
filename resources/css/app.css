@@ -19,13 +19,19 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/*
+ * Canvas color before the app mounts (no flash on load). Harbor tokens take
+ * over once MUI's CssBaseline renders — keep in sync with
+ * resources/js/theme/harbor.ts (`canvas` in each scheme).
+ */
 html {
-    /* Harbor canvas — keep in sync with resources/js/theme/harbor.ts */
-    background: oklch(88% 0.011 245);
+    background: oklch(21.5% 0.017 255);
+    color-scheme: dark;
 }
 
-* {
-    scrollbar-color: oklch(70% 0.02 250) transparent;
+html[data-color-scheme="light"] {
+    background: oklch(88% 0.011 245);
+    color-scheme: light;
 }
 
 @media (prefers-reduced-motion: reduce) {

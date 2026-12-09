@@ -104,7 +104,7 @@ Timestamps are ISO 8601 in UTC. `due_date` is `YYYY-MM-DD`. Most models serializ
 
 | Method | Path                       | Ability | Role / notes                                                                                                                                              |
 | ------ | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/me`                      | —       | Returns `id, name, email, avatar_url, theme_preference, is_bot, created_at`.                                                                              |
+| GET    | `/me`                      | —       | Returns `id, name, email, avatar_url, theme_preference, is_bot, created_at` (`theme_preference`: `dark` (default), `light` or `system`).                                                                              |
 | GET    | `/me/tasks`                | —       | Tasks assigned to you. Query: `status` = `open` (default), `completed`, `all`; `per_page` 1–100 (default 50). Sorted by due date, then newest. Paginated. |
 | GET    | `/tokens`                  | —       | Your tokens: `id, name, abilities, last_used_at, created_at`.                                                                                             |
 | POST   | `/tokens`                  | —       | Body: `name` (required), `abilities` (array of `read`, `write`, `manage`; at most the calling token's abilities). Returns `plain_text_token` once.        |

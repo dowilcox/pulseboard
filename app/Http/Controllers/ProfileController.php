@@ -87,9 +87,18 @@ class ProfileController extends Controller
             'board_order.*.*' => ['string', 'uuid'],
             'starred_boards' => ['sometimes', 'nullable', 'array', 'max:100'],
             'starred_boards.*' => ['string', 'uuid'],
+            'theme_preference' => ['sometimes', 'in:light,dark,system'],
         ]);
 
         $user = $request->user();
+
+        // The color mode lives in its own column (the blade boot script reads
+        // it before first paint), not in the ui_preferences JSON.
+        if (array_key_exists('theme_preference', $validated)) {
+            $user->theme_preference = $validated['theme_preference'];
+            unset($validated['theme_preference']);
+        }
+
         $prefs = $user->ui_preferences ?? [];
 
         // Starred boards replace the whole list (the client sends the full,

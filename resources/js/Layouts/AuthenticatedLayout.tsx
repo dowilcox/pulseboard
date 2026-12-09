@@ -2,6 +2,7 @@ import { usePage, router } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
 import {
     type PropsWithChildren,
+    type ReactNode,
     useCallback,
     useEffect,
     useLayoutEffect,
@@ -31,6 +32,11 @@ import LogoutIcon from "@mui/icons-material/Logout";
 import MenuIcon from "@mui/icons-material/Menu";
 import KeyboardIcon from "@mui/icons-material/KeyboardOutlined";
 import PersonIcon from "@mui/icons-material/Person";
+import CheckIcon from "@mui/icons-material/Check";
+import DarkModeIcon from "@mui/icons-material/DarkModeOutlined";
+import LightModeIcon from "@mui/icons-material/LightModeOutlined";
+import SettingsBrightnessIcon from "@mui/icons-material/SettingsBrightnessOutlined";
+import ListSubheader from "@mui/material/ListSubheader";
 import ConnectionStatus from "@/Components/Layout/ConnectionStatus";
 import NotificationBell from "@/Components/Layout/NotificationBell";
 import QuickSwitcher from "@/Components/Layout/QuickSwitcher";
@@ -40,7 +46,9 @@ import {
     KeyboardShortcutsProvider,
     useKeyboardShortcuts,
 } from "@/Contexts/KeyboardShortcutsContext";
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
+import { useColorMode } from "@/theme/useColorMode";
+import type { ColorMode } from "@/types";
 import { SnackbarProvider } from "@/Contexts/SnackbarContext";
 import { WebSocketProvider, useWebSocket } from "@/Contexts/WebSocketContext";
 import { pushRecentBoard } from "@/utils/recentBoards";
@@ -77,6 +85,20 @@ interface AuthenticatedLayoutProps {
  * and reconnecting on every page visit. Per-page header content is portalled
  * in via the <LayoutHeader> component rather than passed as a prop.
  */
+const COLOR_MODE_OPTIONS: {
+    value: ColorMode;
+    label: string;
+    icon: ReactNode;
+}[] = [
+    { value: "dark", label: "Dark", icon: <DarkModeIcon fontSize="small" /> },
+    { value: "light", label: "Light", icon: <LightModeIcon fontSize="small" /> },
+    {
+        value: "system",
+        label: "System",
+        icon: <SettingsBrightnessIcon fontSize="small" />,
+    },
+];
+
 export default function AuthenticatedLayout(
     props: PropsWithChildren<AuthenticatedLayoutProps>,
 ) {
@@ -193,6 +215,8 @@ function AuthenticatedLayoutInner({
     const handleMenuClose = () => {
         setAnchorEl(null);
     };
+
+    const { mode: colorMode, setColorMode } = useColorMode();
 
     const handleLogout = () => {
         handleMenuClose();
@@ -412,7 +436,7 @@ function AuthenticatedLayoutInner({
                                         bgcolor: harborAvatarColor(user.name),
                                         color: "#ffffff",
                                         fontWeight: 800,
-                                        boxShadow: `0 0 0 2px ${harborHex.canvas}`,
+                                        boxShadow: `0 0 0 2px ${harbor.canvas}`,
                                     }}
                                 >
                                     {nameInitials(user.name)}
@@ -422,6 +446,9 @@ function AuthenticatedLayoutInner({
 
                         <Menu
                             id="user-menu"
+                            // Focus the first item on open, not the checked
+                            // theme option.
+                            variant="menu"
                             anchorEl={anchorEl}
                             open={menuOpen}
                             onClose={handleMenuClose}
@@ -461,6 +488,49 @@ function AuthenticatedLayoutInner({
                                 </ListItemIcon>
                                 <ListItemText>Keyboard shortcuts</ListItemText>
                             </MenuItem>
+                            <Divider />
+                            <ListSubheader
+                                id="color-mode-heading"
+                                // A label for the radio items, not a menu
+                                // item itself.
+                                role="presentation"
+                                disableSticky
+                                sx={{
+                                    lineHeight: "32px",
+                                    bgcolor: "transparent",
+                                    color: harbor.sub,
+                                    fontSize: "0.6875rem",
+                                    fontWeight: 700,
+                                    letterSpacing: "0.06em",
+                                    textTransform: "uppercase",
+                                }}
+                            >
+                                Theme
+                            </ListSubheader>
+                            {COLOR_MODE_OPTIONS.map((option) => {
+                                const checked = colorMode === option.value;
+                                return (
+                                    <MenuItem
+                                        key={option.value}
+                                        role="menuitemradio"
+                                        aria-checked={checked}
+                                        aria-describedby="color-mode-heading"
+                                        selected={checked}
+                                        onClick={() =>
+                                            setColorMode(option.value)
+                                        }
+                                    >
+                                        <ListItemIcon>{option.icon}</ListItemIcon>
+                                        <ListItemText>{option.label}</ListItemText>
+                                        {checked && (
+                                            <CheckIcon
+                                                fontSize="small"
+                                                sx={{ ml: 2, color: harbor.accent }}
+                                            />
+                                        )}
+                                    </MenuItem>
+                                );
+                            })}
                             <Divider />
                             <MenuItem onClick={handleLogout}>
                                 <ListItemIcon>

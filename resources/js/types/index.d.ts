@@ -21,6 +21,9 @@ export interface UiPreferences {
     starred_boards?: string[];
 }
 
+/** Saved color mode; "system" follows the OS setting. */
+export type ColorMode = "light" | "dark" | "system";
+
 export interface User {
     id: string;
     name: string;
@@ -31,7 +34,7 @@ export interface User {
     is_bot: boolean;
     created_by_team_id?: string;
     created_by_team?: Pick<Team, "id" | "name">;
-    theme_preference: "dark";
+    theme_preference: ColorMode;
     email_notification_prefs?: NotificationPreferences;
     ui_preferences?: UiPreferences;
     deactivated_at?: string;

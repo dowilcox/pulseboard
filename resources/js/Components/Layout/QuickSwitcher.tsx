@@ -5,7 +5,7 @@ import Box from "@mui/material/Box";
 import ButtonBase from "@mui/material/ButtonBase";
 import Dialog from "@mui/material/Dialog";
 import IconButton from "@mui/material/IconButton";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import { useShortcuts } from "@/Contexts/KeyboardShortcutsContext";
 import { isApplePlatform, shortcutHint } from "@/utils/quickSwitcher";
 import QuickSwitcherPanel from "./QuickSwitcherPanel";
@@ -69,7 +69,7 @@ export default function QuickSwitcher() {
                     pl: 1.25,
                     pr: 0.75,
                     bgcolor: harbor.card,
-                    border: `1px solid ${harborHex.inputBorder}`,
+                    border: `1px solid ${harbor.inputBorder}`,
                     borderRadius: `${harbor.radius.control}px`,
                     color: harbor.sub,
                     fontFamily: "inherit",

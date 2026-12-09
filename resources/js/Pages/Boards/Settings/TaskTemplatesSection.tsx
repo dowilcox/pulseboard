@@ -208,11 +208,15 @@ export default function TaskTemplatesSection({
                                             )}
                                             size="small"
                                             sx={{
-                                                bgcolor:
+                                                bgcolor: "transparent",
+                                                border: "1.5px solid",
+                                                borderColor:
                                                     PRIORITY_COLORS[
                                                         template.priority
                                                     ],
-                                                color: "#fff",
+                                                color: PRIORITY_COLORS[
+                                                    template.priority
+                                                ],
                                                 fontWeight: 500,
                                                 fontSize: "0.7rem",
                                                 height: 22,

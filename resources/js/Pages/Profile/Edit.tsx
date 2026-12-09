@@ -8,6 +8,7 @@ import Paper from "@mui/material/Paper";
 import type { ReactElement } from "react";
 
 import ApiTokensSection from "./Partials/ApiTokensSection";
+import AppearanceForm from "./Partials/AppearanceForm";
 import AuthProviderInfo from "./Partials/AuthProviderInfo";
 import DeleteUserForm from "./Partials/DeleteUserForm";
 import NotificationPreferencesForm from "./Partials/NotificationPreferencesForm";
@@ -48,6 +49,10 @@ export default function Edit({
                         mustVerifyEmail={mustVerifyEmail}
                         status={status}
                     />
+                </Paper>
+
+                <Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 } }}>
+                    <AppearanceForm />
                 </Paper>
 
                 <Paper variant="outlined" sx={{ p: { xs: 3, sm: 4 } }}>

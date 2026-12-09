@@ -2,7 +2,7 @@ import ColorSwatchPicker from "@/Components/Common/ColorSwatchPicker";
 import ConfirmDialog from "@/Components/Common/ConfirmDialog";
 import { LABEL_COLORS } from "@/constants/labelColors";
 import type { Label, Team } from "@/types";
-import { getContrastText } from "@/utils/colorContrast";
+import { colorTint } from "@/utils/colorTint";
 import { router, useForm } from "@inertiajs/react";
 import AddIcon from "@mui/icons-material/Add";
 import CloseIcon from "@mui/icons-material/Close";
@@ -37,8 +37,8 @@ function LabelPreview({ name, color }: { name: string; color: string }) {
             size="small"
             sx={{
                 fontWeight: 600,
-                bgcolor: color,
-                color: getContrastText(color),
+                bgcolor: colorTint(color).bg,
+                color: colorTint(color).fg,
                 maxWidth: "100%",
             }}
         />

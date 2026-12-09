@@ -4,7 +4,7 @@ import Typography from "@mui/material/Typography";
 import ViewModuleOutlinedIcon from "@mui/icons-material/ViewModuleOutlined";
 import { useCallback, useRef, useState } from "react";
 import type { Board, Team } from "@/types";
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import { nameInitials } from "@/utils/sidebarNav";
 
 // Harbor: the sidebar sits directly on the canvas — active items become
@@ -13,7 +13,7 @@ export const SIDEBAR_BG = harbor.canvas;
 export const SIDEBAR_TEXT = harbor.ink;
 export const SIDEBAR_MUTED = harbor.faint;
 export const SIDEBAR_SELECTED = harbor.card;
-export const SIDEBAR_HOVER = "rgba(34, 41, 53, 0.05)";
+export const SIDEBAR_HOVER = harbor.hover;
 export const SIDEBAR_DIVIDER = harbor.chromeDivider;
 
 /**
@@ -21,12 +21,12 @@ export const SIDEBAR_DIVIDER = harbor.chromeDivider;
  * AuthenticatedLayout so the sidebar's logo header can match it.
  */
 export const APP_BAR_HEIGHT_VAR = "--pb-app-bar-height";
-export const SIDEBAR_STAR = harborHex.secondary;
+export const SIDEBAR_STAR = harbor.star;
 
 /** Focus ring drawn inside the element so the drawer edge can't clip it. */
 export const INSET_FOCUS = {
     "&:focus-visible, &.Mui-focusVisible": {
-        outline: `2px solid ${harborHex.accent}`,
+        outline: `2px solid ${harbor.accent}`,
         outlineOffset: -2,
     },
 } as const;

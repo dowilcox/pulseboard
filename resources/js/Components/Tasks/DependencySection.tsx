@@ -1,4 +1,4 @@
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { Board, Task, TaskSummary } from "@/types";
 import { router } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
@@ -26,7 +26,7 @@ type Tone = "warning" | "info";
 
 const toneColors: Record<Tone, { fg: string; border: string }> = {
     warning: { fg: harbor.dueSoon.fg, border: harbor.dueSoon.fg },
-    info: { fg: harborHex.accent, border: harborHex.accent },
+    info: { fg: harbor.accent, border: harbor.accent },
 };
 
 function taskLabel(t: Pick<TaskSummary, "task_number" | "title">): string {
@@ -251,7 +251,7 @@ export default function DependencySection({
                         onClick={() => setAdding(true)}
                         aria-label={`Add ${label.toLowerCase()} task`}
                         sx={{
-                            color: harborHex.accent,
+                            color: harbor.accent,
                             fontSize: 11.5,
                             fontWeight: 700,
                             minWidth: 0,

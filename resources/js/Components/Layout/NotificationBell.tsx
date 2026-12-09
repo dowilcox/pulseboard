@@ -142,7 +142,7 @@ export default function NotificationBell() {
                     sx={{
                         "& .MuiBadge-badge": {
                             bgcolor: harbor.dueSoon.fg,
-                            color: "#ffffff",
+                            color: harbor.dueSoon.bg,
                             fontSize: "11px",
                             fontWeight: 700,
                             lineHeight: 1,

@@ -38,7 +38,7 @@ import {
     verticalListSortingStrategy,
 } from "@dnd-kit/sortable";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import RouterLink from "@/Components/Common/RouterLink";
 import AddIcon from "@mui/icons-material/Add";
 import ChevronLeftIcon from "@mui/icons-material/ChevronLeft";
@@ -84,8 +84,8 @@ function groupTasksByColumn(
     return map;
 }
 
-// Indigo accent (harborHex.accent) at low alpha for drop-target highlights
-const KANBAN_DROP_HIGHLIGHT = "rgba(57, 89, 166, 0.12)";
+// Accent-tinted selection overlay for drop-target highlights
+const KANBAN_DROP_HIGHLIGHT = harbor.selected;
 
 const WIP_PILL_COLORS: Record<WipStatus, { fg: string; bg: string }> = {
     under: { fg: harbor.sub, bg: harbor.countBg },
@@ -907,7 +907,7 @@ export default function KanbanView({
                         overscrollBehaviorX: "contain",
                         scrollPaddingInline: { xs: "16px", lg: "32px" },
                         scrollbarWidth: "thin",
-                        scrollbarColor: `${harborHex.faint} transparent`,
+                        scrollbarColor: `${harbor.faint} transparent`,
                     }}
                 >
                     {columns.map((column) => {
@@ -1263,7 +1263,7 @@ export default function KanbanView({
                         sx={{
                             opacity: 0.95,
                             transform: "rotate(2deg)",
-                            filter: "drop-shadow(0 10px 18px rgba(34, 41, 53, 0.18))",
+                            filter: `drop-shadow(${harbor.dragShadow})`,
                         }}
                     >
                         <TaskCard task={activeTask} />

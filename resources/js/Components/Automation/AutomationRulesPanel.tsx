@@ -813,15 +813,20 @@ export default function AutomationRulesPanel({
                                         }}
                                     />
                                     <Box
-                                        sx={{
-                                            flex: 1,
-                                            minWidth: 0,
-                                            opacity: rule.is_active ? 1 : 0.65,
-                                        }}
+                                        sx={{ flex: 1, minWidth: 0 }}
                                     >
+                                        {/* Disabled rules are muted with the
+                                            secondary text color and an "Off"
+                                            tag — not opacity, which would drop
+                                            the text below 4.5:1. */}
                                         <Typography
                                             variant="body2"
                                             fontWeight={500}
+                                            color={
+                                                rule.is_active
+                                                    ? "text.primary"
+                                                    : "text.secondary"
+                                            }
                                         >
                                             {rule.name}
                                             {!rule.is_active && (

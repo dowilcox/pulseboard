@@ -1,4 +1,4 @@
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import type { Task } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
@@ -243,7 +243,7 @@ export default function SubtaskList({
                         mt: 0.5,
                         px: 0.5,
                         minWidth: 0,
-                        color: harborHex.accent,
+                        color: harbor.accent,
                         fontSize: 12.5,
                         fontWeight: 700,
                         "&:hover": {

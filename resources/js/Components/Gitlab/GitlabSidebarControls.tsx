@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { GitlabProject, Task } from "@/types";
 import axios from "axios";
 import { router } from "@inertiajs/react";
@@ -28,10 +28,10 @@ const outlineButtonSx = {
     borderRadius: "10px",
     fontSize: 13,
     fontWeight: 700,
-    color: harborHex.accent,
-    boxShadow: `inset 0 0 0 1.5px ${harborHex.accent}`,
+    color: harbor.accent,
+    boxShadow: `inset 0 0 0 1.5px ${harbor.accent}`,
     transition: "background-color 150ms ease-out",
-    "&:hover": { bgcolor: "rgba(57, 89, 166, 0.08)" },
+    "&:hover": { bgcolor: harbor.selected },
     "&.Mui-disabled": {
         color: harbor.faint,
         boxShadow: `inset 0 0 0 1.5px ${harbor.track}`,

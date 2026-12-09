@@ -1,5 +1,5 @@
 import ConfirmDialog from "@/Components/Common/ConfirmDialog";
-import { harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import type { Team, User, UserWithTeamPivot } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import PersonAddIcon from "@mui/icons-material/PersonAdd";
@@ -392,8 +392,8 @@ export default function MembersSection({
                                         label="Deactivated"
                                         size="small"
                                         sx={{
-                                            bgcolor: harborHex.countBg,
-                                            color: harborHex.ink,
+                                            bgcolor: harbor.countBg,
+                                            color: harbor.ink,
                                         }}
                                     />
                                 </Box>

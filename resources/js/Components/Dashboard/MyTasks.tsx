@@ -1,5 +1,6 @@
+import PriorityIndicator from "@/Components/Tasks/PriorityIndicator";
 import { harbor } from "@/theme/harbor";
-import { getContrastText } from "@/utils/colorContrast";
+import { colorTint } from "@/utils/colorTint";
 import { getGitlabPrefix } from "@/utils/gitlabPrefix";
 import { Link } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
@@ -24,13 +25,6 @@ import type { DashboardTask } from "./types";
 
 const INITIAL_VISIBLE = 10;
 
-const PRIORITY_LABELS: Record<DashboardTask["priority"], string> = {
-    urgent: "Urgent",
-    high: "High",
-    medium: "Medium",
-    low: "Low",
-    none: "No priority",
-};
 const MAX_LABELS = 2;
 
 /** Rows switch from stacked to columns when the card is wide enough. */
@@ -54,8 +48,8 @@ function LabelChips({ task }: { task: DashboardTask }) {
                         maxWidth: "100%",
                         fontSize: 11,
                         fontWeight: 700,
-                        bgcolor: label.color,
-                        color: getContrastText(label.color),
+                        bgcolor: colorTint(label.color).bg,
+                        color: colorTint(label.color).fg,
                     }}
                 />
             ))}
@@ -85,7 +79,6 @@ function TaskRow({ task }: { task: DashboardTask }) {
     const prefix = getGitlabPrefix(task);
     const pill = task.column ? harbor.status[statusKey(task.column)] : null;
     const due = task.due_date ? describeDueDate(task.due_date) : null;
-    const highPriority = task.priority === "high" || task.priority === "urgent";
     const boardHref =
         task.board?.team && task.board
             ? route("teams.boards.show", [
@@ -237,34 +230,26 @@ function TaskRow({ task }: { task: DashboardTask }) {
                         gap: 0.75,
                     }}
                 >
-                    {highPriority && (
-                        <Box
-                            aria-hidden="true"
+                    {/* Same shape + color treatment as cards and the list
+                        view, so priority reads identically everywhere. */}
+                    {task.priority === "none" ? (
+                        <Typography
+                            component="span"
                             sx={{
-                                width: 7,
-                                height: 7,
-                                flex: "none",
-                                borderRadius: "50%",
-                                bgcolor: harbor.secondaryDot,
+                                fontSize: 12.5,
+                                fontWeight: 500,
+                                color: harbor.sub,
+                                whiteSpace: "nowrap",
                             }}
+                        >
+                            No priority
+                        </Typography>
+                    ) : (
+                        <PriorityIndicator
+                            priority={task.priority}
+                            fontSize={12.5}
                         />
                     )}
-                    <Typography
-                        component="span"
-                        sx={{
-                            fontSize: 12.5,
-                            fontWeight: highPriority ? 700 : 500,
-                            color: highPriority
-                                ? harbor.dueSoon.fg
-                                : harbor.sub,
-                            whiteSpace: "nowrap",
-                        }}
-                    >
-                        <Box component="span" sx={VISUALLY_HIDDEN}>
-                            Priority:{" "}
-                        </Box>
-                        {PRIORITY_LABELS[task.priority] ?? task.priority}
-                    </Typography>
                 </Box>
                 <Typography
                     component="span"

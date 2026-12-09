@@ -4,7 +4,7 @@ import RichTextDisplay from "@/Components/Common/RichTextDisplay";
 import RichTextEditor from "@/Components/Common/RichTextEditor";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
 import { useAutosave } from "@/hooks/useAutosave";
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import type { Activity, Comment, PageProps, User } from "@/types";
 import { formatTimestamp } from "@/utils/formatTimestamp";
 import { router, usePage } from "@inertiajs/react";
@@ -80,10 +80,10 @@ const commentPillSx = {
     fontSize: 13,
     fontWeight: 700,
     flexShrink: 0,
-    bgcolor: harborHex.accent,
-    color: "#fff",
+    bgcolor: harbor.accent,
+    color: harbor.onAccent,
     transition: "background-color 150ms ease-out",
-    "&:hover": { bgcolor: harborHex.accentDark },
+    "&:hover": { bgcolor: harbor.accentDark },
     "&.Mui-disabled": { bgcolor: harbor.track, color: harbor.faint },
 } as const;
 
@@ -762,7 +762,7 @@ export default function ActivityFeed({
                             )
                         }
                         sx={{
-                            color: harborHex.accent,
+                            color: harbor.accent,
                             px: 0.5,
                             py: 0.75,
                             fontSize: 12.5,

@@ -158,6 +158,44 @@ class ProfilePreferencesTest extends TestCase
         $response->assertSessionHasErrors('activity_sort_order');
     }
 
+    public function test_new_users_default_to_the_dark_theme(): void
+    {
+        $this->assertEquals('dark', User::factory()->create()->fresh()->theme_preference);
+    }
+
+    public function test_can_update_theme_preference(): void
+    {
+        foreach (['light', 'system', 'dark'] as $mode) {
+            $this->actingAs($this->user)
+                ->patch(route('profile.ui-preferences.update'), ['theme_preference' => $mode])
+                ->assertRedirect();
+
+            $this->user->refresh();
+            $this->assertEquals($mode, $this->user->theme_preference);
+            // Stored in its own column, not mixed into the JSON preferences.
+            $this->assertArrayNotHasKey('theme_preference', $this->user->ui_preferences ?? []);
+        }
+    }
+
+    public function test_theme_preference_rejects_unknown_modes(): void
+    {
+        $this->actingAs($this->user)
+            ->patch(route('profile.ui-preferences.update'), ['theme_preference' => 'sepia'])
+            ->assertSessionHasErrors('theme_preference');
+
+        $this->assertEquals('dark', $this->user->fresh()->theme_preference);
+    }
+
+    public function test_page_boot_script_receives_the_saved_theme(): void
+    {
+        $this->user->update(['theme_preference' => 'light']);
+
+        $this->actingAs($this->user)
+            ->get(route('profile.edit'))
+            ->assertOk()
+            ->assertSee('var saved = "light";', false);
+    }
+
     public function test_can_update_board_order(): void
     {
         $boardA = Str::uuid()->toString();

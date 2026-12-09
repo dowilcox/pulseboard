@@ -5,7 +5,7 @@ import Tooltip from "@mui/material/Tooltip";
 import type { ReactNode } from "react";
 import type { Board, Team } from "@/types";
 import { useSidebar } from "@/Contexts/SidebarContext";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import { nameInitials, type BoardRef } from "@/utils/sidebarNav";
 import {
     SIDEBAR_DIVIDER,
@@ -52,13 +52,13 @@ function RailLink({
                     bgcolor: active ? SIDEBAR_SELECTED : SIDEBAR_HOVER,
                     color: active ? SIDEBAR_TEXT : harbor.sub,
                     boxShadow: active
-                        ? `${harbor.chipShadow}, 0 0 0 2px ${harborHex.accent}`
+                        ? `${harbor.chipShadow}, 0 0 0 2px ${harbor.accent}`
                         : "none",
                     "&:hover": {
                         color: SIDEBAR_TEXT,
                         bgcolor: active
                             ? SIDEBAR_SELECTED
-                            : "rgba(34, 41, 53, 0.1)",
+                            : harbor.hoverStrong,
                     },
                 }}
             >

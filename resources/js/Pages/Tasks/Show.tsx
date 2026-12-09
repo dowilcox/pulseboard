@@ -19,7 +19,7 @@ import { useModEnterSubmit } from "@/hooks/useModEnterSubmit";
 import LayoutHeader from "@/Components/Layout/LayoutHeader";
 import PageHeader from "@/Components/Layout/PageHeader";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type {
     Board,
     Checklist,
@@ -86,7 +86,7 @@ const addPillSx = {
     borderRadius: 999,
     bgcolor: harbor.card,
     boxShadow: harbor.chipShadow,
-    color: harborHex.accent,
+    color: harbor.accent,
     fontSize: 12.5,
     fontWeight: 700,
     "&:hover": { bgcolor: harbor.track },
@@ -605,7 +605,7 @@ export default function TasksShow({
                                             { opacity: 1 },
                                         "&.Mui-focused": {
                                             bgcolor: harbor.card,
-                                            boxShadow: `0 0 0 2px ${harborHex.accent}`,
+                                            boxShadow: `0 0 0 2px ${harbor.accent}`,
                                         },
                                         "&.Mui-disabled:hover": {
                                             bgcolor: "transparent",

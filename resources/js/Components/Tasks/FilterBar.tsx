@@ -3,7 +3,7 @@ import ConfirmDialog from "@/Components/Common/ConfirmDialog";
 import CustomFieldFilters from "@/Components/CustomFields/CustomFieldFilters";
 import PriorityIndicator from "@/Components/Tasks/PriorityIndicator";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import type {
     BoardCustomField,
     Column,
@@ -67,7 +67,7 @@ const TOOLBAR_BUTTON_SX = {
     borderRadius: "999px",
     bgcolor: harbor.card,
     color: harbor.ink,
-    border: `1px solid ${harborHex.inputBorder}`,
+    border: `1px solid ${harbor.inputBorder}`,
     fontSize: "13px",
     fontWeight: 700,
     whiteSpace: "nowrap",
@@ -80,10 +80,10 @@ const TOOLBAR_BUTTON_SX = {
 const TOOLBAR_BUTTON_ACTIVE_SX = {
     bgcolor: harbor.tints.indigo.bg,
     color: harbor.tints.indigo.fg,
-    borderColor: harborHex.accent,
+    borderColor: harbor.accent,
     "&:hover": {
         bgcolor: harbor.tints.indigo.bg,
-        borderColor: harborHex.accentDark,
+        borderColor: harbor.accentDark,
     },
 } as const;
 
@@ -159,7 +159,7 @@ function FilterChip({
                 pr: 0.25,
                 borderRadius: "999px",
                 border: "1px solid",
-                borderColor: saved ? harborHex.accent : harborHex.inputBorder,
+                borderColor: saved ? harbor.accent : harbor.inputBorder,
                 bgcolor: saved ? harbor.tints.indigo.bg : harbor.card,
                 color: saved ? harbor.tints.indigo.fg : harbor.ink,
                 fontSize: "12.5px",
@@ -801,8 +801,8 @@ export default function FilterBar({
                             height: 18,
                             px: 0.5,
                             borderRadius: "999px",
-                            bgcolor: harborHex.accent,
-                            color: "#ffffff",
+                            bgcolor: harbor.accent,
+                            color: harbor.onAccent,
                             fontSize: "11px",
                             lineHeight: "18px",
                             textAlign: "center",
@@ -1005,12 +1005,24 @@ export default function FilterBar({
                         )}
                     />
                 </Box>
+                {/* Sticky footer: the actions stay reachable when the
+                    popover scrolls on short viewports. */}
                 <Box
                     sx={{
                         display: "flex",
                         justifyContent: "flex-end",
                         gap: 1,
                         mt: 2,
+                        mx: -2,
+                        mb: -2,
+                        px: 2,
+                        py: 1.5,
+                        position: "sticky",
+                        bottom: -16,
+                        bgcolor: "background.paper",
+                        borderTop: 1,
+                        borderColor: "divider",
+                        zIndex: 1,
                     }}
                 >
                     {popoverCount > 0 && (

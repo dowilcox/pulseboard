@@ -8,7 +8,7 @@ import PrioritySelector from "@/Components/Tasks/PrioritySelector";
 import RecurrenceConfig from "@/Components/Tasks/RecurrenceConfig";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
 import type { Autosave } from "@/hooks/useAutosave";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import { formatTimestamp } from "@/utils/formatTimestamp";
 import {
     moveTask,
@@ -38,7 +38,7 @@ import ContentCopyIcon from "@mui/icons-material/ContentCopy";
 import DashboardIcon from "@mui/icons-material/Dashboard";
 import DeleteIcon from "@mui/icons-material/Delete";
 import VisibilityIcon from "@mui/icons-material/Visibility";
-import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import VisibilityOutlinedIcon from "@mui/icons-material/VisibilityOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
@@ -110,7 +110,7 @@ function ColumnDot({ color }: { color?: string }) {
                 width: 8,
                 height: 8,
                 borderRadius: "50%",
-                bgcolor: color ?? "grey.400",
+                bgcolor: color ?? harbor.colDots.backlog,
                 flexShrink: 0,
             }}
         />
@@ -456,7 +456,7 @@ export default function TaskSidebar({
                         isWatching ? (
                             <VisibilityIcon sx={{ fontSize: 16 }} />
                         ) : (
-                            <VisibilityOffIcon sx={{ fontSize: 16 }} />
+                            <VisibilityOutlinedIcon sx={{ fontSize: 16 }} />
                         )
                     }
                     onClick={handleToggleWatch}
@@ -468,7 +468,7 @@ export default function TaskSidebar({
                         fontSize: 13,
                         fontWeight: 700,
                         bgcolor: harbor.countBg,
-                        color: isWatching ? harborHex.accent : harbor.ink,
+                        color: isWatching ? harbor.accent : harbor.ink,
                         transition: "background-color 150ms ease-out",
                         "&:hover": { bgcolor: harbor.track },
                     }}
@@ -778,7 +778,7 @@ export default function TaskSidebar({
                                     color: harbor.dangerText,
                                     "&:hover": {
                                         bgcolor: "transparent",
-                                        color: harborHex.danger,
+                                        color: harbor.danger,
                                     },
                                 }}
                             >

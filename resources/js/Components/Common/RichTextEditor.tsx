@@ -33,7 +33,7 @@ import MentionList, {
 } from "@/Components/Common/MentionList";
 import { htmlSourceToMarkdownCode } from "@/utils/htmlCodePaste";
 import { sanitizeRichText } from "@/utils/sanitizeRichText";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { User } from "@/types";
 import Box from "@mui/material/Box";
 import IconButton from "@mui/material/IconButton";
@@ -523,8 +523,8 @@ export default function RichTextEditor({
                     "& .mention": {
                         // Audited pair — primary.main on the tint falls just
                         // short of 4.5:1, so use the darker indigo
-                        color: harborHex.accentDark,
-                        bgcolor: "rgba(57, 89, 166, 0.12)",
+                        color: harbor.accentDark,
+                        bgcolor: harbor.selected,
                         borderRadius: "4px",
                         px: 0.25,
                         fontWeight: 600,
@@ -567,7 +567,7 @@ export default function RichTextEditor({
                         flexWrap: "wrap",
                         gap: 0.25,
                         p: 0.5,
-                        borderBottom: "1px solid rgba(34, 41, 53, 0.08)",
+                        borderBottom: `1px solid ${harbor.chromeDivider}`,
                     }}
                 >
                     {toolbarButton(

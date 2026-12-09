@@ -52,7 +52,6 @@ export default function UpdateProfileInformationForm({
                     error={!!errors.name}
                     helperText={errors.name}
                     required
-                    autoFocus
                     autoComplete="name"
                     fullWidth
                     size="small"

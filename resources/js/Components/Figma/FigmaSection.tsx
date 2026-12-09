@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { FigmaConnection, Task, TaskFigmaLink } from "@/types";
 import axios from "axios";
 import { router } from "@inertiajs/react";
@@ -179,7 +179,7 @@ export default function FigmaSection({
                     sx={{
                         px: 0.5,
                         minWidth: 0,
-                        color: harborHex.accent,
+                        color: harbor.accent,
                         fontSize: 12.5,
                         fontWeight: 700,
                         "&:hover": {

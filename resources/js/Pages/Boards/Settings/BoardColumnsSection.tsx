@@ -1,3 +1,4 @@
+import { harbor } from "@/theme/harbor";
 import ColorSwatchPicker from "@/Components/Common/ColorSwatchPicker";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -266,7 +267,7 @@ export default function BoardColumnsSection({
                                                             "box-shadow 0.15s",
                                                         "&:hover": {
                                                             boxShadow:
-                                                                "0 0 0 3px rgba(255,255,255,0.2)",
+                                                                `0 0 0 3px ${harbor.hoverStrong}`,
                                                         },
                                                         "&:focus-visible": {
                                                             outline:

@@ -1,6 +1,5 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
-import { harborHex } from "@/theme/harbor";
 
 interface LogoProps {
     size?: "small" | "medium" | "large";
@@ -19,6 +18,9 @@ const textVariantMap = {
     medium: "h5",
     large: "h3",
 } as const;
+
+/** Light-scheme Harbor accent; white on it is 6.7:1. */
+const BRAND_INDIGO = "#3959a6";
 
 export default function Logo({
     size = "medium",
@@ -43,14 +45,15 @@ export default function Logo({
                 xmlns="http://www.w3.org/2000/svg"
                 aria-hidden="true"
             >
-                {/* Harbor: solid indigo rounded square, white pulse mark */}
+                {/* Brand mark: fixed Harbor indigo square, white pulse — the same in
+                    both color schemes. */}
                 <rect
                     x="4"
                     y="4"
                     width="56"
                     height="56"
                     rx="14"
-                    fill={harborHex.accent}
+                    fill={BRAND_INDIGO}
                 />
                 <polyline
                     points="12,34 22,34 26,22 32,46 38,18 42,34 52,34"

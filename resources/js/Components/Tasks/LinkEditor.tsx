@@ -1,4 +1,4 @@
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { TaskLink } from "@/types";
 import AddIcon from "@mui/icons-material/Add";
 import DeleteIcon from "@mui/icons-material/Delete";
@@ -218,7 +218,7 @@ export default function LinkEditor({
                         mt: 0.5,
                         px: 0.5,
                         minWidth: 0,
-                        color: harborHex.accent,
+                        color: harbor.accent,
                         fontSize: 12.5,
                         fontWeight: 700,
                         "&:hover": {

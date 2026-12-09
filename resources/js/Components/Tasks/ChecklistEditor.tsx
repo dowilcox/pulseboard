@@ -1,5 +1,5 @@
 import ConfirmDialog from "@/Components/Common/ConfirmDialog";
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { Checklist, ChecklistItem } from "@/types";
 import AddIcon from "@mui/icons-material/Add";
 import CheckIcon from "@mui/icons-material/Check";
@@ -24,7 +24,7 @@ interface Props {
 
 /** Indigo text action — "+ Add item" / "+ Add checklist". */
 const addActionSx = {
-    color: harborHex.accent,
+    color: harbor.accent,
     fontSize: 12.5,
     fontWeight: 700,
     px: 0.5,
@@ -50,13 +50,13 @@ const checkedIcon = (
             width: 18,
             height: 18,
             borderRadius: "6px",
-            bgcolor: harborHex.accent,
+            bgcolor: harbor.accent,
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
         }}
     >
-        <CheckIcon sx={{ fontSize: 13, color: "#fff" }} />
+        <CheckIcon sx={{ fontSize: 13, color: harbor.onAccent }} />
     </Box>
 );
 
@@ -252,7 +252,7 @@ export default function ChecklistEditor({
                                             borderRadius: "3px",
                                             bgcolor:
                                                 i < completed
-                                                    ? harborHex.accent
+                                                    ? harbor.accent
                                                     : harbor.track,
                                             transition:
                                                 "background-color 150ms ease-out",

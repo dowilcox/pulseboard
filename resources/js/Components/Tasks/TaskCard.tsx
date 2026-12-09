@@ -3,7 +3,7 @@ import TaskCardCustomFields from "@/Components/CustomFields/TaskCardCustomFields
 import { useBoardCustomFields } from "@/Contexts/BoardCustomFieldsContext";
 import PriorityIndicator from "@/Components/Tasks/PriorityIndicator";
 import type { Task, TaskGitlabRef } from "@/types";
-import { getContrastText } from "@/utils/colorContrast";
+import { colorTint } from "@/utils/colorTint";
 import { describeCardFields } from "@/utils/customFields";
 import { daysUntil, formatDueDate } from "@/utils/formatTimestamp";
 import { getGitlabPrefix } from "@/utils/gitlabPrefix";
@@ -68,33 +68,6 @@ const MR_STATE_COLORS: Record<string, string> = {
     merged: harbor.successText,
     closed: harbor.dangerText,
 };
-
-/**
- * Tinted pill colors for a user-defined label hex: dark fg on a pale bg of
- * the same hue. Falls back to the raw color + contrast text on bad input.
- */
-function labelTint(hexColor: string): { fg: string; bg: string } {
-    const hex = (hexColor ?? "").replace("#", "");
-    const fullHex =
-        hex.length === 3
-            ? hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2]
-            : hex;
-    const r = parseInt(fullHex.substring(0, 2), 16);
-    const g = parseInt(fullHex.substring(2, 4), 16);
-    const b = parseInt(fullHex.substring(4, 6), 16);
-    if (isNaN(r) || isNaN(g) || isNaN(b) || fullHex.length !== 6) {
-        return {
-            fg: getContrastText(hexColor || "#000"),
-            bg: hexColor || harbor.track,
-        };
-    }
-    // Pale tint of the hue for the bg, darkened hue for the fg
-    const mix = (c: number, target: number, amount: number) =>
-        Math.round(c + (target - c) * amount);
-    const bg = `rgb(${mix(r, 235, 0.82)}, ${mix(g, 238, 0.82)}, ${mix(b, 242, 0.82)})`;
-    const fg = `rgb(${mix(r, 20, 0.55)}, ${mix(g, 25, 0.55)}, ${mix(b, 35, 0.55)})`;
-    return { fg, bg };
-}
 
 /** Due within the next two days (or overdue) — gets the warm dueSoon tint. */
 function isDueSoon(dueDate: string): boolean {
@@ -187,7 +160,7 @@ const TaskCard = memo(
                 {task.labels && task.labels.length > 0 && (
                     <Box sx={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
                         {task.labels.map((label) => {
-                            const tint = labelTint(label.color);
+                            const tint = colorTint(label.color);
                             return (
                                 <Box
                                     key={label.id}

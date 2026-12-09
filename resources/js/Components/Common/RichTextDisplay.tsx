@@ -17,7 +17,7 @@ import {
 import { Markdown } from "tiptap-markdown";
 import { createLowlight, common } from "lowlight";
 import { sanitizeRichText } from "@/utils/sanitizeRichText";
-import { harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import Box from "@mui/material/Box";
 import { useTheme } from "@mui/material/styles";
 
@@ -239,8 +239,8 @@ export default function RichTextDisplay({
                     "& .mention": {
                         // Audited pair — primary.main on the tint falls just
                         // short of 4.5:1, so use the darker indigo
-                        color: harborHex.accentDark,
-                        bgcolor: "rgba(57, 89, 166, 0.12)",
+                        color: harbor.accentDark,
+                        bgcolor: harbor.selected,
                         borderRadius: "4px",
                         px: 0.25,
                         fontWeight: 600,

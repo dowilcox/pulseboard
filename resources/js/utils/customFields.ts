@@ -1,3 +1,4 @@
+import { colorTint } from "@/utils/colorTint";
 import type {
     BoardCustomField,
     CustomFieldOption,
@@ -64,27 +65,11 @@ export function selectedOptions(
 }
 
 /**
- * Tinted pill colors for an option's hex color: dark fg on a pale bg of
- * the same hue (the same treatment task cards give labels).
+ * Tinted pill colors for an option's color — the same scheme-aware
+ * treatment task cards give labels (see utils/colorTint.ts).
  */
 export function optionTint(hexColor: string): { fg: string; bg: string } {
-    const hex = (hexColor ?? "").replace("#", "");
-    const full =
-        hex.length === 3
-            ? hex[0] + hex[0] + hex[1] + hex[1] + hex[2] + hex[2]
-            : hex;
-    const r = parseInt(full.substring(0, 2), 16);
-    const g = parseInt(full.substring(2, 4), 16);
-    const b = parseInt(full.substring(4, 6), 16);
-    if (full.length !== 6 || [r, g, b].some(Number.isNaN)) {
-        return { fg: "#222935", bg: "#dde4ea" };
-    }
-    const mix = (c: number, target: number, amount: number) =>
-        Math.round(c + (target - c) * amount);
-    return {
-        bg: `rgb(${mix(r, 235, 0.82)}, ${mix(g, 238, 0.82)}, ${mix(b, 242, 0.82)})`,
-        fg: `rgb(${mix(r, 20, 0.55)}, ${mix(g, 25, 0.55)}, ${mix(b, 35, 0.55)})`,
-    };
+    return colorTint(hexColor);
 }
 
 /** "example.com/path" for display; falls back to the raw text. */

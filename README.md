@@ -66,7 +66,7 @@
 - OpenID Connect SSO (Authorization Code + PKCE) alongside SAML2, see [docs/oidc-configuration.md](docs/oidc-configuration.md)
 - Bot user creation scoped to teams (for API integrations)
 - CSV export of team tasks
-- Light "Harbor" theme UI
+- "Harbor" theme UI with dark (default) and light modes, WCAG 2.1 AA in both
 
 ## Documentation
 
@@ -267,7 +267,7 @@ docker compose --profile test run --rm test npm run test:run
 
 - **Inertia.js** bridges Laravel routes to React page components in `resources/js/Pages/`
 - **MUI v6** for all UI — no Tailwind. Components styled via `sx` prop
-- **Theme:** a single light "Harbor" theme (`resources/js/theme/index.ts`, design tokens in `resources/js/theme/harbor.ts`); there is no dark mode
+- **Theme:** "Harbor" with dark (default) and light color schemes (`resources/js/theme/index.ts`, design tokens in `resources/js/theme/harbor.ts`). Users choose Dark, Light or System from the account menu or Profile → Appearance; the choice is stored per user
 - **WebSocket** context provides Echo instance and connection status for real-time features
 - **TypeScript** interfaces for all backend models in `resources/js/types/index.d.ts`
 - **Path alias:** `@/*` maps to `resources/js/*`

@@ -17,12 +17,7 @@ export default function AuthProviderInfo() {
 
     return (
         <Box>
-            <Typography
-                variant="subtitle1"
-                component="h2"
-                fontWeight={600}
-                gutterBottom
-            >
+            <Typography variant="h6" component="h2" gutterBottom>
                 Account Information
             </Typography>
             <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>

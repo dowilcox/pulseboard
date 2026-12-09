@@ -7,7 +7,7 @@ import PriorityIndicator from "@/Components/Tasks/PriorityIndicator";
 import MergeRequestChip from "@/Components/Gitlab/MergeRequestChip";
 import type { BoardCustomField, Column, Task } from "@/types";
 import { listFooterText } from "@/utils/boardFilters";
-import { getContrastText } from "@/utils/colorContrast";
+import { colorTint } from "@/utils/colorTint";
 import {
     compareSortValues,
     getFieldValue,
@@ -169,10 +169,8 @@ const TaskRow = memo(function TaskRow({
                         label={column.name}
                         size="small"
                         sx={{
-                            bgcolor: column.color || harbor.countBg,
-                            color: column.color
-                                ? getContrastText(column.color)
-                                : harbor.ink,
+                            bgcolor: colorTint(column.color).bg,
+                            color: colorTint(column.color).fg,
                             height: 24,
                             fontSize: "0.75rem",
                             fontWeight: 600,
@@ -265,8 +263,8 @@ const TaskRow = memo(function TaskRow({
                                 height: 22,
                                 fontSize: "0.7rem",
                                 fontWeight: 600,
-                                bgcolor: label.color,
-                                color: getContrastText(label.color),
+                                bgcolor: colorTint(label.color).bg,
+                                color: colorTint(label.color).fg,
                             }}
                         />
                     ))}

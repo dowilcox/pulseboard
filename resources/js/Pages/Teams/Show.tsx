@@ -1,7 +1,7 @@
 import LayoutHeader from "@/Components/Layout/LayoutHeader";
 import PageHeader from "@/Components/Layout/PageHeader";
 import AuthenticatedLayout from "@/Layouts/AuthenticatedLayout";
-import { harbor, harborAvatarColor, harborHex } from "@/theme/harbor";
+import { harbor, harborAvatarColor } from "@/theme/harbor";
 import type { Board, Team, UserWithTeamPivot } from "@/types";
 import { formatTimestamp } from "@/utils/formatTimestamp";
 import { Head, Link, router } from "@inertiajs/react";
@@ -434,8 +434,8 @@ function TeamIntro({
                     slotProps={{
                         surplus: {
                             sx: {
-                                bgcolor: harborHex.sub,
-                                color: "#fff",
+                                bgcolor: harbor.countBg,
+                                color: harbor.ink,
                             },
                         },
                     }}
@@ -686,7 +686,7 @@ function ArchivedBoards({
                         fontWeight: 700,
                         color: harbor.ink,
                         "&.Mui-focusVisible": {
-                            outline: `2px solid ${harborHex.accent}`,
+                            outline: `2px solid ${harbor.accent}`,
                             outlineOffset: 2,
                         },
                     }}

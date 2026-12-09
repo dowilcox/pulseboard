@@ -31,7 +31,7 @@ interface Props {
 }
 
 // Subtle ink wash for hover on the column well
-const KANBAN_HOVER = "rgba(34, 41, 53, 0.06)";
+const KANBAN_HOVER = harbor.hover;
 
 export function wipLimitMessage(
     taskCount: number | undefined,

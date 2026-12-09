@@ -61,7 +61,6 @@ export default function NotificationPreferencesForm({ preferences }: Props) {
             <Typography
                 variant="h6"
                 component="h2"
-                fontWeight={600}
                 gutterBottom
             >
                 Notification Preferences

@@ -106,7 +106,7 @@ Conventions:
 
 - PHP: snake_case columns, UUID primary keys, `$guarded = []`, validation in Form Requests.
 - TypeScript/React: PascalCase components, camelCase functions, the `@/` alias for `resources/js/`.
-- Styling: MUI components and the `sx` prop only. Import Grid from `@mui/material/Grid2` and use `size={{ xs: 12, md: 6 }}`. Use the Harbor tokens from `resources/js/theme/harbor.ts`.
+- Styling: MUI components and the `sx` prop only. Import Grid from `@mui/material/Grid2` and use `size={{ xs: 12, md: 6 }}`. Use the Harbor tokens from `resources/js/theme/harbor.ts` — they are CSS variables that follow the dark/light scheme, so never hard-code colors; add new tokens to both schemes and keep `harbor.contrast.test.ts` green.
 - User-submitted rich text must go through `App\Support\RichTextSanitizer` on the server.
 - Commits: conventional commits (`feat:`, `fix:`, `docs:`, `chore:`).
 

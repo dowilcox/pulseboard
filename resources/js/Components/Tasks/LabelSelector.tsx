@@ -1,5 +1,5 @@
 import type { Label, Task } from "@/types";
-import { getContrastText } from "@/utils/colorContrast";
+import { colorTint } from "@/utils/colorTint";
 import { updateTaskLabels } from "@/utils/taskActions";
 import Autocomplete from "@mui/material/Autocomplete";
 import Box from "@mui/material/Box";
@@ -82,14 +82,12 @@ export default function LabelSelector({
                             size="small"
                             sx={{
                                 fontWeight: 600,
-                                bgcolor: label.color,
-                                color: getContrastText(label.color),
+                                bgcolor: colorTint(label.color).bg,
+                                color: colorTint(label.color).fg,
                                 "& .MuiChip-deleteIcon": {
-                                    color: getContrastText(label.color),
-                                    opacity: 0.7,
+                                    color: colorTint(label.color).fg,
                                     "&:hover": {
-                                        opacity: 1,
-                                        color: getContrastText(label.color),
+                                        color: colorTint(label.color).fg,
                                     },
                                 },
                             }}

@@ -1,4 +1,4 @@
-import { harbor, harborHex } from "@/theme/harbor";
+import { harbor } from "@/theme/harbor";
 import type { AutosaveStatus as Status } from "@/utils/autosaveQueue";
 import CheckIcon from "@mui/icons-material/Check";
 import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
@@ -56,7 +56,7 @@ export default function AutosaveStatus({
                     <>
                         <CheckIcon
                             aria-hidden
-                            sx={{ fontSize: 15, color: harborHex.success }}
+                            sx={{ fontSize: 15, color: harbor.success }}
                         />
                         Saved
                     </>
@@ -94,7 +94,7 @@ export default function AutosaveStatus({
                             py: 0.25,
                             fontSize: 12.5,
                             fontWeight: 700,
-                            color: harborHex.accent,
+                            color: harbor.accent,
                         }}
                     >
                         Retry
