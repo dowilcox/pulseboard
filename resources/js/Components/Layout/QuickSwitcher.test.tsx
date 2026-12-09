@@ -141,13 +141,15 @@ describe("QuickSwitcher", () => {
     it("renders an accessible trigger with the platform shortcut", () => {
         render(<QuickSwitcher />);
         // The wide trigger's name includes its visible "Search… Ctrl K" label;
-        // the compact icon button is just "Search".
+        // the compact icon button is just "Search". jsdom applies media
+        // queries, so at its default 1024px width the phone-only compact
+        // button is display:none and out of the accessibility tree — find it
+        // by its label instead.
         const wide = screen.getByRole("button", { name: "Search… Ctrl K" });
         expect(wide).toHaveAttribute("aria-keyshortcuts", "Control+K /");
-        expect(screen.getByRole("button", { name: "Search" })).toHaveAttribute(
-            "aria-keyshortcuts",
-            "Control+K /",
-        );
+        const compact = screen.getByLabelText("Search", { selector: "button" });
+        expect(compact).toHaveAttribute("aria-keyshortcuts", "Control+K /");
+        expect(compact).not.toBeVisible();
         expect(screen.getByText("Ctrl K")).toBeInTheDocument();
     });
 
