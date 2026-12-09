@@ -50,7 +50,14 @@ import IconButton from "@mui/material/IconButton";
 import Paper from "@mui/material/Paper";
 import Tooltip from "@mui/material/Tooltip";
 import Typography from "@mui/material/Typography";
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import {
+    useCallback,
+    useEffect,
+    useLayoutEffect,
+    useMemo,
+    useRef,
+    useState,
+} from "react";
 
 /**
  * Columns share the strip's free width. The minimum keeps 3 full columns at
@@ -133,6 +140,48 @@ const PILL_SX = {
     lineHeight: 1.5,
 } as const;
 
+/**
+ * Space below a column's task list down to the bottom of the viewport:
+ * the column well's bottom padding (12px), the board scroller's bottom
+ * padding (8px, `pb: 1` below) and the layout <main>'s bottom padding
+ * (24px, `pb: 3` in AuthenticatedLayout). Keep in sync with those.
+ */
+const COLUMN_LIST_BOTTOM_GAP = 12 + 8 + 24;
+
+/**
+ * Document offset of an element's top edge, re-measured whenever the
+ * layout above it can change (viewport resize, header/filter bar wrapping,
+ * the column header gaining a WIP pill).
+ */
+function useDocumentTop(ref: React.RefObject<HTMLElement | null>) {
+    const [top, setTop] = useState<number | null>(null);
+
+    useLayoutEffect(() => {
+        const el = ref.current;
+        if (!el) return;
+        const measure = () => {
+            const next = Math.round(
+                el.getBoundingClientRect().top + window.scrollY,
+            );
+            setTop((prev) => (prev === next ? prev : next));
+        };
+        measure();
+        window.addEventListener("resize", measure);
+        if (typeof ResizeObserver === "undefined") {
+            return () => window.removeEventListener("resize", measure);
+        }
+        const observer = new ResizeObserver(measure);
+        observer.observe(document.body);
+        if (el.parentElement) observer.observe(el.parentElement);
+        return () => {
+            window.removeEventListener("resize", measure);
+            observer.disconnect();
+        };
+    }, [ref]);
+
+    return top;
+}
+
 interface DroppableColumnBodyProps {
     columnId: string;
     children: React.ReactNode;
@@ -147,6 +196,7 @@ function DroppableColumnBody({
     const { setNodeRef, isOver } = useDroppable({ id: columnId });
     const scrollRef = useRef<HTMLDivElement | null>(null);
     const sentinelRef = useRef<HTMLDivElement | null>(null);
+    const listTop = useDocumentTop(scrollRef);
 
     // Use IntersectionObserver on a sentinel at the bottom
     useEffect(() => {
@@ -186,12 +236,14 @@ function DroppableColumnBody({
                 pt: "2px",
                 pb: "6px",
                 minHeight: 100,
-                // Fill the viewport below the header + filter bar so the
-                // board needs no page scroll on desktop
-                maxHeight: {
-                    xs: "calc(100dvh - 220px)",
-                    md: "calc(100dvh - 232px)",
-                },
+                // Fill the viewport below the header, filter bar and column
+                // header so the board needs no page scroll. Measured rather
+                // than a fixed offset: those rows change height (wrapping,
+                // WIP pills, phone layout).
+                maxHeight:
+                    listTop === null
+                        ? "calc(100dvh - 260px)"
+                        : `max(240px, calc(100dvh - ${listTop + COLUMN_LIST_BOTTOM_GAP}px))`,
                 overflowY: "auto",
                 display: "flex",
                 flexDirection: "column",
