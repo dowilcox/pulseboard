@@ -2,12 +2,14 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Support\OutputSchemas;
 use App\Mcp\Support\Presenter;
 use App\Models\Task;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
+use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
@@ -27,7 +29,12 @@ class MyTasks extends PulseBoardTool
         ];
     }
 
-    protected function run(Request $request, User $user): Response
+    public function outputSchema(JsonSchema $schema): array
+    {
+        return OutputSchemas::page($schema, 'tasks', OutputSchemas::taskSummary($schema));
+    }
+
+    protected function run(Request $request, User $user): Response|ResponseFactory
     {
         $request->validate([
             'status' => ['nullable', 'in:open,completed,all'],

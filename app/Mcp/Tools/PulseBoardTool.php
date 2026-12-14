@@ -7,9 +7,11 @@ use App\Mcp\Tools\Concerns\ResolvesModels;
 use App\Models\User;
 use Illuminate\Auth\Access\AuthorizationException;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
+use Illuminate\JsonSchema\JsonSchemaTypeFactory;
 use Illuminate\Support\Facades\Gate;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
+use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Tool;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
@@ -22,6 +24,8 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
  * - Converts expected failures (ToolException, policy denials, missing
  *   records, abort()s inside actions) into tool errors the agent can read.
  *   Validation errors are converted by laravel/mcp itself.
+ * - Tools that declare an outputSchema() return their JSON as structured
+ *   content as well as text (see json()).
  *
  * Tools are resolved from the container per request and must not keep state
  * in static properties (Octane workers are long-lived).
@@ -37,7 +41,7 @@ abstract class PulseBoardTool extends Tool
 
     private const IDENTIFIER_ARGUMENTS = ['task', 'board', 'team', 'column', 'parent', 'parent_task', 'depends_on', 'target_board'];
 
-    public function handle(Request $request): Response
+    public function handle(Request $request): Response|ResponseFactory
     {
         $user = $request->user();
 
@@ -70,7 +74,7 @@ abstract class PulseBoardTool extends Tool
         }
     }
 
-    abstract protected function run(Request $request, User $user): Response;
+    abstract protected function run(Request $request, User $user): Response|ResponseFactory;
 
     /**
      * Works for both token types: Sanctum personal access tokens carry
@@ -115,19 +119,37 @@ abstract class PulseBoardTool extends Tool
 
     /**
      * Encode tool output as compact JSON text.
+     *
+     * When the tool declares an outputSchema(), the same data is also sent
+     * as structuredContent. laravel/mcp mirrors structured content into a
+     * text block, so clients that ignore structuredContent get exactly the
+     * JSON text they got before. Either way the text is the same bytes.
      */
-    protected function json(array $data): Response
+    protected function json(array $data): Response|ResponseFactory
     {
-        return Response::text(json_encode(
+        $json = json_encode(
             $data,
             JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_THROW_ON_ERROR | JSON_INVALID_UTF8_SUBSTITUTE,
-        ));
+        );
+
+        if (! $this->hasOutputSchema()) {
+            return Response::text($json);
+        }
+
+        // Decode the encoded text rather than passing $data on, so invalid
+        // UTF-8 is already substituted (Response::structured() would throw).
+        return Response::structured(json_decode($json, true, flags: JSON_THROW_ON_ERROR));
+    }
+
+    protected function hasOutputSchema(): bool
+    {
+        return $this->outputSchema(new JsonSchemaTypeFactory) !== [];
     }
 
     /**
      * Pagination envelope for list tools.
      */
-    protected function page(string $key, array $items, int $total, int $offset, int $limit, array $extra = []): Response
+    protected function page(string $key, array $items, int $total, int $offset, int $limit, array $extra = []): Response|ResponseFactory
     {
         $hasMore = $offset + count($items) < $total;
 
