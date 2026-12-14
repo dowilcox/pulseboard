@@ -129,7 +129,7 @@ Tools come in three tiers, matching the REST API's token abilities:
 
 - **Read** tools work with any token.
 - **Write** tools need a token with the **`write`** ability. With a read-only token they return a tool error ("requires an API token with the "write" ability") and change nothing.
-- **Manage** tools change a team's structure (boards, columns, custom field definitions, members) and need a token with the **`manage`** ability. They are only listed for such tokens: an agent with an ordinary read or read/write token never sees them in `tools/list` (so they cost it no context), and calling one by name reports "Tool not found". The web UI only creates `read`/`write` tokens; see [REST API → tokens](api.md) for creating a `manage` token. `write` and `manage` are independent, so give a token both if the agent should change tasks and structure.
+- **Manage** tools change a team's structure (team name and description, labels, boards, columns, custom field definitions, members) and need a token with the **`manage`** ability. They are only listed for such tokens: an agent with an ordinary read or read/write token never sees them in `tools/list` (so they cost it no context), and calling one by name reports "Tool not found". The web UI only creates `read`/`write` tokens; see [REST API → tokens](api.md) for creating a `manage` token. `write` and `manage` are independent, so give a token both if the agent should change tasks and structure.
 
 Team roles still apply on top of token abilities, exactly as in the UI and REST API. For example, only the creator or a team admin/owner can delete a task, moving tasks to another board requires admin/owner, and most manage tools need a team admin or owner.
 
@@ -152,7 +152,7 @@ Team roles still apply on top of token abilities, exactly as in the UI and REST 
 | `list_templates`        | Task templates of your teams and your own board templates.                                                                                        |
 | `list_attachments`      | Files attached to a task: id, name, size, type, uploader.                                                                                         |
 | `download_attachment`   | Read an attachment: images as image content, text files as text, other files as base64 (see [Attachments](#attachments)).                         |
-| `get_task_integrations` | A task's GitLab project, branches and merge requests, its Figma links, and the team's Figma connections.                                          |
+| `get_task_integrations` | A task's GitLab project, branches and merge requests, its Figma links, and the team's linked GitLab projects and Figma connections.               |
 
 ### Write (`write` ability)
 
@@ -164,7 +164,7 @@ Team roles still apply on top of token abilities, exactly as in the UI and REST 
 | `move_task`                 | Move a task to a column and position, or to another board of the team (admin/owner only).                                                            |
 | `complete_task`             | Complete a task or reopen it (idempotent).                                                                                                           |
 | `assign_task`               | Add, remove or set assignees.                                                                                                                        |
-| `set_task_labels`           | Set, add or remove labels (existing team labels only).                                                                                               |
+| `set_task_labels`           | Set, add or remove labels (existing team labels; `manage_labels` creates them).                                                                      |
 | `watch_task`                | Watch or stop watching a task (idempotent).                                                                                                          |
 | `add_comment`               | Comment or reply, in Markdown with mentions.                                                                                                         |
 | `update_comment`            | Edit one of your own comments (newly mentioned members are notified).                                                                                |
@@ -173,37 +173,47 @@ Team roles still apply on top of token abilities, exactly as in the UI and REST 
 | `remove_dependency`         | Remove a dependency.                                                                                                                                 |
 | `update_checklist`          | Check, uncheck, add or remove checklist items.                                                                                                       |
 | `save_task_as_template`     | Save a task's description, priority, effort, labels and checklists as a team task template (team admin/owner).                                       |
+| `create_task_template`      | Create a team task template: name, Markdown description, priority, effort, labels, checklist (team admin/owner).                                     |
+| `delete_task_template`      | Delete a team task template (destructive, `confirm: true`; team admin/owner).                                                                        |
+| `create_board_template`     | Create a personal board template from a list of columns, or by copying a board's columns (repeating it returns the same template).                   |
+| `delete_board_template`     | Delete one of your board templates (destructive, `confirm: true`).                                                                                   |
 | `upload_attachment`         | Attach a file sent inline as base64 (see [Attachments](#attachments)).                                                                               |
 | `delete_attachment`         | Delete an attachment (destructive, `confirm: true`).                                                                                                 |
 | `create_gitlab_branch`      | Create a `pb-<number>-<title>` branch in the task's GitLab project and link it (see [GitLab and Figma](#gitlab-and-figma)).                          |
 | `create_merge_request`      | Open a merge request for the task's branch (creating the branch if needed) and link it.                                                              |
+| `set_gitlab_project`        | Set or clear the task's GitLab project, one of the team's linked projects.                                                                           |
+| `remove_gitlab_ref`         | Unlink a branch or merge request from a task; nothing changes in GitLab (destructive, `confirm: true`).                                              |
 | `add_figma_link`            | Link a Figma file, page or frame to a task.                                                                                                          |
+| `remove_figma_link`         | Remove a Figma link from a task (destructive, `confirm: true`).                                                                                      |
 | `delete_task`               | Permanently delete a task (destructive, `confirm: true`; creator or team admin/owner only).                                                          |
 | `mark_notifications_read`   | Mark some or all notifications as read.                                                                                                              |
+| `clear_notifications`       | Delete all of your notifications (destructive, `confirm: true`).                                                                                     |
 
 ### Manage tier
 
 Only listed for tokens with the `manage` ability.
 
-| Tool                    | Description                                                                                                                     |
-| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------- |
-| `create_board`          | Create a board with the default columns (any member), or with the columns of one of your board templates (team admin/owner).    |
-| `update_board`          | Change name (and so the slug), description, "auto move to done", default task template (team admin/owner).                      |
-| `archive_board`         | Archive a board (team admin/owner). Nothing is deleted; it can be restored in the web UI.                                       |
-| `create_column`         | Add a column: name, color, WIP limit, done flag (team admin/owner).                                                             |
-| `update_column`         | Rename a column or change its color, WIP limit or done flag (team admin/owner).                                                 |
-| `reorder_columns`       | Set the column order; list every column once (team admin/owner).                                                                |
-| `delete_column`         | Delete a column, moving its tasks to `move_tasks_to` (destructive, `confirm: true`; team admin/owner). Tasks are never deleted. |
-| `create_custom_field`   | Add a custom field; select options as labels (team admin/owner).                                                                |
-| `update_custom_field`   | Rename a field, toggle "show on card", or replace its options (team admin/owner).                                               |
-| `reorder_custom_fields` | Set the custom field order (team admin/owner).                                                                                  |
-| `delete_custom_field`   | Delete a field and clear its values from every task (destructive, `confirm: true`; team admin/owner).                           |
-| `search_users`          | Find users who are not yet team members, by name or email (team admin/owner).                                                   |
-| `add_team_member`       | Add a user as member, admin or owner (team admin/owner; only owners add owners).                                                |
-| `update_team_member`    | Change a member's role (team admin/owner; only owners change admins/owners or grant owner). A team keeps at least one owner.    |
-| `remove_team_member`    | Remove a member (destructive, `confirm: true`; only owners remove admins/owners; never the last owner).                         |
+| Tool                    | Description                                                                                                                                      |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `update_team`           | Rename a team (which changes its slug) or change its description (team admin/owner).                                                             |
+| `manage_labels`         | Create, rename/recolor or delete a team label; deleting removes it from every task (`action: "delete"` needs `confirm: true`; team admin/owner). |
+| `create_board`          | Create a board with the default columns (any member), or with the columns of one of your board templates (team admin/owner).                     |
+| `update_board`          | Change name (and so the slug), description, "auto move to done", default task template (team admin/owner).                                       |
+| `archive_board`         | Archive a board (team admin/owner). Nothing is deleted; it can be restored in the web UI.                                                        |
+| `create_column`         | Add a column: name, color, WIP limit, done flag (team admin/owner).                                                                              |
+| `update_column`         | Rename a column or change its color, WIP limit or done flag (team admin/owner).                                                                  |
+| `reorder_columns`       | Set the column order; list every column once (team admin/owner).                                                                                 |
+| `delete_column`         | Delete a column, moving its tasks to `move_tasks_to` (destructive, `confirm: true`; team admin/owner). Tasks are never deleted.                  |
+| `create_custom_field`   | Add a custom field; select options as labels (team admin/owner).                                                                                 |
+| `update_custom_field`   | Rename a field, toggle "show on card", or replace its options (team admin/owner).                                                                |
+| `reorder_custom_fields` | Set the custom field order (team admin/owner).                                                                                                   |
+| `delete_custom_field`   | Delete a field and clear its values from every task (destructive, `confirm: true`; team admin/owner).                                            |
+| `search_users`          | Find users who are not yet team members, by name or email (team admin/owner).                                                                    |
+| `add_team_member`       | Add a user as member, admin or owner (team admin/owner; only owners add owners).                                                                 |
+| `update_team_member`    | Change a member's role (team admin/owner; only owners change admins/owners or grant owner). A team keeps at least one owner.                     |
+| `remove_team_member`    | Remove a member (destructive, `confirm: true`; only owners remove admins/owners; never the last owner).                                          |
 
-Deleting boards or teams and changing team settings are deliberately not available over MCP. Creating, renaming and deleting labels is not available yet. Use the web UI or the REST API for these.
+Deleting boards or teams, team settings other than name and description, API tokens and CSV export are deliberately not available over MCP. Use the web UI or the REST API for these.
 
 Tools are annotated for clients: read tools are `readOnlyHint`, deleting tools are `destructiveHint` (clients that ask before destructive actions will ask first), tools that set a state (`complete_task`, `watch_task`, the update tools) are `idempotentHint`, and the GitLab and Figma tools are `openWorldHint` because they call those services.
 
@@ -218,9 +228,9 @@ The server also offers one **prompt**, `board_standup` (arguments: `board`, opti
 
 ### GitLab and Figma
 
-- `create_gitlab_branch` and `create_merge_request` need the task to have a GitLab project, which a person sets in the task's GitLab panel. `get_task_integrations` shows it. A typical coding-agent flow is "start work on #42": `create_gitlab_branch`, check out the returned branch, push, then `create_merge_request`.
+- `create_gitlab_branch` and `create_merge_request` need the task to have a GitLab project. Set it with `set_gitlab_project` (by path such as `group/project`, name or id), choosing from the projects a team admin linked in Team settings → Integrations; `get_task_integrations` lists them. A typical coding-agent flow is "start work on #42": `set_gitlab_project` if needed, `create_gitlab_branch`, check out the returned branch, push, then `create_merge_request`.
 - `add_figma_link` uses the team's Figma connection (Team settings → Integrations). If the team has more than one, pass `connection`; `get_task_integrations` lists them. Only `figma.com` file, design and prototype links are accepted, and PulseBoard only talks to Figma's API.
-- Setting or clearing a task's GitLab project, removing a linked branch or merge request, and removing a Figma link are not available over MCP yet.
+- `remove_gitlab_ref` (branch name, `!<iid>` for a merge request, or id) and `remove_figma_link` (URL, name or id) only remove the link in PulseBoard: nothing is deleted or closed in GitLab or Figma.
 
 ## Security notes
 
