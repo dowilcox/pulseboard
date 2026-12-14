@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Notifications\ClearNotifications;
 use App\Models\Board;
 use App\Models\Task;
 use App\Models\Team;
@@ -57,7 +58,7 @@ class NotificationController extends Controller
 
     public function clearAll(Request $request): JsonResponse
     {
-        $request->user()->notifications()->delete();
+        ClearNotifications::run($request->user());
 
         return response()->json(['success' => true]);
     }

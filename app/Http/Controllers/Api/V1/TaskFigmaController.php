@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Figma\LinkFigmaFile;
+use App\Actions\Figma\UnlinkFigmaFile;
 use App\Exceptions\FigmaApiException;
 use App\Http\Controllers\Controller;
 use App\Models\Board;
@@ -65,7 +66,7 @@ class TaskFigmaController extends Controller
     {
         $this->authorize('update', $task);
 
-        $link->delete();
+        UnlinkFigmaFile::run($link);
 
         return response()->json(null, 204);
     }
