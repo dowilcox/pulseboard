@@ -102,9 +102,9 @@ class OutputSchemas
             'name' => $s->string()->required(),
             'type' => $s->string()->enum(BoardCustomField::TYPES)->required(),
             'options' => $s->array()->items($s->object([
-                'id' => $s->string()->nullable()->required(),
-                'label' => $s->string()->nullable()->required(),
-            ]))->description('Select and multi_select fields only.'),
+                'id' => $s->string(),
+                'label' => $s->string(),
+            ]))->description('Select and multi_select fields only. id and label are only missing on malformed legacy options.'),
             'show_on_card' => $s->boolean()->required(),
         ]);
     }

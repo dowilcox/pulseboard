@@ -214,7 +214,7 @@ class McpStructuredOutputTest extends TestCase
 
         $this->assertSame(5, $data->columns[0]->wip_limit);
         $this->assertObjectNotHasProperty('wip_limit', $data->columns[1]);
-        $this->assertNull($data->custom_fields[1]->options[1]->id);
+        $this->assertObjectNotHasProperty('id', $data->custom_fields[1]->options[1]);
         $this->assertTrue(collect($data->members)->contains(fn ($m) => ($m->is_bot ?? false) === true));
     }
 
