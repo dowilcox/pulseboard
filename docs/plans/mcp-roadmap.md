@@ -4,7 +4,7 @@ PulseBoard already ships an MCP server (since v0.7.0): 23 tools and one prompt a
 
 |              |                                                                                 |
 | ------------ | ------------------------------------------------------------------------------- |
-| **Status**   | Phase 1 done (OAuth sign-in); phases 2 to 4 planned                             |
+| **Status**   | Phases 1 (OAuth sign-in) and 2 (tool coverage) done; phases 3 and 4 planned     |
 | **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                         |
 | **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work |
 | **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1) |
@@ -54,7 +54,7 @@ The fallback (own OAuth server minting Sanctum tokens) would have avoided a seco
 - SAML sign-in from the authorize page probably loses the "intended" URL: the IdP posts to the ACS cross-site, so the `SameSite=Lax` session cookie isn't sent and the user lands on the dashboard. Clicking Connect in Claude again then works, because the user is signed in. Not tested; fixing it means carrying the intended URL through `RelayState`. OIDC keeps it (callback is a top-level GET).
 - Registered clients are never pruned. `passport:purge` cleans tokens, not clients; a scheduled prune of clients with no tokens after a day would keep `oauth_clients` small.
 - `.env.example` doesn't list the new variables yet (README and `docs/mcp-server.md` do).
-- Phase 2's idea of hiding `manage` tools from tokens without `manage` applies to OAuth tokens too: check `tokenCan('manage')`, which works for both.
+- Phase 2 hides `manage` tools from tokens without `manage` via `tokenCan('manage')`, which works for OAuth tokens too: the consent screen's "Read, write and manage" level grants it. Profile → API tokens can create manage tokens as well.
 
 ## Phase 2: Tool coverage parity
 
