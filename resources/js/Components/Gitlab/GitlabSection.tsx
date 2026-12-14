@@ -201,8 +201,9 @@ export default function GitlabSection({
                             {...params}
                             placeholder="Select a project..."
                             slotProps={{
+                                ...params.slotProps,
                                 input: {
-                                    ...params.InputProps,
+                                    ...params.slotProps.input,
                                     endAdornment: (
                                         <>
                                             {settingProject && (
@@ -211,7 +212,7 @@ export default function GitlabSection({
                                                     sx={{ mr: 1 }}
                                                 />
                                             )}
-                                            {params.InputProps.endAdornment}
+                                            {params.slotProps.input.endAdornment}
                                         </>
                                     ),
                                 },

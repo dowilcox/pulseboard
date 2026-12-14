@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 PulseBoard is a self-hosted Kanban project management app with GitLab and Figma integrations, real-time collaboration (Laravel Reverb WebSockets), SAML2 SSO, and a token-authenticated REST API.
 
-**Stack:** Laravel 13 (Octane/FrankenPHP) + Inertia.js v3 + React 19 + TypeScript + MUI v6 (no Tailwind). MySQL 8.4, Redis 8.
+**Stack:** Laravel 13 (Octane/FrankenPHP) + Inertia.js v3 + React 19 + TypeScript + MUI v9 (no Tailwind). MySQL 8.4, Redis 8.
 
 ## Commands
 
@@ -94,7 +94,7 @@ Key relationships: Organization -> Teams -> Boards -> Columns (ordered by `sort_
 
 ### Frontend Styling
 
-MUI v6 components exclusively - no Tailwind. Use `sx` prop for styling. Theme is "Harbor" with **dark (default) and light color schemes**: MUI theme in `resources/js/theme/index.ts` (CSS theme variables, `colorSchemes`, selector `data-color-scheme` on `<html>`), design tokens in `resources/js/theme/harbor.ts`. `harbor.*` color tokens are CSS variables (`var(--hb-…)`) that switch with the scheme, so always style with `harbor.*` or palette keys (`text.secondary`, `primary.main`) — never hard-code hex/rgba or `#fff`; on an `accent`/`danger`/`success` fill use `harbor.onAccent`/`onDanger`/`onSuccess`. Tint user-chosen colors (labels, custom-field options) with `colorTint()` from `resources/js/utils/colorTint.ts`. When adding or changing a token, add values to both `harborLight` and `harborDark` and run `npm run test:run -- harbor` (`harbor.contrast.test.ts` audits every pairing against WCAG AA). The mode (`light`/`dark`/`system`) is saved in `users.theme_preference` via `profile.ui-preferences.update` and mirrored in localStorage (`pulseboard-color-mode`); an inline script in `resources/views/app.blade.php` applies it before first paint. Components switch it with `useColorMode()` (`resources/js/theme/useColorMode.ts`); users pick it in the account menu or Profile → Appearance.
+MUI v9 components exclusively - no Tailwind. Use `sx` prop for styling (v9 removed system props like `fontWeight={600}` on Typography/Box/Stack/Link) and `slotProps` instead of deprecated `*Props` such as `inputProps`; see the MUI notes in `docs/development.md`. Theme is "Harbor" with **dark (default) and light color schemes**: MUI theme in `resources/js/theme/index.ts` (CSS theme variables, `colorSchemes`, selector `data-color-scheme` on `<html>`), design tokens in `resources/js/theme/harbor.ts`. `harbor.*` color tokens are CSS variables (`var(--hb-…)`) that switch with the scheme, so always style with `harbor.*` or palette keys (`text.secondary`, `primary.main`) — never hard-code hex/rgba or `#fff`; on an `accent`/`danger`/`success` fill use `harbor.onAccent`/`onDanger`/`onSuccess`. Tint user-chosen colors (labels, custom-field options) with `colorTint()` from `resources/js/utils/colorTint.ts`. When adding or changing a token, add values to both `harborLight` and `harborDark` and run `npm run test:run -- harbor` (`harbor.contrast.test.ts` audits every pairing against WCAG AA). The mode (`light`/`dark`/`system`) is saved in `users.theme_preference` via `profile.ui-preferences.update` and mirrored in localStorage (`pulseboard-color-mode`); an inline script in `resources/views/app.blade.php` applies it before first paint. Components switch it with `useColorMode()` (`resources/js/theme/useColorMode.ts`); users pick it in the account menu or Profile → Appearance.
 
 **Important:** Import Grid from `@mui/material/Grid` (`Grid2` no longer exists, and `GridLegacy` was removed in v9). The `size` prop syntax: `<Grid size={{ xs: 12, sm: 6, md: 4 }}>`.
 
@@ -144,6 +144,6 @@ MySQL 8.4. All tables use UUID PKs. Pivot tables cascade on delete; entity table
 
 ## Docs
 
-Full documentation index: `docs/README.md`. SAML2 SSO setup guide: `docs/saml-configuration.md`. MCP server for AI agents (`laravel/mcp`, streamable HTTP at `/mcp`, Sanctum tokens; server/tools in `app/Mcp/`, route in `routes/ai.php`, tools must call existing Actions): `docs/mcp-server.md`. Board custom fields (user, admin and API docs): `docs/custom-fields.md`. README covers environment variables and deployment. Planned work (not started) lives in `docs/plans/`, e.g. the MCP roadmap `docs/plans/mcp-roadmap.md` and the MUI v6 → v9 upgrade `docs/plans/mui-upgrade.md`.
+Full documentation index: `docs/README.md`. SAML2 SSO setup guide: `docs/saml-configuration.md`. MCP server for AI agents (`laravel/mcp`, streamable HTTP at `/mcp`, Sanctum tokens; server/tools in `app/Mcp/`, route in `routes/ai.php`, tools must call existing Actions): `docs/mcp-server.md`. Board custom fields (user, admin and API docs): `docs/custom-fields.md`. README covers environment variables and deployment. Planned work (not started) lives in `docs/plans/`, e.g. the MCP roadmap `docs/plans/mcp-roadmap.md`.
 
 OIDC SSO setup guide (generic + Keycloak/Entra ID/Google/Okta/Authentik recipes, account-linking rules, logout, troubleshooting): `docs/oidc-configuration.md`.

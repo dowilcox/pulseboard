@@ -523,8 +523,9 @@ export default function Teams({ adminTeams: teams }: Props) {
                                 label="Search users"
                                 placeholder="Type a name or email..."
                                 slotProps={{
+                                    ...params.slotProps,
                                     input: {
-                                        ...params.InputProps,
+                                        ...params.slotProps.input,
                                         endAdornment: (
                                             <>
                                                 {userSearchLoading ? (
@@ -532,7 +533,7 @@ export default function Teams({ adminTeams: teams }: Props) {
                                                         size={20}
                                                     />
                                                 ) : null}
-                                                {params.InputProps.endAdornment}
+                                                {params.slotProps.input.endAdornment}
                                             </>
                                         ),
                                     },

@@ -123,7 +123,7 @@ export function SnackbarProvider({ children }: PropsWithChildren) {
     }, [errors, showSnackbar]);
 
     const handleClose = (
-        _event?: React.SyntheticEvent | Event,
+        _event?: React.SyntheticEvent | Event | null,
         reason?: string,
     ) => {
         if (reason === "clickaway") return;

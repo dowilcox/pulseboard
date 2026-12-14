@@ -13,7 +13,7 @@ This guide is for people changing PulseBoard's code. The canonical, more detaile
 | Policies      | `app/Policies/`                                                                                      | `TeamPolicy`, `BoardPolicy`, `TaskPolicy`, `CommentPolicy`, sharing `Concerns/ChecksTeamRoles`.                                             |
 | Services      | `app/Services/`                                                                                      | `ActivityLogger`, `TaskActivityNotifier`, `TaskAutomationDispatcher`, `MentionParser`, GitLab/Figma API clients, `SamlService`.             |
 | Models        | `app/Models/`                                                                                        | UUID keys (`HasUuids`), `$guarded = []`. Team/Board bind by slug (or UUID), Task by number within the board.                                |
-| Frontend      | `resources/js/`                                                                                      | Inertia v3 + React 19 + TypeScript + MUI v6 (no Tailwind). Pages in `Pages/`, types in `types/index.d.ts`, Harbor theme in `theme/`.        |
+| Frontend      | `resources/js/`                                                                                      | Inertia v3 + React 19 + TypeScript + MUI v9 (no Tailwind). Pages in `Pages/`, types in `types/index.d.ts`, Harbor theme in `theme/`.        |
 
 ### The activity pipeline
 
@@ -106,7 +106,26 @@ Conventions:
 
 - PHP: snake_case columns, UUID primary keys, `$guarded = []`, validation in Form Requests.
 - TypeScript/React: PascalCase components, camelCase functions, the `@/` alias for `resources/js/`.
-- Styling: MUI components and the `sx` prop only. Import Grid from `@mui/material/Grid2` and use `size={{ xs: 12, md: 6 }}`. Use the Harbor tokens from `resources/js/theme/harbor.ts` — they are CSS variables that follow the dark/light scheme, so never hard-code colors; add new tokens to both schemes and keep `harbor.contrast.test.ts` green.
+- Styling: MUI components and the `sx` prop only. Import Grid from `@mui/material/Grid` and use `size={{ xs: 12, md: 6 }}`. Use the Harbor tokens from `resources/js/theme/harbor.ts` — they are CSS variables that follow the dark/light scheme, so never hard-code colors; add new tokens to both schemes and keep `harbor.contrast.test.ts` green.
+- MUI v9 (upgraded from v6 in December 2026) dropped several older APIs. Write new code in the current form:
+    - **No system props.** `<Typography color="text.secondary" fontWeight={600}>` no longer works on Typography, Link, Box, Stack or Grid. Put them in `sx`. Palette shortcuts such as `color="primary"` on Typography and Link are still props. Icons are not affected: `<SomeIcon fontSize="small" />` is the SvgIcon size prop, not a system prop.
+    - **`slotProps`, not `*Props`.** Use `slotProps={{ htmlInput: … }}` instead of `inputProps` on TextField, `slotProps={{ input: … }}` on Switch, `slotProps={{ primary: { sx: … } }}` instead of `primaryTypographyProps` on ListItemText, `slots={{ popper: … }}` instead of `PopperComponent`, and `slotProps={{ transition: … }}` instead of `TransitionProps`. `Select` `inputProps` is still supported.
+    - **Autocomplete.** Use `renderValue`/`getItemProps` (not `renderTags`/`getTagProps`). In `renderInput`, `params.InputProps`/`params.inputProps` are gone; spread `params.slotProps` and every slot you override, or the input loses the `ref` that anchors the popup:
+
+        ```tsx
+        <TextField
+            {...params}
+            slotProps={{
+                ...params.slotProps,
+                htmlInput: { ...params.slotProps.htmlInput, "aria-label": "Add labels" },
+            }}
+        />
+        ```
+
+    - **Theme overrides.** Variant/color class keys such as `MuiButton.styleOverrides.outlinedPrimary` were removed. Add a `variants` entry to `root` keyed on `{ variant, color }` (see `MuiButton` in `resources/js/theme/index.ts`).
+    - **Icons.** The legacy `*Outline` icons (`DeleteOutline`, `PersonOutline`, `CheckCircleOutline`, ...) were removed. Import the identical `*OutlineOutlined` icon (e.g. `@mui/icons-material/DeleteOutlineOutlined`). `ChatBubbleOutlined` and `ErrorOutlined` are filled and look different.
+    - **Behavior.** `ListItemIcon` defaults to a 36px min-width (inside a `MenuItem` it always was). `MenuItem` throws outside a `Menu`/`MenuList`/`Select`. Enter/Space clicks on buttons bubble to ancestors. A ButtonBase whose `component` renders a non-button may need `nativeButton={false}`; the dev console warns when it does. Switch inputs have `role="switch"`, so tests should query that role.
+    - MUI codemods: `npx @mui/codemod@latest <transform> resources/js`. They reformat touched files and can over-match (the `v9.0.0/system-props` transform treated `LinkIcon` as `Link`), so review the diff.
 - User-submitted rich text must go through `App\Support\RichTextSanitizer` on the server.
 - Commits: conventional commits (`feat:`, `fix:`, `docs:`, `chore:`).
 
@@ -164,4 +183,3 @@ Keep these in sync:
 
 - [CLAUDE.md](../CLAUDE.md): architecture notes and commands.
 - [REST API](api.md), [Real-time](real-time.md), [Administration](administration.md).
-- [MUI upgrade](plans/mui-upgrade.md): planned MUI v6 → v9 upgrade (not started).

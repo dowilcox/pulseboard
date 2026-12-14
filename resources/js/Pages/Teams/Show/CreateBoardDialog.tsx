@@ -2,7 +2,7 @@ import ConfirmDialog from "@/Components/Common/ConfirmDialog";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
 import type { BoardTemplate, PageProps, Team } from "@/types";
 import { useForm, usePage } from "@inertiajs/react";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import Alert from "@mui/material/Alert";
@@ -424,7 +424,7 @@ function TemplateList({
                                     slotProps={{
                                         primary: {
                                             variant: "body2",
-                                            fontWeight: 600,
+                                            sx: { fontWeight: 600 },
                                         },
                                         secondary: {
                                             variant: "caption",

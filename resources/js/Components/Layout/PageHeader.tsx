@@ -142,7 +142,7 @@ function TeamSwitcherCrumb({
                                 slotProps={{
                                     primary: {
                                         noWrap: true,
-                                        fontWeight: current ? 800 : 600,
+                                        sx: { fontWeight: current ? 800 : 600 },
                                     },
                                 }}
                             />

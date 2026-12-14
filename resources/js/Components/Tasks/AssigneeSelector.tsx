@@ -49,8 +49,9 @@ export default function AssigneeSelector({
                     size="small"
                     placeholder="Add assignees..."
                     slotProps={{
+                        ...params.slotProps,
                         htmlInput: {
-                            ...params.inputProps,
+                            ...params.slotProps.htmlInput,
                             "aria-label": "Add assignees",
                         },
                     }}

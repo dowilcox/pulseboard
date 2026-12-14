@@ -47,8 +47,9 @@ export default function LabelSelector({
                     size="small"
                     placeholder="Add labels..."
                     slotProps={{
+                        ...params.slotProps,
                         htmlInput: {
-                            ...params.inputProps,
+                            ...params.slotProps.htmlInput,
                             "aria-label": "Add labels",
                         },
                     }}

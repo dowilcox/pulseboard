@@ -100,8 +100,9 @@ export default function GitlabProjectSearch({
                     label="Search GitLab projects"
                     placeholder="Type to search..."
                     slotProps={{
+                        ...params.slotProps,
                         input: {
-                            ...params.InputProps,
+                            ...params.slotProps.input,
                             endAdornment: (
                                 <>
                                     {loading && (
@@ -110,7 +111,7 @@ export default function GitlabProjectSearch({
                                             aria-label="Searching projects"
                                         />
                                     )}
-                                    {params.InputProps.endAdornment}
+                                    {params.slotProps.input.endAdornment}
                                 </>
                             ),
                         },

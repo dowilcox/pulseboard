@@ -573,8 +573,9 @@ function AddMemberDialog({
                                     "Type at least 2 characters."
                                 }
                                 slotProps={{
+                                    ...params.slotProps,
                                     input: {
-                                        ...params.InputProps,
+                                        ...params.slotProps.input,
                                         endAdornment: (
                                             <>
                                                 {loading ? (
@@ -582,7 +583,7 @@ function AddMemberDialog({
                                                         size={20}
                                                     />
                                                 ) : null}
-                                                {params.InputProps.endAdornment}
+                                                {params.slotProps.input.endAdornment}
                                             </>
                                         ),
                                     },

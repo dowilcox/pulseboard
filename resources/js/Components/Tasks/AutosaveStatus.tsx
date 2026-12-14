@@ -1,7 +1,7 @@
 import { harbor } from "@/theme/harbor";
 import type { AutosaveStatus as Status } from "@/utils/autosaveQueue";
 import CheckIcon from "@mui/icons-material/Check";
-import ErrorOutlineIcon from "@mui/icons-material/ErrorOutline";
+import ErrorOutlineIcon from "@mui/icons-material/ErrorOutlineOutlined";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import CircularProgress from "@mui/material/CircularProgress";

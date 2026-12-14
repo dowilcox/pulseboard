@@ -3,7 +3,7 @@ import { harborAvatarColor } from "@/theme/harbor";
 import type { Team } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import Alert from "@mui/material/Alert";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";

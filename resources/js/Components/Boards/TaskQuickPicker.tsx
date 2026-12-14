@@ -214,8 +214,9 @@ function AssigneePicker({
                         placeholder="Search members"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Assignees for ${label}`,
                             },
                         }}
@@ -308,8 +309,9 @@ function LabelPicker({
                         placeholder="Search labels"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Labels for ${label}`,
                             },
                         }}
@@ -534,8 +536,9 @@ function MovePicker({
                         placeholder="Search columns"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Move ${label} to column`,
                             },
                         }}

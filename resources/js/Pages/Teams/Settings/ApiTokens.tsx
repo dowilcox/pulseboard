@@ -7,7 +7,7 @@ import type { PersonalAccessToken, Team, User } from "@/types";
 import { Link, router, useForm } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
 import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
