@@ -9,14 +9,19 @@ use App\Mcp\Tools\AssignTask;
 use App\Mcp\Tools\CompleteTask;
 use App\Mcp\Tools\CreateTask;
 use App\Mcp\Tools\DeleteTask;
+use App\Mcp\Tools\DownloadAttachment;
 use App\Mcp\Tools\GetBoard;
 use App\Mcp\Tools\GetBoardActivity;
 use App\Mcp\Tools\GetTask;
+use App\Mcp\Tools\GetTaskIntegrations;
+use App\Mcp\Tools\GetTeamStats;
+use App\Mcp\Tools\ListAttachments;
 use App\Mcp\Tools\ListBoards;
 use App\Mcp\Tools\ListComments;
 use App\Mcp\Tools\ListNotifications;
 use App\Mcp\Tools\ListTasks;
 use App\Mcp\Tools\ListTeams;
+use App\Mcp\Tools\ListTemplates;
 use App\Mcp\Tools\MarkNotificationsRead;
 use App\Mcp\Tools\MoveTask;
 use App\Mcp\Tools\MyTasks;
@@ -84,6 +89,11 @@ class PulseBoardServer extends Server
         ListComments::class,
         GetBoardActivity::class,
         ListNotifications::class,
+        GetTeamStats::class,
+        ListTemplates::class,
+        ListAttachments::class,
+        DownloadAttachment::class,
+        GetTaskIntegrations::class,
 
         // Write (token ability "write")
         CreateTask::class,
