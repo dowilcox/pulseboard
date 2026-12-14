@@ -189,6 +189,20 @@ Requires PHP 8.5+, Composer, Node.js 24 (LTS), MySQL 8.4, and Redis 8 running lo
 
 > **Important:** `REVERB_APP_ID` must be set — Reverb will silently exit every 60 seconds if it is null. `REVERB_HOST` should be the public hostname that browsers connect to (e.g. `ws.board.example.com`). When behind a TLS-terminating reverse proxy, set `REVERB_PORT=443` and `REVERB_SCHEME=https`. The internal Reverb server always listens on port 8080 regardless of these settings.
 
+### MCP Server (AI agents)
+
+See [docs/mcp-server.md](docs/mcp-server.md) for setup, including OAuth sign-in for Claude.ai and Claude Desktop.
+
+| Variable                                      | Description                                                                                                            | Default                              |
+| --------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------- | ------------------------------------ |
+| `MCP_ENABLED`                                 | Serve the MCP endpoint at `/mcp`                                                                                       | `true`                               |
+| `MCP_RATE_LIMIT`                              | MCP requests per minute per user                                                                                       | `120`                                |
+| `MCP_OAUTH_ENABLED`                           | Let MCP clients sign in with OAuth (Claude.ai and Claude Desktop connectors); needs a public HTTPS `APP_URL`           | `false`                              |
+| `MCP_REDIRECT_DOMAINS`                        | Comma-separated redirect domains OAuth clients may register (`http://localhost` covers loopback addresses on any port) | `https://claude.ai,http://localhost` |
+| `MCP_OAUTH_ACCESS_TOKEN_TTL`                  | OAuth access token lifetime, in minutes                                                                                | `60`                                 |
+| `MCP_OAUTH_REFRESH_TOKEN_TTL`                 | OAuth refresh token lifetime, in days                                                                                  | `30`                                 |
+| `PASSPORT_PRIVATE_KEY`, `PASSPORT_PUBLIC_KEY` | OAuth signing keys (PEM). If unset, `storage/oauth-*.key` is used; the Docker image creates them when OAuth is on      |                                      |
+
 ### Logging
 
 | Variable      | Description                                             | Default  |
@@ -291,7 +305,7 @@ Deleting a board or team cascades through Eloquent (not DB-level cascades) to en
 
 A REST API is available at `/api/v1/` authenticated via Sanctum personal access tokens. Endpoints cover teams, boards, tasks, and comments. Tokens can be created from the user profile or via the admin panel for bot users.
 
-AI agents (Claude Code, Cursor, etc.) can connect to the MCP server at `/mcp` with the same tokens — see [docs/mcp-server.md](docs/mcp-server.md).
+AI agents (Claude Code, Cursor, etc.) can connect to the MCP server at `/mcp` with the same tokens. Claude.ai and Claude Desktop can sign in with OAuth instead when `MCP_OAUTH_ENABLED` is on — see [docs/mcp-server.md](docs/mcp-server.md).
 
 ## Production Deployment
 

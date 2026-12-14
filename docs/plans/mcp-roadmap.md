@@ -4,14 +4,14 @@ PulseBoard already ships an MCP server (since v0.7.0): 23 tools and one prompt a
 
 |              |                                                                                 |
 | ------------ | ------------------------------------------------------------------------------- |
-| **Status**   | Planned, not started                                                            |
+| **Status**   | Phase 1 done (OAuth sign-in); phases 2 to 4 planned                             |
 | **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                         |
 | **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work |
 | **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1) |
 
 ## Gaps
 
-1. **Auth.** Bearer tokens only. That works in Claude Code (`--header`), but Claude.ai and Claude Desktop remote connectors authenticate with OAuth and cannot send a custom `Authorization` header, so the docs point people at the `mcp-remote` bridge.
+1. **Auth.** _(Solved in Phase 1.)_ Bearer tokens only. That works in Claude Code (`--header`), but Claude.ai and Claude Desktop remote connectors authenticate with OAuth and cannot send a custom `Authorization` header, so the docs point people at the `mcp-remote` bridge.
 2. **Coverage.** The skill covers about 80 REST endpoints; the MCP server has 23 tools. The whole `manage` tier (teams, members, boards, columns, labels, custom fields) is missing, and so are many content operations.
 3. **Protocol features.** No resources, no structured tool output, and only one prompt.
 
@@ -27,6 +27,34 @@ This is the change that turns "bearer-token server" into a server any MCP client
 - **Profile → API tokens:** list connected OAuth apps with a revoke action next to personal access tokens.
 - **Config:** `mcp.redirect_domains` (claude.ai plus localhost for development) and an `MCP_OAUTH_ENABLED` flag so self-hosters can stay on bearer tokens only.
 - Remember `UniqueSlug`: any new top-level path (for example `oauth`, `.well-known`) must be a reserved team slug, like `mcp` already is.
+
+### Outcome (2026-12-14)
+
+**Approach: Laravel Passport next to Sanctum, not the custom fallback.** The spike showed the coexistence problem is narrow and solvable without touching either package:
+
+- The two `HasApiTokens` traits can't both be used on `User`: both declare `$accessToken` with different definitions, which is a fatal trait conflict that `insteadof` can't resolve. Passport 13's `OAuthenticatable` contract can't be implemented either, because it types `tokens(): HasMany`, `createToken(): PersonalAccessTokenResult` and `withAccessToken(?ScopeAuthorizable)` for Passport only, while the app relies on Sanctum's `tokens()` and `createToken()` everywhere.
+- Neither is needed. Passport references `OAuthenticatable` only in docblocks; at runtime its token guard calls `withAccessToken()`, and tools call `currentAccessToken()` and `tokenCan()`. Sanctum's untyped versions of those accept Passport's `AccessToken` as well, and `tokenCan()` delegates to the token's own `can()`, which checks abilities for Sanctum and scopes for Passport. So `User` keeps only Sanctum's trait and gains `oauthAccessTokens()` and `revokeOAuthAccess()`.
+- `/mcp` uses `auth:sanctum,passport` (Sanctum first, so existing tokens behave exactly as before). The REST API stays `auth:sanctum`.
+- OAuth scopes reuse the ability names (`read`, `write`, `manage`, plus laravel/mcp's `mcp:use`), so `PulseBoardTool::ensureTokenAbility()` needed no logic change. A Passport token model subclass exposes the scopes as `abilities`, so `whoami` reports them like a Sanctum token's.
+- `McpOAuthTest` proves it: both token types on `/mcp`, `tokenCan()` agreeing for read/write/manage across both, Sanctum tokens still working on `/mcp` and `/api/v1`, and Passport tokens refused by `/api/v1`.
+
+The fallback (own OAuth server minting Sanctum tokens) would have avoided a second token system, but meant writing and maintaining PKCE, code storage, refresh rotation and registration ourselves. Passport plus `Mcp::oauthRoutes()` gives all of that maintained upstream, at the cost of four tables and a signing key pair.
+
+**What was built:**
+
+- `MCP_OAUTH_ENABLED` (default `false`: it opens public registration endpoints, needs signing keys and is only useful on an internet-facing instance) and `MCP_REDIRECT_DOMAINS` (`mcp.redirect_domains`, default `https://claude.ai,http://localhost`). Token lifetimes: 60-minute access tokens, 30-day refresh tokens, both configurable.
+- Passport's own routes are off (`Passport::ignoreRoutes()`); `routes/ai.php` registers only the authorization code flow: `GET/POST/DELETE /oauth/authorize` behind `web` + `auth` (so SSO users sign in through SSO) and `POST /oauth/token`, plus `Mcp::oauthRoutes()` for metadata and `POST /oauth/register`. No password, implicit or device grants, no Passport personal access tokens.
+- Consent screen (`Pages/OAuth/Authorize.tsx`): read / write / manage, shown on every sign-in. A custom approve controller replaces the requested scopes with the chosen level.
+- Profile → API tokens → Connected apps, with Disconnect. Deactivating or deleting a user revokes their OAuth tokens.
+- `oauth` and `.well-known` are reserved team slugs. Rate limits on registration (10/min per IP) and the token endpoint. The Docker entrypoint creates the Passport keys in `storage/` when OAuth is on; `passport:purge` runs daily.
+
+**Follow-ups:**
+
+- Manual check with a real Claude.ai connector against a public HTTPS test server (local can't be reached by Claude.ai).
+- SAML sign-in from the authorize page probably loses the "intended" URL: the IdP posts to the ACS cross-site, so the `SameSite=Lax` session cookie isn't sent and the user lands on the dashboard. Clicking Connect in Claude again then works, because the user is signed in. Not tested; fixing it means carrying the intended URL through `RelayState`. OIDC keeps it (callback is a top-level GET).
+- Registered clients are never pruned. `passport:purge` cleans tokens, not clients; a scheduled prune of clients with no tokens after a day would keep `oauth_clients` small.
+- `.env.example` doesn't list the new variables yet (README and `docs/mcp-server.md` do).
+- Phase 2's idea of hiding `manage` tools from tokens without `manage` applies to OAuth tokens too: check `tokenCan('manage')`, which works for both.
 
 ## Phase 2: Tool coverage parity
 
@@ -77,8 +105,8 @@ Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (s
 ## Phase 4: Retire the skill and update docs
 
 - Reduce `~/.claude/skills/pulseboard-api` to a short pointer to the MCP server, or delete it. Its REST reference duplicates [REST API v1](../api.md).
-- Rewrite the connection section of [MCP server](../mcp-server.md): OAuth for Claude.ai and Desktop, bearer token for Claude Code, drop the `mcp-remote` workaround. Update the tool table.
-- Update the README and the MCP line in `CLAUDE.md`.
+- ~~Rewrite the connection section of [MCP server](../mcp-server.md): OAuth for Claude.ai and Desktop, bearer token for Claude Code, drop the `mcp-remote` workaround.~~ Done in Phase 1. Update the tool table.
+- Update the README and the MCP line in `CLAUDE.md` for the new tools (both already describe OAuth).
 
 ## Testing
 
