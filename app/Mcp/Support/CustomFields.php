@@ -31,10 +31,10 @@ class CustomFields
             'name' => $field->name,
             'type' => $field->type,
             'options' => $field->hasOptions()
-                ? collect($field->options ?? [])->map(fn (array $o) => [
+                ? collect($field->options ?? [])->map(fn (array $o) => Presenter::compact([
                     'id' => $o['id'] ?? null,
                     'label' => $o['label'] ?? null,
-                ])->values()->all()
+                ]))->values()->all()
                 : null,
             'show_on_card' => (bool) $field->show_on_card,
         ]))->values()->all();

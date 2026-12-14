@@ -2,17 +2,21 @@
 
 namespace App\Mcp\Prompts;
 
+use App\Mcp\Prompts\Concerns\CompletesArguments;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
+use Laravel\Mcp\Server\Contracts\Completable;
 use Laravel\Mcp\Server\Prompt;
 use Laravel\Mcp\Server\Prompts\Argument;
 
 #[Name('board_standup')]
 #[Description('Write a stand-up style summary of a board: what got done, what is in progress, what is blocked or overdue, and what is coming up.')]
-class BoardStandup extends Prompt
+class BoardStandup extends Prompt implements Completable
 {
+    use CompletesArguments;
+
     public function arguments(): array
     {
         return [

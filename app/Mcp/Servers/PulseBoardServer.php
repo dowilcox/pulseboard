@@ -2,7 +2,13 @@
 
 namespace App\Mcp\Servers;
 
+use App\Mcp\Methods\ListResources;
+use App\Mcp\Methods\ReadResource;
 use App\Mcp\Prompts\BoardStandup;
+use App\Mcp\Prompts\DueSoon;
+use App\Mcp\Prompts\TriageBacklog;
+use App\Mcp\Resources\BoardResource;
+use App\Mcp\Resources\TaskResource;
 use App\Mcp\Tools\AddComment;
 use App\Mcp\Tools\AddDependency;
 use App\Mcp\Tools\AddFigmaLink;
@@ -87,6 +93,8 @@ class PulseBoardServer extends Server
 
         Identifiers: teams and boards accept a UUID or slug (a board can also be written "team-slug/board-slug"). Tasks accept a UUID, or their board-scoped number ("12" or "#12") together with `board`, or the combined ref "board-slug#12" that every task result includes. Columns and labels accept a UUID or their name; users accept "me", a UUID or an email. Custom fields (see `get_board`) are keyed by field name, with select values given as option labels.
 
+        Resources: pulseboard://{team}/{board} (a board with its open tasks) and pulseboard://{team}/{board}/tasks/{number} (one task with its comments) are read-only Markdown views of the same data, for attaching as context. Use the tools to act on them.
+
         Text: descriptions and comments are Markdown in and Markdown out. Mention a team member with <@USER_ID>; they are notified.
 
         Permissions: read tools work with any token. Tools that change data need a token with the "write" ability; with a read-only token they return a permission error, in which case tell the user instead of retrying. Changes are visible to the team in real time and are recorded in task activity under the token user's name.
@@ -108,6 +116,9 @@ class PulseBoardServer extends Server
 
     protected array $capabilities = [
         self::CAPABILITY_TOOLS => [
+            'listChanged' => false,
+        ],
+        self::CAPABILITY_RESOURCES => [
             'listChanged' => false,
         ],
         self::CAPABILITY_PROMPTS => [
@@ -186,7 +197,28 @@ class PulseBoardServer extends Server
         RemoveTeamMember::class,
     ];
 
+    /**
+     * Resource templates (read-only Markdown). resources/list also offers
+     * each of the user's boards; see App\Mcp\Methods\ListResources.
+     */
+    protected array $resources = [
+        BoardResource::class,
+        TaskResource::class,
+    ];
+
     protected array $prompts = [
         BoardStandup::class,
+        TriageBacklog::class,
+        DueSoon::class,
     ];
+
+    protected function boot(): void
+    {
+        // completion/complete for resource template variables and prompt
+        // arguments (team, board, task number).
+        $this->addCapability(self::CAPABILITY_COMPLETIONS);
+
+        $this->addMethod('resources/list', ListResources::class);
+        $this->addMethod('resources/read', ReadResource::class);
+    }
 }

@@ -2,12 +2,14 @@
 
 namespace App\Mcp\Tools;
 
+use App\Mcp\Support\OutputSchemas;
 use App\Mcp\Support\Presenter;
 use App\Models\Board;
 use App\Models\User;
 use Illuminate\Contracts\JsonSchema\JsonSchema;
 use Laravel\Mcp\Request;
 use Laravel\Mcp\Response;
+use Laravel\Mcp\ResponseFactory;
 use Laravel\Mcp\Server\Attributes\Description;
 use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
@@ -25,7 +27,17 @@ class ListBoards extends PulseBoardTool
         ];
     }
 
-    protected function run(Request $request, User $user): Response
+    public function outputSchema(JsonSchema $schema): array
+    {
+        return [
+            'boards' => $schema->array()->items(OutputSchemas::board($schema, [
+                'open_tasks' => $schema->integer()->required(),
+                'total_tasks' => $schema->integer()->required(),
+            ]))->required(),
+        ];
+    }
+
+    protected function run(Request $request, User $user): Response|ResponseFactory
     {
         $request->validate([
             'team' => ['nullable', 'string', 'max:255'],
