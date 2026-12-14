@@ -96,7 +96,7 @@ Key relationships: Organization -> Teams -> Boards -> Columns (ordered by `sort_
 
 MUI v6 components exclusively - no Tailwind. Use `sx` prop for styling. Theme is "Harbor" with **dark (default) and light color schemes**: MUI theme in `resources/js/theme/index.ts` (CSS theme variables, `colorSchemes`, selector `data-color-scheme` on `<html>`), design tokens in `resources/js/theme/harbor.ts`. `harbor.*` color tokens are CSS variables (`var(--hb-…)`) that switch with the scheme, so always style with `harbor.*` or palette keys (`text.secondary`, `primary.main`) — never hard-code hex/rgba or `#fff`; on an `accent`/`danger`/`success` fill use `harbor.onAccent`/`onDanger`/`onSuccess`. Tint user-chosen colors (labels, custom-field options) with `colorTint()` from `resources/js/utils/colorTint.ts`. When adding or changing a token, add values to both `harborLight` and `harborDark` and run `npm run test:run -- harbor` (`harbor.contrast.test.ts` audits every pairing against WCAG AA). The mode (`light`/`dark`/`system`) is saved in `users.theme_preference` via `profile.ui-preferences.update` and mirrored in localStorage (`pulseboard-color-mode`); an inline script in `resources/views/app.blade.php` applies it before first paint. Components switch it with `useColorMode()` (`resources/js/theme/useColorMode.ts`); users pick it in the account menu or Profile → Appearance.
 
-**Important:** MUI Grid v6 must be imported from `@mui/material/Grid2` (not `Grid`). The `size` prop syntax: `<Grid size={{ xs: 12, sm: 6, md: 4 }}>`.
+**Important:** Import Grid from `@mui/material/Grid` (`Grid2` no longer exists, and `GridLegacy` was removed in v9). The `size` prop syntax: `<Grid size={{ xs: 12, sm: 6, md: 4 }}>`.
 
 ### Type Definitions
 
