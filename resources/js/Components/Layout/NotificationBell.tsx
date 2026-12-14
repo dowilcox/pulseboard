@@ -194,7 +194,7 @@ export default function NotificationBell() {
                         id={headingId}
                         variant="subtitle2"
                         component="h2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Notifications
                     </Typography>
@@ -250,9 +250,13 @@ export default function NotificationBell() {
                     {notifications.length === 0 && error !== "fetch" && (
                         <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ px: 2, py: 3, textAlign: "center" }}
                             aria-live="polite"
+                            sx={{
+                                color: "text.secondary",
+                                px: 2,
+                                py: 3,
+                                textAlign: "center",
+                            }}
                         >
                             {loaded ? "You’re all caught up." : "Loading…"}
                         </Typography>

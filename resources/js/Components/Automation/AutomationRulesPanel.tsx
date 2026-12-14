@@ -726,7 +726,7 @@ export default function AutomationRulesPanel({
                         id="automation-rules-heading"
                         variant="subtitle1"
                         component="h2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Automation rules
                     </Typography>
@@ -740,14 +740,16 @@ export default function AutomationRulesPanel({
                 </Box>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
+                    sx={{ color: "text.secondary", mb: 2 }}
                 >
                     Rules run automatically when tasks on this board change.
                 </Typography>
 
                 {loading ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         Loading rules…
                     </Typography>
                 ) : loadError ? (
@@ -768,8 +770,7 @@ export default function AutomationRulesPanel({
                 ) : rules.length === 0 ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 2 }}
+                        sx={{ color: "text.secondary", py: 2 }}
                     >
                         No automation rules yet. Add a rule to automate routine
                         work.
@@ -821,20 +822,22 @@ export default function AutomationRulesPanel({
                                             the text below 4.5:1. */}
                                         <Typography
                                             variant="body2"
-                                            fontWeight={500}
                                             color={
                                                 rule.is_active
                                                     ? "text.primary"
                                                     : "text.secondary"
                                             }
+                                            sx={{ fontWeight: 500 }}
                                         >
                                             {rule.name}
                                             {!rule.is_active && (
                                                 <Typography
                                                     component="span"
                                                     variant="caption"
-                                                    color="text.secondary"
-                                                    sx={{ ml: 1 }}
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                        ml: 1,
+                                                    }}
                                                 >
                                                     Off
                                                 </Typography>
@@ -842,7 +845,7 @@ export default function AutomationRulesPanel({
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             When{" "}
                                             <Summary
@@ -1001,8 +1004,8 @@ export default function AutomationRulesPanel({
 
                         <Typography
                             variant="body2"
-                            color="text.secondary"
                             aria-live="polite"
+                            sx={{ color: "text.secondary" }}
                         >
                             When <Summary segments={preview.trigger} />, then{" "}
                             <Summary segments={preview.action} />.

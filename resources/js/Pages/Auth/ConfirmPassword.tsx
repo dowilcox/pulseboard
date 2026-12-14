@@ -22,7 +22,10 @@ export default function ConfirmPassword() {
         <>
             <Head title="Confirm Password" />
 
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 2 }}
+            >
                 This is a secure area of the application. Please confirm your
                 password before continuing.
             </Typography>

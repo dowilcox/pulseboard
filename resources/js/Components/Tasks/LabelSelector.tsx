@@ -46,9 +46,11 @@ export default function LabelSelector({
                     {...params}
                     size="small"
                     placeholder="Add labels..."
-                    inputProps={{
-                        ...params.inputProps,
-                        "aria-label": "Add labels",
+                    slotProps={{
+                        htmlInput: {
+                            ...params.inputProps,
+                            "aria-label": "Add labels",
+                        },
                     }}
                 />
             )}
@@ -71,9 +73,9 @@ export default function LabelSelector({
                     {option.name}
                 </Box>
             )}
-            renderTags={(value, getTagProps) =>
+            renderValue={(value, getItemProps) =>
                 value.map((label, index) => {
-                    const { key, ...rest } = getTagProps({ index });
+                    const { key, ...rest } = getItemProps({ index });
                     return (
                         <Chip
                             key={key}

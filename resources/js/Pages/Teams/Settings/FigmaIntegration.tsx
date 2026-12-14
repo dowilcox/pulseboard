@@ -160,7 +160,10 @@ export default function FigmaIntegration({ team, connections }: Props) {
                 }
             >
                 {connections.length === 0 ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         No Figma connections yet. Add a connection to start
                         linking designs to tasks.
                     </Typography>
@@ -198,7 +201,7 @@ export default function FigmaIntegration({ team, connections }: Props) {
                                         >
                                             <Typography
                                                 variant="body2"
-                                                fontWeight={600}
+                                                sx={{ fontWeight: 600 }}
                                             >
                                                 {connection.name}
                                             </Typography>

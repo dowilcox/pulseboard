@@ -124,7 +124,10 @@ export default function SsoConfigurationPage({
                             mb: 2,
                         }}
                     >
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
                             Configure OpenID Connect and SAML2 single sign-on
                             providers. Each active provider gets its own button
                             on the login page.
@@ -144,7 +147,7 @@ export default function SsoConfigurationPage({
                             variant="outlined"
                             sx={{ p: 4, textAlign: "center" }}
                         >
-                            <Typography color="text.secondary">
+                            <Typography sx={{ color: "text.secondary" }}>
                                 No SSO providers configured. Add one to enable
                                 enterprise single sign-on.
                             </Typography>

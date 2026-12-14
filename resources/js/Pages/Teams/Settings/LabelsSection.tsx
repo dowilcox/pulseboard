@@ -104,8 +104,7 @@ export default function LabelsSection({ team, labels, canManage }: Props) {
                 {labels.length === 0 ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 1 }}
+                        sx={{ color: "text.secondary", py: 1 }}
                     >
                         {canManage
                             ? "No labels yet. Add a label to categorize tasks."
@@ -292,8 +291,7 @@ export default function LabelsSection({ team, labels, canManage }: Props) {
                             <Typography
                                 id="add-label-color-label"
                                 variant="body2"
-                                color="text.secondary"
-                                sx={{ mb: 1 }}
+                                sx={{ color: "text.secondary", mb: 1 }}
                             >
                                 Color
                             </Typography>
@@ -316,8 +314,8 @@ export default function LabelsSection({ team, labels, canManage }: Props) {
                                 <Box sx={{ mt: 2 }}>
                                     <Typography
                                         variant="caption"
-                                        color="text.secondary"
                                         component="div"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         Preview
                                     </Typography>

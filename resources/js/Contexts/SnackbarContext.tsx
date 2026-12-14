@@ -141,8 +141,10 @@ export function SnackbarProvider({ children }: PropsWithChildren) {
                 open={open}
                 autoHideDuration={6000}
                 onClose={handleClose}
-                TransitionProps={{ onExited: handleExited }}
                 anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+                slotProps={{
+                    transition: { onExited: handleExited },
+                }}
             >
                 {current ? (
                     <Alert

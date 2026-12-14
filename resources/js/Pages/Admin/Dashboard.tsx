@@ -77,13 +77,13 @@ export default function Dashboard({ stats }: Props) {
                                             <Typography
                                                 variant="h4"
                                                 component="p"
-                                                fontWeight={700}
+                                                sx={{ fontWeight: 700 }}
                                             >
                                                 {stats[card.key]}
                                             </Typography>
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {card.label}
                                             </Typography>
@@ -118,13 +118,13 @@ export default function Dashboard({ stats }: Props) {
                                     <Typography
                                         variant="subtitle1"
                                         component="h3"
-                                        fontWeight={600}
+                                        sx={{ fontWeight: 600 }}
                                     >
                                         Manage Users
                                     </Typography>
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         Create, edit, and manage user accounts
                                     </Typography>
@@ -151,13 +151,13 @@ export default function Dashboard({ stats }: Props) {
                                     <Typography
                                         variant="subtitle1"
                                         component="h3"
-                                        fontWeight={600}
+                                        sx={{ fontWeight: 600 }}
                                     >
                                         Team Oversight
                                     </Typography>
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         View teams, members, and boards
                                     </Typography>

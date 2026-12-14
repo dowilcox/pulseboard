@@ -114,7 +114,7 @@ export default function GitlabRefsList({ task, teamSlug, boardSlug }: Props) {
                             secondary={
                                 <Typography
                                     variant="caption"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     {ref.state} · {ref.author}
                                 </Typography>

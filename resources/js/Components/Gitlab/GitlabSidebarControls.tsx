@@ -152,7 +152,7 @@ export default function GitlabSidebarControls({
                             </Typography>
                             <Typography
                                 variant="caption"
-                                color="text.secondary"
+                                sx={{ color: "text.secondary" }}
                             >
                                 {option.path_with_namespace}
                             </Typography>

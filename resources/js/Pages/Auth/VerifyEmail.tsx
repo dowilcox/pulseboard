@@ -24,7 +24,10 @@ export default function VerifyEmail({ status }: VerifyEmailProps) {
         <>
             <Head title="Email Verification" />
 
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 2 }}
+            >
                 Thanks for signing up! Before getting started, could you verify
                 your email address by clicking on the link we just emailed to
                 you? If you didn't receive the email, we will gladly send you

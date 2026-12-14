@@ -59,8 +59,7 @@ export default function Error({ status }: Props) {
                 </Typography>
                 <Typography
                     variant="body1"
-                    color="text.secondary"
-                    sx={{ mt: 1, maxWidth: 400 }}
+                    sx={{ color: "text.secondary", mt: 1, maxWidth: 400 }}
                 >
                     {description}
                 </Typography>

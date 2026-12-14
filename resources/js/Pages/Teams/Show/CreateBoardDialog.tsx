@@ -218,8 +218,7 @@ export default function CreateBoardDialog({
                                     <Typography
                                         id="create-board-template-label"
                                         variant="body2"
-                                        fontWeight={600}
-                                        sx={{ mb: 1 }}
+                                        sx={{ fontWeight: 600, mb: 1 }}
                                     >
                                         Choose a template
                                     </Typography>
@@ -247,8 +246,10 @@ export default function CreateBoardDialog({
                                         templates.length === 0 && (
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
-                                                sx={{ py: 1 }}
+                                                sx={{
+                                                    color: "text.secondary",
+                                                    py: 1,
+                                                }}
                                             >
                                                 You haven't saved any board
                                                 templates yet. Save an existing

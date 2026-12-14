@@ -288,9 +288,12 @@ export default function AttachmentList({
                 <Box sx={{ mb: 2 }}>
                     <Typography
                         variant="caption"
-                        color="text.secondary"
-                        fontWeight={600}
-                        sx={{ mb: 1, display: "block" }}
+                        sx={{
+                            color: "text.secondary",
+                            fontWeight: 600,
+                            mb: 1,
+                            display: "block",
+                        }}
                     >
                         Images ({imageAttachments.length})
                     </Typography>
@@ -417,9 +420,12 @@ export default function AttachmentList({
                 <Box>
                     <Typography
                         variant="caption"
-                        color="text.secondary"
-                        fontWeight={600}
-                        sx={{ mb: 0.5, display: "block" }}
+                        sx={{
+                            color: "text.secondary",
+                            fontWeight: 600,
+                            mb: 0.5,
+                            display: "block",
+                        }}
                     >
                         Files ({fileAttachments.length})
                     </Typography>
@@ -483,8 +489,8 @@ export default function AttachmentList({
                                         </Link>
                                     }
                                     secondary={`${formatFileSize(attachment.file_size)} ${attachment.user ? `by ${attachment.user.name}` : ""}`}
-                                    secondaryTypographyProps={{
-                                        variant: "caption",
+                                    slotProps={{
+                                        secondary: { variant: "caption" },
                                     }}
                                 />
                             </ListItem>

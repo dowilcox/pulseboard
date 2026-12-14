@@ -274,10 +274,10 @@ export default function FigmaSection({
                                             target="_blank"
                                             rel="noopener noreferrer"
                                             variant="body2"
-                                            fontWeight={500}
                                             underline="hover"
                                             noWrap
                                             sx={{
+                                                fontWeight: 500,
                                                 flex: 1,
                                                 display: "flex",
                                                 alignItems: "center",
@@ -318,9 +318,11 @@ export default function FigmaSection({
                                     {hasNodeContext && (
                                         <Typography
                                             variant="caption"
-                                            color="text.secondary"
                                             noWrap
-                                            display="block"
+                                            sx={{
+                                                color: "text.secondary",
+                                                display: "block",
+                                            }}
                                         >
                                             in {fileName}
                                         </Typography>
@@ -357,9 +359,11 @@ export default function FigmaSection({
                                     {link.last_modified_at && (
                                         <Typography
                                             variant="caption"
-                                            color="text.secondary"
-                                            display="block"
-                                            sx={{ mt: 0.25 }}
+                                            sx={{
+                                                color: "text.secondary",
+                                                display: "block",
+                                                mt: 0.25,
+                                            }}
                                         >
                                             Modified{" "}
                                             {new Date(

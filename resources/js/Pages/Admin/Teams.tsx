@@ -194,7 +194,7 @@ export default function Teams({ adminTeams: teams }: Props) {
                             variant="outlined"
                             sx={{ p: 4, textAlign: "center" }}
                         >
-                            <Typography color="text.secondary">
+                            <Typography sx={{ color: "text.secondary" }}>
                                 No teams have been created yet.
                             </Typography>
                         </Paper>
@@ -257,16 +257,18 @@ export default function Teams({ adminTeams: teams }: Props) {
                                                     </Avatar>
                                                     <Box>
                                                         <Typography
-                                                            fontWeight={500}
+                                                            sx={{
+                                                                fontWeight: 500,
+                                                            }}
                                                         >
                                                             {team.name}
                                                         </Typography>
                                                         {team.description && (
                                                             <Typography
                                                                 variant="body2"
-                                                                color="text.secondary"
                                                                 noWrap
                                                                 sx={{
+                                                                    color: "text.secondary",
                                                                     maxWidth: 300,
                                                                 }}
                                                             >
@@ -297,7 +299,9 @@ export default function Teams({ adminTeams: teams }: Props) {
                                             <TableCell>
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {new Date(
                                                         team.created_at,
@@ -433,7 +437,7 @@ export default function Teams({ adminTeams: teams }: Props) {
                                 {teamDetail.boards.length === 0 && (
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         No boards yet.
                                     </Typography>
@@ -496,7 +500,7 @@ export default function Teams({ adminTeams: teams }: Props) {
                                 >
                                     <Typography
                                         variant="body2"
-                                        fontWeight={500}
+                                        sx={{ fontWeight: 500 }}
                                     >
                                         {option.name}
                                         {option.is_bot ? " (Bot)" : ""}
@@ -504,7 +508,7 @@ export default function Teams({ adminTeams: teams }: Props) {
                                     {!option.is_bot && (
                                         <Typography
                                             variant="caption"
-                                            color="text.secondary"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             {option.email}
                                         </Typography>

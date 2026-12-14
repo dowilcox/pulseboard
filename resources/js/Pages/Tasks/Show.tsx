@@ -715,8 +715,8 @@ export default function TasksShow({
                                     rel="noopener noreferrer"
                                     variant="caption"
                                     underline="hover"
-                                    color="text.secondary"
                                     sx={{
+                                        color: "text.secondary",
                                         display: "flex",
                                         alignItems: "center",
                                         gap: 0.5,
@@ -731,8 +731,7 @@ export default function TasksShow({
                             {task.parent_task && (
                                 <Typography
                                     variant="body2"
-                                    color="text.secondary"
-                                    sx={{ mt: 0.5 }}
+                                    sx={{ color: "text.secondary", mt: 0.5 }}
                                 >
                                     Subtask of{" "}
                                     <Link

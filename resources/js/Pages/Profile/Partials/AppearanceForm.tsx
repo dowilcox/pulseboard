@@ -104,8 +104,7 @@ export default function AppearanceForm() {
             <Typography
                 id="appearance-description"
                 variant="body2"
-                color="text.secondary"
-                sx={{ mb: 3 }}
+                sx={{ color: "text.secondary", mb: 3 }}
             >
                 Choose how PulseBoard looks. Your choice is saved to your
                 account and applies on every device.

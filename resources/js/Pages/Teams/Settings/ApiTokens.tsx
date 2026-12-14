@@ -134,7 +134,10 @@ export default function ApiTokens({ team, bots }: Props) {
                 }
             >
                 {bots.length === 0 ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         No bot users yet. Create a bot to generate API tokens
                         for external integrations.
                     </Typography>
@@ -174,8 +177,8 @@ export default function ApiTokens({ team, bots }: Props) {
                                     <Typography
                                         component="h3"
                                         variant="subtitle2"
-                                        fontWeight={700}
                                         noWrap
+                                        sx={{ fontWeight: 700 }}
                                     >
                                         {bot.name}
                                     </Typography>

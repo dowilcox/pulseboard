@@ -254,7 +254,10 @@ function TeamImage({
                     {team.name.charAt(0).toUpperCase()}
                 </Avatar>
                 <Box sx={{ minWidth: 0, flex: "1 1 220px" }}>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         Square images work best (at least 128 × 128 px).{" "}
                         {typeList}, up to {imageUpload.maxSize}.
                     </Typography>

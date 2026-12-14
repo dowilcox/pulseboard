@@ -360,7 +360,7 @@ export default function WorkloadView({
 
             {allGroups.length === 0 ? (
                 <Box sx={{ py: 6, textAlign: "center" }}>
-                    <Typography color="text.secondary">
+                    <Typography sx={{ color: "text.secondary" }}>
                         {filtersActive
                             ? "No active tasks match the current filters."
                             : "No active tasks."}

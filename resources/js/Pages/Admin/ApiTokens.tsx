@@ -71,7 +71,10 @@ export default function ApiTokens({ users }: Props) {
 
                 <Box sx={{ flex: 1 }}>
                     <Box sx={{ mb: 2 }}>
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
                             Overview of all API tokens across the platform. Bot
                             users are now created and managed within team
                             settings.
@@ -83,7 +86,7 @@ export default function ApiTokens({ users }: Props) {
                             variant="outlined"
                             sx={{ p: 4, textAlign: "center" }}
                         >
-                            <Typography color="text.secondary">
+                            <Typography sx={{ color: "text.secondary" }}>
                                 No users with API tokens yet. Teams can create
                                 bot users from their settings page.
                             </Typography>
@@ -113,13 +116,13 @@ export default function ApiTokens({ users }: Props) {
                                             gap: 1,
                                         }}
                                     >
-                                        <Typography fontWeight={600}>
+                                        <Typography sx={{ fontWeight: 600 }}>
                                             {user.name}
                                         </Typography>
                                         {!user.is_bot && (
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {user.email}
                                             </Typography>

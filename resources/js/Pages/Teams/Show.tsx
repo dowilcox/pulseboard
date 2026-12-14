@@ -274,14 +274,17 @@ export default function TeamsShow({
                         <Typography
                             component="p"
                             variant="subtitle1"
-                            fontWeight={700}
+                            sx={{ fontWeight: 700 }}
                         >
                             No boards yet
                         </Typography>
                         <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ mt: 0.5, mb: can.createBoard ? 2.5 : 0 }}
+                            sx={{
+                                color: "text.secondary",
+                                mt: 0.5,
+                                mb: can.createBoard ? 2.5 : 0,
+                            }}
                         >
                             {can.createBoard
                                 ? "Create your first board to start organizing tasks."
@@ -378,8 +381,7 @@ function SectionHeading({ id, children }: { id: string; children: ReactNode }) {
             id={id}
             component="h2"
             variant="subtitle1"
-            fontWeight={700}
-            sx={{ mb: 1.5, color: harbor.ink }}
+            sx={{ fontWeight: 700, mb: 1.5, color: harbor.ink }}
         >
             {children}
         </Typography>
@@ -413,8 +415,12 @@ function TeamIntro({
             {team.description ? (
                 <Typography
                     variant="body1"
-                    color="text.secondary"
-                    sx={{ flex: "1 1 320px", maxWidth: 760, minWidth: 0 }}
+                    sx={{
+                        color: "text.secondary",
+                        flex: "1 1 320px",
+                        maxWidth: 760,
+                        minWidth: 0,
+                    }}
                 >
                     {team.description}
                 </Typography>
@@ -468,8 +474,8 @@ function TeamIntro({
                     component={RouterLink}
                     href={membersHref}
                     variant="body2"
-                    fontWeight={600}
                     underline="hover"
+                    sx={{ fontWeight: 600 }}
                 >
                     {plural(members.length, "member")}
                 </MuiLink>
@@ -522,9 +528,13 @@ function BoardCard({ team, board }: { team: Team; board: TeamBoard }) {
                     <Typography
                         component="h3"
                         variant="subtitle1"
-                        fontWeight={700}
                         noWrap
-                        sx={{ flex: 1, minWidth: 0, color: harbor.ink }}
+                        sx={{
+                            fontWeight: 700,
+                            flex: 1,
+                            minWidth: 0,
+                            color: harbor.ink,
+                        }}
                     >
                         {board.name}
                     </Typography>
@@ -532,8 +542,8 @@ function BoardCard({ team, board }: { team: Team; board: TeamBoard }) {
 
                 <Typography
                     variant="body2"
-                    color="text.secondary"
                     sx={{
+                        color: "text.secondary",
                         mb: 1.5,
                         minHeight: "2.86em",
                         overflow: "hidden",
@@ -624,16 +634,15 @@ function Stat({
             <Typography
                 component="dt"
                 variant="caption"
-                color="text.secondary"
-                fontWeight={600}
+                sx={{ color: "text.secondary", fontWeight: 600 }}
             >
                 {label}
             </Typography>
             <Typography
                 component="dd"
                 variant="h6"
-                fontWeight={800}
                 sx={{
+                    fontWeight: 800,
                     m: 0,
                     lineHeight: 1.3,
                     color: tone === "danger" ? harbor.dangerText : harbor.ink,
@@ -709,8 +718,7 @@ function ArchivedBoards({
                     {!canRestore && (
                         <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ px: 2, pt: 1.5 }}
+                            sx={{ color: "text.secondary", px: 2, pt: 1.5 }}
                         >
                             Archived boards are hidden from the sidebar. Ask a
                             team owner or admin to restore one.
@@ -757,8 +765,8 @@ function ArchivedBoards({
                                     <Typography
                                         component="h3"
                                         variant="body2"
-                                        fontWeight={700}
                                         noWrap
+                                        sx={{ fontWeight: 700 }}
                                     >
                                         <MuiLink
                                             component={RouterLink}
@@ -774,9 +782,9 @@ function ArchivedBoards({
                                     </Typography>
                                     <Typography
                                         variant="caption"
-                                        color="text.secondary"
                                         component="div"
                                         noWrap
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         Last updated{" "}
                                         {formatTimestamp(board.updated_at)}

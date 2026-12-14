@@ -154,16 +154,18 @@ export default function SubtaskList({
                             >
                                 <ListItemText
                                     primary={`${number}${subtask.title}`}
-                                    primaryTypographyProps={{
-                                        variant: "body2",
-                                        noWrap: true,
-                                        sx: {
-                                            textDecoration: isCompleted
-                                                ? "line-through"
-                                                : "none",
-                                            color: isCompleted
-                                                ? "text.disabled"
-                                                : "text.primary",
+                                    slotProps={{
+                                        primary: {
+                                            variant: "body2",
+                                            noWrap: true,
+                                            sx: {
+                                                textDecoration: isCompleted
+                                                    ? "line-through"
+                                                    : "none",
+                                                color: isCompleted
+                                                    ? "text.disabled"
+                                                    : "text.primary",
+                                            },
                                         },
                                     }}
                                 />

@@ -204,8 +204,7 @@ function AssigneePicker({
                 onClose={closeOnEscape(onClose)}
                 getOptionLabel={(option) => option.name}
                 isOptionEqualToValue={(option, v) => option.id === v.id}
-                PopperComponent={InlinePopper}
-                renderTags={() => null}
+                renderValue={() => null}
                 noOptionsText="No matching members"
                 renderInput={(params) => (
                     <TextField
@@ -258,6 +257,9 @@ function AssigneePicker({
                         </Box>
                     );
                 }}
+                slots={{
+                    popper: InlinePopper,
+                }}
             />
         </>
     );
@@ -292,8 +294,7 @@ function LabelPicker({
                 onClose={closeOnEscape(onClose)}
                 getOptionLabel={(option) => option.name}
                 isOptionEqualToValue={(option, v) => option.id === v.id}
-                PopperComponent={InlinePopper}
-                renderTags={() => null}
+                renderValue={() => null}
                 noOptionsText={
                     labels.length === 0
                         ? "This team has no labels yet"
@@ -346,6 +347,9 @@ function LabelPicker({
                             {selected && <SelectedMark />}
                         </Box>
                     );
+                }}
+                slots={{
+                    popper: InlinePopper,
                 }}
             />
         </>
@@ -521,7 +525,6 @@ function MovePicker({
                 getOptionDisabled={(option) =>
                     option.id === task.column_id || isColumnFull(option)
                 }
-                PopperComponent={InlinePopper}
                 noOptionsText="No matching columns"
                 renderInput={(params) => (
                     <TextField
@@ -580,6 +583,9 @@ function MovePicker({
                             )}
                         </Box>
                     );
+                }}
+                slots={{
+                    popper: InlinePopper,
                 }}
             />
         </>

@@ -139,9 +139,11 @@ function TeamSwitcherCrumb({
                             </ListItemIcon>
                             <ListItemText
                                 primary={team.name}
-                                primaryTypographyProps={{
-                                    noWrap: true,
-                                    fontWeight: current ? 800 : 600,
+                                slotProps={{
+                                    primary: {
+                                        noWrap: true,
+                                        fontWeight: current ? 800 : 600,
+                                    },
                                 }}
                             />
                             {current && (
@@ -277,9 +279,9 @@ export default function PageHeader({
                         <Typography
                             variant="h4"
                             component="h1"
-                            fontWeight={800}
                             noWrap
                             sx={{
+                                fontWeight: 800,
                                 fontSize: { xs: "1.6rem", md: "1.85rem" },
                                 letterSpacing: "-0.01em",
                                 lineHeight: 1.12,

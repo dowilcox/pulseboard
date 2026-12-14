@@ -111,9 +111,11 @@ function NavItem({
             {!collapsed && (
                 <ListItemText
                     primary={label}
-                    primaryTypographyProps={{
-                        fontWeight: selected ? 800 : 600,
-                        fontSize: "0.95rem",
+                    slotProps={{
+                        primary: {
+                            fontWeight: selected ? 800 : 600,
+                            fontSize: "0.95rem",
+                        },
                     }}
                 />
             )}
@@ -434,9 +436,11 @@ export default function Sidebar({
                                     </ListItemIcon>
                                     <ListItemText
                                         primary="Log out"
-                                        primaryTypographyProps={{
-                                            fontWeight: 600,
-                                            fontSize: "0.95rem",
+                                        slotProps={{
+                                            primary: {
+                                                fontWeight: 600,
+                                                fontSize: "0.95rem",
+                                            },
                                         }}
                                     />
                                 </ListItemButton>
@@ -486,8 +490,8 @@ export default function Sidebar({
                         {!isCollapsed && (
                             <Typography
                                 color={SIDEBAR_MUTED}
-                                fontWeight={600}
                                 aria-hidden
+                                sx={{ fontWeight: 600 }}
                             >
                                 Collapse
                             </Typography>

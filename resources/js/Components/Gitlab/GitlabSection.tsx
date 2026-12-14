@@ -145,7 +145,10 @@ export default function GitlabSection({
 
     return (
         <Box>
-            <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 1 }}>
+            <Typography
+                variant="subtitle2"
+                sx={{ fontWeight: 600, mb: 1 }}
+            >
                 GitLab
             </Typography>
 
@@ -163,8 +166,7 @@ export default function GitlabSection({
             <Box sx={{ mb: 1.5 }}>
                 <Typography
                     variant="caption"
-                    color="text.secondary"
-                    fontWeight={600}
+                    sx={{ color: "text.secondary", fontWeight: 600 }}
                 >
                     Project
                 </Typography>
@@ -187,7 +189,7 @@ export default function GitlabSection({
                                 </Typography>
                                 <Typography
                                     variant="caption"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     {option.path_with_namespace}
                                 </Typography>
@@ -354,7 +356,7 @@ export default function GitlabSection({
                                         secondary={
                                             <Typography
                                                 variant="caption"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {ref.state} · {ref.author}
                                             </Typography>

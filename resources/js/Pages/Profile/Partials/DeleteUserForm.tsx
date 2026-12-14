@@ -51,7 +51,10 @@ export default function DeleteUserForm({ className }: { className?: string }) {
             <Typography variant="h6" component="h2" gutterBottom>
                 Delete Account
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 3 }}
+            >
                 Once your account is deleted, all of its resources and data will
                 be permanently deleted. Before deleting your account, please
                 download any data or information that you wish to retain.
@@ -80,8 +83,7 @@ export default function DeleteUserForm({ className }: { className?: string }) {
                     <DialogContent>
                         <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ mb: 3 }}
+                            sx={{ color: "text.secondary", mb: 3 }}
                         >
                             Once your account is deleted, all of its resources
                             and data will be permanently deleted. Please enter

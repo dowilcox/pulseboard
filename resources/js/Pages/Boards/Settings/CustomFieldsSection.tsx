@@ -104,7 +104,7 @@ export default function CustomFieldsSection({
                         id="custom-fields-heading"
                         variant="subtitle1"
                         component="h2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Custom fields
                     </Typography>
@@ -118,8 +118,7 @@ export default function CustomFieldsSection({
                 </Box>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
+                    sx={{ color: "text.secondary", mb: 2 }}
                 >
                     Track extra details on every task on this board, like a
                     customer, a severity or a link to the spec. Fields appear in
@@ -129,8 +128,7 @@ export default function CustomFieldsSection({
                 {fields.length === 0 ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 1 }}
+                        sx={{ color: "text.secondary", py: 1 }}
                     >
                         No custom fields yet.
                     </Typography>
@@ -188,8 +186,8 @@ export default function CustomFieldsSection({
                                 <Box sx={{ flex: 1, minWidth: 0 }}>
                                     <Typography
                                         variant="body2"
-                                        fontWeight={600}
                                         noWrap
+                                        sx={{ fontWeight: 600 }}
                                     >
                                         {field.name}
                                     </Typography>

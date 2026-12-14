@@ -218,7 +218,9 @@ export default function SsoProviderDialog({
                                 onChange={(e) =>
                                     setField("is_active", e.target.checked)
                                 }
-                                inputProps={{ "aria-label": "Active" }}
+                                slotProps={{
+                                    input: { "aria-label": "Active" },
+                                }}
                             />
                             <Typography>Active</Typography>
                         </Box>

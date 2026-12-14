@@ -132,13 +132,15 @@ function CreateProfileTokenDialog({
                                             <Box sx={{ pt: 1 }}>
                                                 <Typography
                                                     variant="body2"
-                                                    fontWeight={600}
+                                                    sx={{ fontWeight: 600 }}
                                                 >
                                                     {level.label}
                                                 </Typography>
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {level.help}
                                                 </Typography>
@@ -243,7 +245,10 @@ export default function ApiTokensSection() {
                     Create token
                 </Button>
             </Box>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 3 }}
+            >
                 Personal access tokens let scripts and tools use the PulseBoard
                 REST API as you. Send them as{" "}
                 <Box
@@ -286,7 +291,7 @@ export default function ApiTokensSection() {
             )}
 
             {tokens !== null && tokens.length === 0 && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     You don&apos;t have any API tokens yet.
                 </Typography>
             )}
@@ -322,8 +327,10 @@ export default function ApiTokensSection() {
                                 >
                                     <Typography
                                         variant="body2"
-                                        fontWeight={600}
-                                        sx={{ overflowWrap: "anywhere" }}
+                                        sx={{
+                                            fontWeight: 600,
+                                            overflowWrap: "anywhere",
+                                        }}
                                     >
                                         {token.name}
                                     </Typography>
@@ -338,8 +345,7 @@ export default function ApiTokensSection() {
                                 </Box>
                                 <Typography
                                     variant="body2"
-                                    color="text.secondary"
-                                    sx={{ mt: 0.5 }}
+                                    sx={{ color: "text.secondary", mt: 0.5 }}
                                 >
                                     Created {formatTimestamp(token.created_at)}{" "}
                                     · Last used{" "}
