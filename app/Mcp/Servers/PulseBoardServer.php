@@ -5,9 +5,15 @@ namespace App\Mcp\Servers;
 use App\Mcp\Prompts\BoardStandup;
 use App\Mcp\Tools\AddComment;
 use App\Mcp\Tools\AddDependency;
+use App\Mcp\Tools\AddFigmaLink;
 use App\Mcp\Tools\AssignTask;
 use App\Mcp\Tools\CompleteTask;
+use App\Mcp\Tools\CreateGitlabBranch;
+use App\Mcp\Tools\CreateMergeRequest;
 use App\Mcp\Tools\CreateTask;
+use App\Mcp\Tools\CreateTaskFromTemplate;
+use App\Mcp\Tools\DeleteAttachment;
+use App\Mcp\Tools\DeleteComment;
 use App\Mcp\Tools\DeleteTask;
 use App\Mcp\Tools\DownloadAttachment;
 use App\Mcp\Tools\GetBoard;
@@ -26,10 +32,14 @@ use App\Mcp\Tools\MarkNotificationsRead;
 use App\Mcp\Tools\MoveTask;
 use App\Mcp\Tools\MyTasks;
 use App\Mcp\Tools\RemoveDependency;
+use App\Mcp\Tools\SaveTaskAsTemplate;
 use App\Mcp\Tools\SearchTasks;
 use App\Mcp\Tools\SetTaskLabels;
 use App\Mcp\Tools\UpdateChecklist;
+use App\Mcp\Tools\UpdateComment;
 use App\Mcp\Tools\UpdateTask;
+use App\Mcp\Tools\UploadAttachment;
+use App\Mcp\Tools\WatchTask;
 use App\Mcp\Tools\WhoAmI;
 use Laravel\Mcp\Server;
 
@@ -108,6 +118,16 @@ class PulseBoardServer extends Server
         UpdateChecklist::class,
         DeleteTask::class,
         MarkNotificationsRead::class,
+        WatchTask::class,
+        UpdateComment::class,
+        DeleteComment::class,
+        CreateTaskFromTemplate::class,
+        SaveTaskAsTemplate::class,
+        UploadAttachment::class,
+        DeleteAttachment::class,
+        CreateGitlabBranch::class,
+        CreateMergeRequest::class,
+        AddFigmaLink::class,
     ];
 
     protected array $prompts = [
