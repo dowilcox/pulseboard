@@ -94,8 +94,13 @@ class McpOAuthTest extends TestCase
      */
     private function asFreshClient(): static
     {
+        // Each request is a new client: no cached guards, session or headers,
+        // and the default guard back on web (auth middleware's shouldUse()
+        // changes it; Octane resets config between requests).
         $this->app['auth']->forgetGuards();
+        $this->app['auth']->shouldUse('web');
         $this->flushSession();
+        $this->flushHeaders();
 
         // Route controllers are cached on the route; Octane flushes them after
         // every request (ApplicationGateway), the test client does not.
@@ -232,6 +237,25 @@ class McpOAuthTest extends TestCase
     // ---------------------------------------------------------------------
     // Spike: Sanctum and Passport side by side
     // ---------------------------------------------------------------------
+
+    public function test_only_a_manage_connection_lists_manage_tools(): void
+    {
+        $user = User::factory()->create();
+
+        $listed = function (string $access) use ($user): array {
+            $token = $this->connect($user, $access)['access_token'];
+
+            return collect($this->rpc($token, 'tools/list')->assertOk()->json('result.tools'))
+                ->pluck('name')
+                ->all();
+        };
+
+        $this->assertNotContains('create_board', $listed('write'));
+
+        $manage = $listed('manage');
+        $this->assertContains('create_board', $manage);
+        $this->assertContains('create_task', $manage);
+    }
 
     public function test_sanctum_and_oauth_tokens_both_authenticate_on_mcp(): void
     {
