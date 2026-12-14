@@ -30,6 +30,16 @@ This is the change that turns "bearer-token server" into a server any MCP client
 
 ## Phase 2: Tool coverage parity
 
+**Status: done, except label management and three integration removals** (see "Left out" below). The server has 53 tools: 16 read, 22 write and 15 manage. The manage tools extend `ManageTool`, whose `shouldRegister()` (supported by `laravel/mcp` 1.3) hides them from tokens without the `manage` ability, in both `tools/list` and `tools/call`. The tool tables are in [MCP server](../mcp-server.md#tools).
+
+**Left out**, because no Action exists (the web and REST controllers change the models inline), so the MCP tools would have to copy controller logic:
+
+- Labels: create, update, delete (`LabelController`).
+- GitLab: set or clear a task's project, remove a linked branch or merge request (`TaskGitlabController::setProject`, `destroyRef`).
+- Figma: remove a link (`TaskFigmaController::destroy`).
+
+Extracting `CreateLabel` / `UpdateLabel` / `DeleteLabel`, `SetTaskGitlabProject`, `RemoveTaskGitlabRef` and `UnlinkFigmaFile` Actions (and pointing both controllers at them) would let MCP tools for these follow in a small follow-up.
+
 Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (scoped to the user's teams), calls an existing Action, and relies on the same policies as the web UI and REST API.
 
 **Reads**
