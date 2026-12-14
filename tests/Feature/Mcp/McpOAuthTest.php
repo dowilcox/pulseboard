@@ -8,6 +8,7 @@ use App\Models\Team;
 use App\Models\TeamMember;
 use App\Models\User;
 use App\Support\UniqueSlug;
+use Illuminate\Console\Scheduling\Schedule;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Str;
 use Illuminate\Testing\TestResponse;
@@ -620,6 +621,77 @@ class McpOAuthTest extends TestCase
             ->assertNotFound();
 
         $this->rpc($connection['access_token'], 'tools/list')->assertOk();
+    }
+
+    // ---------------------------------------------------------------------
+    // Pruning unapproved clients
+    // ---------------------------------------------------------------------
+
+    public function test_unapproved_registrations_are_pruned_after_a_day(): void
+    {
+        $client = $this->register();
+
+        $this->artisan('mcp:prune-oauth-clients')->assertSuccessful();
+        $this->assertNotNull(Client::find($client['client_id']), 'A fresh registration is kept.');
+
+        $this->travel(25)->hours();
+
+        $this->artisan('mcp:prune-oauth-clients')->assertSuccessful();
+        $this->assertNull(Client::find($client['client_id']));
+    }
+
+    public function test_approved_clients_are_kept(): void
+    {
+        $user = User::factory()->create();
+        $connection = $this->connect($user, 'write');
+
+        $this->assertNotNull(Client::findOrFail($connection['client_id'])->last_authorized_at);
+
+        // Even after its tokens are gone (revoked and purged), a client a user
+        // approved stays registered.
+        $user->revokeOAuthAccess();
+        $this->artisan('passport:purge', ['--revoked' => true])->assertSuccessful();
+        $this->travel(25)->hours();
+
+        $this->artisan('mcp:prune-oauth-clients')->assertSuccessful();
+        $this->assertNotNull(Client::find($connection['client_id']));
+    }
+
+    public function test_prune_leaves_confidential_and_owned_clients_alone(): void
+    {
+        $user = User::factory()->create();
+
+        $confidential = Client::forceCreate([
+            'name' => 'Operator client',
+            'secret' => 'secret',
+            'redirect_uris' => [self::REDIRECT],
+            'grant_types' => ['authorization_code', 'refresh_token'],
+            'revoked' => false,
+        ]);
+
+        $owned = Client::forceCreate([
+            'owner_type' => $user->getMorphClass(),
+            'owner_id' => $user->id,
+            'name' => 'Owned client',
+            'redirect_uris' => [self::REDIRECT],
+            'grant_types' => ['authorization_code', 'refresh_token'],
+            'revoked' => false,
+        ]);
+
+        $this->travel(25)->hours();
+        $this->artisan('mcp:prune-oauth-clients')->assertSuccessful();
+
+        $this->assertNotNull(Client::find($confidential->id));
+        $this->assertNotNull(Client::find($owned->id));
+    }
+
+    public function test_prune_runs_daily(): void
+    {
+        $events = collect(app(Schedule::class)->events())
+            ->filter(fn ($event) => str_contains((string) $event->command, 'mcp:prune-oauth-clients'));
+
+        $this->assertCount(1, $events);
+        $this->assertSame('0 0 * * *', $events->first()->expression);
     }
 
     // ---------------------------------------------------------------------

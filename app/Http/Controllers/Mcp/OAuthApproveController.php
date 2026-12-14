@@ -9,6 +9,7 @@ use Laravel\Passport\Bridge\Scope;
 use Laravel\Passport\Http\Controllers\ConvertsPsrResponses;
 use Laravel\Passport\Http\Controllers\HandlesOAuthErrors;
 use Laravel\Passport\Http\Controllers\RetrievesAuthRequestFromSession;
+use Laravel\Passport\Passport;
 use League\OAuth2\Server\AuthorizationServer;
 use Psr\Http\Message\ResponseInterface;
 use Symfony\Component\HttpFoundation\Response;
@@ -50,6 +51,12 @@ class OAuthApproveController
             OAuthAccess::scopesFor($level),
         ));
         $authRequest->setAuthorizationApproved(true);
+
+        // Keeps the client from being pruned as an unused registration
+        // (mcp:prune-oauth-clients).
+        Passport::clientModel()::query()
+            ->whereKey($authRequest->getClient()->getIdentifier())
+            ->update(['last_authorized_at' => now()]);
 
         return $this->withErrorHandling(fn () => $this->convertResponse(
             $this->server->completeAuthorizationRequest($authRequest, $psrResponse)

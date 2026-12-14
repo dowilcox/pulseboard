@@ -16,3 +16,5 @@ Schedule::command('tasks:process-recurring')->daily()->withoutOverlapping();
 Schedule::command('notifications:send-emails')->everyFiveMinutes();
 // MCP OAuth sign-in: drop revoked and expired OAuth tokens and codes (kept 7 days).
 Schedule::command('passport:purge')->daily();
+// MCP OAuth sign-in: delete self-registered clients that no user approved within a day.
+Schedule::command('mcp:prune-oauth-clients')->daily();

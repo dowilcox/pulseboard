@@ -59,7 +59,7 @@ OAuth tokens only work on `/mcp`. The REST API (`/api/v1`) keeps accepting perso
 
 Why it's off by default: turning it on adds public, unauthenticated endpoints (anyone can register an OAuth client, rate-limited to 10 per minute per IP), needs signing keys to be kept safe, and only helps if the instance is reachable from the internet. Instances that only use Claude Code or scripts are better off with bearer tokens alone.
 
-`php artisan passport:purge` runs daily from the scheduler and removes revoked and expired tokens.
+`php artisan passport:purge` runs daily from the scheduler and removes revoked and expired tokens. `php artisan mcp:prune-oauth-clients` also runs daily and deletes self-registered clients that no user approved on the consent screen within 24 hours (`--hours` changes the window), so open registration can't fill the `oauth_clients` table. It only touches public clients without an owner, which is what registration creates; a public client you made yourself with `passport:client --public` and never used is removed too.
 
 ## Creating a token
 
