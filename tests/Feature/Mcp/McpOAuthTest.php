@@ -253,6 +253,7 @@ class McpOAuthTest extends TestCase
         $cases = [
             'sanctum read' => [$user->createToken('r', ['read'])->plainTextToken, ['read' => true, 'write' => false, 'manage' => false]],
             'sanctum write' => [$user->createToken('w', ['read', 'write'])->plainTextToken, ['read' => true, 'write' => true, 'manage' => false]],
+            'sanctum manage' => [$user->createToken('m', ['read', 'write', 'manage'])->plainTextToken, ['read' => true, 'write' => true, 'manage' => true]],
             'oauth read' => [$this->connect($user, 'read')['access_token'], ['read' => true, 'write' => false, 'manage' => false]],
             'oauth write' => [$this->connect($user, 'write')['access_token'], ['read' => true, 'write' => true, 'manage' => false]],
             'oauth manage' => [$this->connect($user, 'manage')['access_token'], ['read' => true, 'write' => true, 'manage' => true]],

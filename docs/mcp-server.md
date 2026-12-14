@@ -63,7 +63,7 @@ Why it's off by default: turning it on adds public, unauthenticated endpoints (a
 
 For bearer-token clients, create a personal access token for the user the agent should act as:
 
-- **Web UI:** **Profile → API tokens → Create API token**. Choose **Read only** for exploring and summarising, or **Read and write** if the agent should change things. Copy the token straight away, because it is shown only once.
+- **Web UI:** **Profile → API tokens → Create API token**. Choose **Read only** for exploring and summarising, **Read and write** if the agent should change tasks and comments, or **Read, write and manage** if it should also make structural changes (boards, columns, custom fields, labels, members). Team roles still apply on top: a manage token can only change what its user could change in the app. Copy the token straight away, because it is shown only once.
 - **REST API:** `POST /api/v1/tokens` with `{"name": "claude", "abilities": ["read", "write"]}`, authenticated with an existing token.
 - **Bot users:** team admins can create a bot member with its own token under **Team settings → API & bots**, so the agent's changes are attributed to the bot instead of a person.
 

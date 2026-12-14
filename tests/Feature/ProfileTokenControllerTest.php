@@ -49,6 +49,37 @@ class ProfileTokenControllerTest extends TestCase
         $this->assertSame(['read', 'write'], $user->tokens()->sole()->abilities);
     }
 
+    public function test_manage_tokens_include_read_and_write(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('profile.tokens.store'), [
+                'name' => 'Board admin agent',
+                'abilities' => ['manage'],
+            ])
+            ->assertSessionHasNoErrors()
+            ->assertSessionHas('token');
+
+        $token = $user->tokens()->sole();
+        $this->assertSame(['read', 'write', 'manage'], $token->abilities);
+        $this->assertTrue($token->can('manage'));
+    }
+
+    public function test_the_highest_requested_level_wins(): void
+    {
+        $user = User::factory()->create();
+
+        $this->actingAs($user)
+            ->post(route('profile.tokens.store'), [
+                'name' => 'Mixed',
+                'abilities' => ['read', 'manage', 'write'],
+            ])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame(['read', 'write', 'manage'], $user->tokens()->sole()->abilities);
+    }
+
     public function test_token_creation_is_validated(): void
     {
         $user = User::factory()->create();
@@ -56,7 +87,7 @@ class ProfileTokenControllerTest extends TestCase
         $this->actingAs($user)
             ->post(route('profile.tokens.store'), [
                 'name' => '',
-                'abilities' => ['manage'],
+                'abilities' => ['admin'],
             ])
             ->assertSessionHasErrors(['name', 'abilities.0']);
 

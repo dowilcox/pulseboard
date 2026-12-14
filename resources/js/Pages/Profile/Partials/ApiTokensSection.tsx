@@ -24,7 +24,14 @@ import axios from "axios";
 import ConnectedAppsSection from "./ConnectedAppsSection";
 import { type FormEvent, useCallback, useEffect, useId, useState } from "react";
 
-type AccessLevel = "read" | "write";
+type AccessLevel = "read" | "write" | "manage";
+
+// Each level includes the ones below it; the token gets these abilities.
+const LEVEL_ABILITIES: Record<AccessLevel, string[]> = {
+    read: ["read"],
+    write: ["read", "write"],
+    manage: ["read", "write", "manage"],
+};
 
 const ACCESS_LEVELS: { value: AccessLevel; label: string; help: string }[] = [
     {
@@ -36,6 +43,11 @@ const ACCESS_LEVELS: { value: AccessLevel; label: string; help: string }[] = [
         value: "write",
         label: "Read and write",
         help: "Also create and update tasks, comments, attachments and notifications.",
+    },
+    {
+        value: "manage",
+        label: "Read, write and manage",
+        help: "Also make structural changes: boards, columns, custom fields, labels and team members. Your team role still applies, so only what you could change in the app.",
     },
 ];
 
@@ -51,9 +63,11 @@ function CreateProfileTokenDialog({
         name: "",
         abilities: ["read"],
     });
-    const access: AccessLevel = form.data.abilities.includes("write")
-        ? "write"
-        : "read";
+    const access: AccessLevel = form.data.abilities.includes("manage")
+        ? "manage"
+        : form.data.abilities.includes("write")
+          ? "write"
+          : "read";
 
     useEffect(() => {
         if (open) {
@@ -117,9 +131,9 @@ function CreateProfileTokenDialog({
                                 onChange={(e) =>
                                     form.setData(
                                         "abilities",
-                                        e.target.value === "write"
-                                            ? ["read", "write"]
-                                            : ["read"],
+                                        LEVEL_ABILITIES[
+                                            e.target.value as AccessLevel
+                                        ],
                                     )
                                 }
                             >
