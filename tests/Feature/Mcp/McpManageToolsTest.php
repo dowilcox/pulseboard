@@ -101,7 +101,7 @@ class McpManageToolsTest extends TestCase
     public function test_manage_tools_are_hidden_without_the_manage_ability(): void
     {
         $tools = $this->manageTools();
-        $this->assertCount(15, $tools);
+        $this->assertCount(17, $tools);
 
         Sanctum::actingAs($this->owner, ['read', 'write']);
         PulseBoardServer::tools()->assertNotRegistered($tools)->assertRegistered(['App\\Mcp\\Tools\\CreateTask']);
@@ -139,7 +139,7 @@ class McpManageToolsTest extends TestCase
         $this->assertTrue($write->has('upload_attachment'));
         $this->assertFalse($write->has('create_board'));
         $this->assertFalse($write->has('remove_team_member'));
-        $this->assertSame(15, $manage->count() - $write->count());
+        $this->assertSame(17, $manage->count() - $write->count());
         $this->assertTrue($manage->has('create_board'));
         $this->assertTrue($manage['delete_column']['annotations']['destructiveHint']);
         $this->assertTrue($manage['search_users']['annotations']['readOnlyHint']);

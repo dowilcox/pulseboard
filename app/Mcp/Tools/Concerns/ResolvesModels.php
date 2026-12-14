@@ -249,7 +249,7 @@ trait ResolvesModels
         if ($unknown !== []) {
             $available = $labels->pluck('name')->map(fn ($n) => "\"{$n}\"")->implode(', ') ?: 'none';
 
-            throw new ToolException('Unknown labels: '.implode(', ', $unknown).". Labels on team \"{$team->slug}\": {$available}. (Creating labels is not available over MCP.)");
+            throw new ToolException('Unknown labels: '.implode(', ', $unknown).". Labels on team \"{$team->slug}\": {$available}. (manage_labels creates labels; it needs a token with the \"manage\" ability.)");
         }
 
         return array_values(array_unique($ids));

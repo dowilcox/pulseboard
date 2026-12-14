@@ -16,7 +16,7 @@ use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 
 #[Name('create_merge_request')]
-#[Description('Open a GitLab merge request for a task, targeting the project\'s default branch, titled "#<number>: <task title>" with a link back to the task, and link it to the task. The source branch is `source_branch`, else the task\'s linked branch; if the task has no branch yet one is created first. Fails if the task already has an open merge request or no GitLab project (set in the web UI; see get_task_integrations). Requires a token with the "write" ability.')]
+#[Description('Open a GitLab merge request for a task, targeting the project\'s default branch, titled "#<number>: <task title>" with a link back to the task, and link it to the task. The source branch is `source_branch`, else the task\'s linked branch; if the task has no branch yet one is created first. Fails if the task already has an open merge request or no GitLab project (see set_gitlab_project). Requires a token with the "write" ability.')]
 #[IsOpenWorld]
 class CreateMergeRequest extends PulseBoardTool
 {
@@ -47,7 +47,7 @@ class CreateMergeRequest extends PulseBoardTool
         $project = $task->gitlabProject;
 
         if (! $project) {
-            throw new ToolException('No GitLab project is set for this task. Ask the user to choose one in the task\'s GitLab panel in PulseBoard.');
+            throw new ToolException('No GitLab project is set for this task. Set one with set_gitlab_project (get_task_integrations lists the team\'s linked projects).');
         }
 
         try {

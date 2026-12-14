@@ -4,6 +4,7 @@ namespace App\Mcp\Tools;
 
 use App\Mcp\Support\Presenter;
 use App\Models\FigmaConnection;
+use App\Models\GitlabProject;
 use App\Models\TaskFigmaLink;
 use App\Models\TaskGitlabRef;
 use App\Models\User;
@@ -15,7 +16,7 @@ use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Tools\Annotations\IsReadOnly;
 
 #[Name('get_task_integrations')]
-#[Description('GitLab and Figma details of a task: its GitLab project, branches and merge requests (state, pipeline status, URLs), and its linked Figma files and frames. Also lists the team\'s Figma connections, which add_figma_link needs when there is more than one. Check this before create_gitlab_branch or create_merge_request: those need the task to have a GitLab project, which is set in the web UI.')]
+#[Description('GitLab and Figma details of a task: its GitLab project, branches and merge requests (state, pipeline status, URLs), and its linked Figma files and frames. Also lists the team\'s linked GitLab projects (for set_gitlab_project) and Figma connections (add_figma_link needs one when there are several), and the ids remove_gitlab_ref and remove_figma_link take. Check this before create_gitlab_branch or create_merge_request: those need the task to have a GitLab project.')]
 #[IsReadOnly]
 class GetTaskIntegrations extends PulseBoardTool
 {
@@ -52,6 +53,8 @@ class GetTaskIntegrations extends PulseBoardTool
                     ->map(fn (TaskGitlabRef $ref) => Presenter::gitlabRef($ref))->values()->all(),
                 'merge_requests' => $refs->where('ref_type', 'merge_request')
                     ->map(fn (TaskGitlabRef $ref) => Presenter::gitlabRef($ref))->values()->all(),
+                'available_projects' => $team->gitlabProjects()->orderBy('path_with_namespace')->get()
+                    ->map(fn (GitlabProject $project) => Presenter::gitlabProject($project))->values()->all(),
             ],
             'figma' => [
                 'links' => $links->map(fn (TaskFigmaLink $link) => Presenter::figmaLink($link))->values()->all(),

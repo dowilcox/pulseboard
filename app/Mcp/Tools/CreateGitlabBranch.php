@@ -16,7 +16,7 @@ use Laravel\Mcp\Server\Attributes\Name;
 use Laravel\Mcp\Server\Tools\Annotations\IsOpenWorld;
 
 #[Name('create_gitlab_branch')]
-#[Description('Create a GitLab branch for a task in the task\'s GitLab project, named "pb-<number>-<title-slug>" and branched from the project\'s default branch, and link it to the task. Use it to start work on a task ("start work on #42"), then check out the returned branch name. The task must already have a GitLab project (set in the web UI; see get_task_integrations) and no branch yet. Requires a token with the "write" ability.')]
+#[Description('Create a GitLab branch for a task in the task\'s GitLab project, named "pb-<number>-<title-slug>" and branched from the project\'s default branch, and link it to the task. Use it to start work on a task ("start work on #42"), then check out the returned branch name. The task must already have a GitLab project (see set_gitlab_project) and no branch yet. Requires a token with the "write" ability.')]
 #[IsOpenWorld]
 class CreateGitlabBranch extends PulseBoardTool
 {
@@ -45,7 +45,7 @@ class CreateGitlabBranch extends PulseBoardTool
         $project = $task->gitlabProject;
 
         if (! $project) {
-            throw new ToolException('No GitLab project is set for this task. Ask the user to choose one in the task\'s GitLab panel in PulseBoard.');
+            throw new ToolException('No GitLab project is set for this task. Set one with set_gitlab_project (get_task_integrations lists the team\'s linked projects).');
         }
 
         try {
