@@ -1,18 +1,18 @@
 # MCP server roadmap
 
-PulseBoard already ships an MCP server (since v0.7.0): 23 tools and one prompt at `/mcp`, authenticated with Sanctum bearer tokens. See [MCP server](../mcp-server.md). Agents still lean on the `pulseboard-api` skill, which drives the REST API directly, because the MCP server falls short in three ways. This document is the plan to close those gaps so the MCP server becomes the primary agent interface and the skill can be retired.
+When this plan was written, PulseBoard's MCP server (since v0.7.0) had 23 tools and one prompt at `/mcp`, authenticated with Sanctum bearer tokens, and agents still leaned on the `pulseboard-api` skill, which drives the REST API directly. This document was the plan to close those gaps so the MCP server became the primary agent interface and the skill could be retired. All four phases are done; see [MCP server](../mcp-server.md) for the current state.
 
-|              |                                                                                             |
-| ------------ | ------------------------------------------------------------------------------------------- |
-| **Status**   | Phases 1 (OAuth sign-in), 2 (tool coverage) and 3 (protocol features) done; phase 4 planned |
-| **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                                     |
-| **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work             |
-| **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1)             |
+|              |                                                                                                |
+| ------------ | ---------------------------------------------------------------------------------------------- |
+| **Status**   | Done: phases 1 (OAuth sign-in), 2 (tool coverage), 3 (protocol features) and 4 (skill retired) |
+| **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                                        |
+| **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work                |
+| **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1)                |
 
 ## Gaps
 
 1. **Auth.** _(Solved in Phase 1.)_ Bearer tokens only. That works in Claude Code (`--header`), but Claude.ai and Claude Desktop remote connectors authenticate with OAuth and cannot send a custom `Authorization` header, so the docs point people at the `mcp-remote` bridge.
-2. **Coverage.** The skill covers about 80 REST endpoints; the MCP server has 23 tools. The whole `manage` tier (teams, members, boards, columns, labels, custom fields) is missing, and so are many content operations.
+2. **Coverage.** _(Solved in Phase 2.)_ The skill covers about 80 REST endpoints; the MCP server has 23 tools. The whole `manage` tier (teams, members, boards, columns, labels, custom fields) is missing, and so are many content operations.
 3. **Protocol features.** _(Solved in Phase 3.)_ No resources, no structured tool output, and only one prompt.
 
 ## Phase 1: OAuth 2.1
