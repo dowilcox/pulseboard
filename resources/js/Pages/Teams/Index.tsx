@@ -23,7 +23,7 @@ import Divider from "@mui/material/Divider";
 import DialogActions from "@mui/material/DialogActions";
 import DialogContent from "@mui/material/DialogContent";
 import DialogTitle from "@mui/material/DialogTitle";
-import Grid from "@mui/material/Grid2";
+import Grid from "@mui/material/Grid";
 import List from "@mui/material/List";
 import ListItemButton from "@mui/material/ListItemButton";
 import TextField from "@mui/material/TextField";
@@ -90,7 +90,11 @@ function TeamBoardLinks({ team, boards }: { team: Team; boards: Board[] }) {
                                 sx={{ fontSize: 18, color: harbor.sub }}
                             />
                         )}
-                        <Typography variant="body2" noWrap fontWeight={600}>
+                        <Typography
+                            variant="body2"
+                            noWrap
+                            sx={{ fontWeight: 600 }}
+                        >
                             {board.name}
                         </Typography>
                     </ListItemButton>
@@ -106,8 +110,8 @@ function TeamBoardLinks({ team, boards }: { team: Team; boards: Board[] }) {
                     >
                         <Typography
                             variant="body2"
-                            fontWeight={700}
                             color="primary"
+                            sx={{ fontWeight: 700 }}
                         >
                             +{hidden} more
                         </Typography>
@@ -182,15 +186,14 @@ export default function TeamsIndex({ pageTeams: teams }: Props) {
                     />
                     <Typography
                         variant="h6"
-                        color="text.secondary"
                         gutterBottom
+                        sx={{ color: "text.secondary" }}
                     >
                         No teams yet
                     </Typography>
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ mb: 3 }}
+                        sx={{ color: "text.secondary", mb: 3 }}
                     >
                         Create your first team to start collaborating.
                     </Typography>
@@ -269,9 +272,9 @@ export default function TeamsIndex({ pageTeams: teams }: Props) {
                                                 <Typography
                                                     variant="h6"
                                                     component="h2"
-                                                    fontWeight={600}
                                                     noWrap
                                                     sx={{
+                                                        fontWeight: 600,
                                                         flex: 1,
                                                         minWidth: 0,
                                                     }}
@@ -299,8 +302,8 @@ export default function TeamsIndex({ pageTeams: teams }: Props) {
                                             {team.description && (
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
                                                     sx={{
+                                                        color: "text.secondary",
                                                         mb: 2,
                                                         overflow: "hidden",
                                                         textOverflow:
@@ -320,7 +323,9 @@ export default function TeamsIndex({ pageTeams: teams }: Props) {
                                             >
                                                 <Typography
                                                     variant="caption"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {plural(
                                                         memberCount,
@@ -329,7 +334,9 @@ export default function TeamsIndex({ pageTeams: teams }: Props) {
                                                 </Typography>
                                                 <Typography
                                                     variant="caption"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {plural(
                                                         boardCount,

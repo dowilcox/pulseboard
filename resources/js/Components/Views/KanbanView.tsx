@@ -887,15 +887,14 @@ export default function KanbanView({
                 <Typography
                     variant="h6"
                     component="h2"
-                    color="text.secondary"
                     gutterBottom
+                    sx={{ color: "text.secondary" }}
                 >
                     No columns yet
                 </Typography>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
+                    sx={{ color: "text.secondary", mb: 2 }}
                 >
                     {canManage
                         ? "Add columns in board settings to start organizing tasks."

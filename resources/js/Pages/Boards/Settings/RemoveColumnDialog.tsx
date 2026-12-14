@@ -112,7 +112,7 @@ export default function RemoveColumnDialog({
                         ) : (
                             <Typography
                                 variant="caption"
-                                color="text.secondary"
+                                sx={{ color: "text.secondary" }}
                             >
                                 Save your new columns first to move tasks into
                                 them.
@@ -130,8 +130,11 @@ export default function RemoveColumnDialog({
                     />
                     <Typography
                         variant="caption"
-                        color="text.secondary"
-                        sx={{ pl: 4, display: "block" }}
+                        sx={{
+                            color: "text.secondary",
+                            pl: 4,
+                            display: "block",
+                        }}
                     >
                         Their comments, attachments and history are deleted too.
                         This can’t be undone.

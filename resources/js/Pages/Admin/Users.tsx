@@ -245,7 +245,9 @@ export default function Users({ users, filters }: Props) {
                                                     gap: 1,
                                                 }}
                                             >
-                                                <Typography fontWeight={500}>
+                                                <Typography
+                                                    sx={{ fontWeight: 500 }}
+                                                >
                                                     {user.name}
                                                 </Typography>
                                                 {user.is_bot && (
@@ -283,7 +285,9 @@ export default function Users({ users, filters }: Props) {
                                             {!user.is_bot && (
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {user.email}
                                                 </Typography>
@@ -333,7 +337,7 @@ export default function Users({ users, filters }: Props) {
                                         <TableCell>
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {new Date(
                                                     user.created_at,

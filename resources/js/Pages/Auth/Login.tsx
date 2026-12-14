@@ -169,15 +169,14 @@ export default function Login({
             {canRegister && localAuthEnabled && (
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mt: 3, textAlign: "center" }}
+                    sx={{ color: "text.secondary", mt: 3, textAlign: "center" }}
                 >
                     Don&apos;t have an account?{" "}
                     <MuiLink
                         component={RouterLink}
                         href={route("register")}
                         underline="hover"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Register
                     </MuiLink>

@@ -37,7 +37,10 @@ export default function TokenTable({ tokens, onRevoke }: TokenTableProps) {
                     {tokens.map((token) => (
                         <TableRow key={token.id}>
                             <TableCell>
-                                <Typography variant="body2" fontWeight={500}>
+                                <Typography
+                                    variant="body2"
+                                    sx={{ fontWeight: 500 }}
+                                >
                                     {token.name}
                                 </Typography>
                             </TableCell>
@@ -55,7 +58,7 @@ export default function TokenTable({ tokens, onRevoke }: TokenTableProps) {
                             <TableCell>
                                 <Typography
                                     variant="body2"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     {token.last_used_at
                                         ? new Date(
@@ -67,7 +70,7 @@ export default function TokenTable({ tokens, onRevoke }: TokenTableProps) {
                             <TableCell>
                                 <Typography
                                     variant="body2"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     {new Date(
                                         token.created_at,

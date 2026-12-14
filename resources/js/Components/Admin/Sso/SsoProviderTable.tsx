@@ -104,14 +104,16 @@ export default function SsoProviderTable({
                         return (
                             <TableRow key={config.id}>
                                 <TableCell>
-                                    <Typography fontWeight={500}>
+                                    <Typography sx={{ fontWeight: 500 }}>
                                         {config.name}
                                     </Typography>
                                     {config.button_label && (
                                         <Typography
                                             variant="caption"
-                                            color="text.secondary"
-                                            display="block"
+                                            sx={{
+                                                color: "text.secondary",
+                                                display: "block",
+                                            }}
                                         >
                                             Sign in with {config.button_label}
                                         </Typography>
@@ -127,10 +129,12 @@ export default function SsoProviderTable({
                                 <TableCell>
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
                                         noWrap
-                                        sx={{ maxWidth: 300 }}
                                         title={endpointOf(config)}
+                                        sx={{
+                                            color: "text.secondary",
+                                            maxWidth: 300,
+                                        }}
                                     >
                                         {endpointOf(config)}
                                     </Typography>

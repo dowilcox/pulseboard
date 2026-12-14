@@ -187,8 +187,8 @@ export default function BoardSettings({
                             id="board-details-heading"
                             variant="subtitle1"
                             component="h2"
-                            fontWeight={600}
                             gutterBottom
+                            sx={{ fontWeight: 600 }}
                         >
                             Board details
                         </Typography>
@@ -272,7 +272,7 @@ export default function BoardSettings({
                                 <MenuItem value="">
                                     <Typography
                                         variant="body2"
-                                        color="text.secondary"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         None
                                     </Typography>
@@ -333,15 +333,14 @@ export default function BoardSettings({
                             id="board-template-heading"
                             variant="subtitle1"
                             component="h2"
-                            fontWeight={600}
                             gutterBottom
+                            sx={{ fontWeight: 600 }}
                         >
                             Board template
                         </Typography>
                         <Typography
                             variant="body2"
-                            color="text.secondary"
-                            sx={{ mb: 2 }}
+                            sx={{ color: "text.secondary", mb: 2 }}
                         >
                             Save this board’s columns (names, colors, WIP
                             limits, and Done column) as a reusable template you
@@ -386,8 +385,8 @@ export default function BoardSettings({
                                     id="danger-zone-heading"
                                     variant="subtitle1"
                                     component="h2"
-                                    fontWeight={600}
                                     color="error"
+                                    sx={{ fontWeight: 600 }}
                                 >
                                     Danger zone
                                 </Typography>
@@ -413,13 +412,13 @@ export default function BoardSettings({
                                         <Typography
                                             variant="body2"
                                             component="h3"
-                                            fontWeight={600}
+                                            sx={{ fontWeight: 600 }}
                                         >
                                             Archive this board
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             Hides the board from the sidebar and
                                             team. Nothing is deleted, and you
@@ -462,13 +461,13 @@ export default function BoardSettings({
                                         <Typography
                                             variant="body2"
                                             component="h3"
-                                            fontWeight={600}
+                                            sx={{ fontWeight: 600 }}
                                         >
                                             Delete this board
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             Permanently deletes the board and
                                             all its columns, tasks, comments,

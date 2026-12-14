@@ -152,7 +152,7 @@ export default function GitlabSidebarControls({
                             </Typography>
                             <Typography
                                 variant="caption"
-                                color="text.secondary"
+                                sx={{ color: "text.secondary" }}
                             >
                                 {option.path_with_namespace}
                             </Typography>
@@ -164,8 +164,9 @@ export default function GitlabSidebarControls({
                         {...params}
                         placeholder="Select a project..."
                         slotProps={{
+                            ...params.slotProps,
                             input: {
-                                ...params.InputProps,
+                                ...params.slotProps.input,
                                 endAdornment: (
                                     <>
                                         {settingProject && (
@@ -174,7 +175,7 @@ export default function GitlabSidebarControls({
                                                 sx={{ mr: 1 }}
                                             />
                                         )}
-                                        {params.InputProps.endAdornment}
+                                        {params.slotProps.input.endAdornment}
                                     </>
                                 ),
                             },

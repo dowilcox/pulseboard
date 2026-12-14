@@ -3,7 +3,7 @@ import { harborAvatarColor } from "@/theme/harbor";
 import type { Team } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import Alert from "@mui/material/Alert";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
@@ -254,7 +254,10 @@ function TeamImage({
                     {team.name.charAt(0).toUpperCase()}
                 </Avatar>
                 <Box sx={{ minWidth: 0, flex: "1 1 220px" }}>
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         Square images work best (at least 128 × 128 px).{" "}
                         {typeList}, up to {imageUpload.maxSize}.
                     </Typography>

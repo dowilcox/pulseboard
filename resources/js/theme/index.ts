@@ -185,12 +185,17 @@ export const harborTheme = createTheme({
                     textTransform: "none",
                     borderRadius: harbor.radius.control,
                     fontWeight: 700,
-                },
-                outlinedPrimary: {
-                    borderWidth: 1.5,
-                    "&:hover": {
-                        borderWidth: 1.5,
-                    },
+                    variants: [
+                        {
+                            props: { variant: "outlined", color: "primary" },
+                            style: {
+                                borderWidth: 1.5,
+                                "&:hover": {
+                                    borderWidth: 1.5,
+                                },
+                            },
+                        },
+                    ],
                 },
             },
         },

@@ -7,7 +7,7 @@ import type { PersonalAccessToken, Team, User } from "@/types";
 import { Link, router, useForm } from "@inertiajs/react";
 import RouterLink from "@/Components/Common/RouterLink";
 import AddIcon from "@mui/icons-material/Add";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import SmartToyIcon from "@mui/icons-material/SmartToy";
 import Alert from "@mui/material/Alert";
 import Box from "@mui/material/Box";
@@ -134,7 +134,10 @@ export default function ApiTokens({ team, bots }: Props) {
                 }
             >
                 {bots.length === 0 ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         No bot users yet. Create a bot to generate API tokens
                         for external integrations.
                     </Typography>
@@ -174,8 +177,8 @@ export default function ApiTokens({ team, bots }: Props) {
                                     <Typography
                                         component="h3"
                                         variant="subtitle2"
-                                        fontWeight={700}
                                         noWrap
+                                        sx={{ fontWeight: 700 }}
                                     >
                                         {bot.name}
                                     </Typography>

@@ -92,15 +92,14 @@ export default function ImageUpload({
                 <Typography
                     variant="subtitle1"
                     component={headingComponent}
-                    fontWeight={600}
                     gutterBottom
+                    sx={{ fontWeight: 600 }}
                 >
                     {title}
                 </Typography>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
+                    sx={{ color: "text.secondary", mb: 2 }}
                 >
                     {description}
                 </Typography>

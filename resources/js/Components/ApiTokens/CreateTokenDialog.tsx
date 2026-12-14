@@ -92,8 +92,7 @@ export default function CreateTokenDialog({
                     <Box>
                         <Typography
                             variant="body2"
-                            fontWeight={500}
-                            sx={{ mb: 1 }}
+                            sx={{ fontWeight: 500, mb: 1 }}
                         >
                             Abilities
                         </Typography>

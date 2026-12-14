@@ -121,7 +121,7 @@ export default function BoardColumnsSection({
                         id="columns-heading"
                         variant="subtitle1"
                         component="h2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Columns
                     </Typography>
@@ -135,8 +135,7 @@ export default function BoardColumnsSection({
                 </Box>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ mb: 2 }}
+                    sx={{ color: "text.secondary", mb: 2 }}
                 >
                     Rename, reorder, recolor, and set WIP limits. Changes apply
                     when you save columns.
@@ -158,8 +157,7 @@ export default function BoardColumnsSection({
                 {visibleColumns.length === 0 ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 2 }}
+                        sx={{ color: "text.secondary", py: 2 }}
                     >
                         No columns configured. Add a column to get started.
                     </Typography>
@@ -343,8 +341,8 @@ export default function BoardColumnsSection({
                                             <Box>
                                                 <Typography
                                                     variant="caption"
-                                                    color="text.secondary"
                                                     sx={{
+                                                        color: "text.secondary",
                                                         mb: 1,
                                                         display: "block",
                                                     }}
@@ -447,8 +445,8 @@ export default function BoardColumnsSection({
                                                 />
                                                 <Typography
                                                     variant="caption"
-                                                    color="text.secondary"
                                                     sx={{
+                                                        color: "text.secondary",
                                                         pl: 3.5,
                                                         display: "block",
                                                     }}
@@ -562,7 +560,10 @@ export default function BoardColumnsSection({
                         {savingColumns ? "Saving columns…" : "Save columns"}
                     </Button>
                     {isDirty && !savingColumns && (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
                             Unsaved changes
                         </Typography>
                     )}

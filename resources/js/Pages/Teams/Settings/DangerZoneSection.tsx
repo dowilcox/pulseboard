@@ -1,7 +1,7 @@
 import ConfirmDeleteDialog from "@/Components/Common/ConfirmDeleteDialog";
 import type { Team } from "@/types";
 import { router } from "@inertiajs/react";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import Button from "@mui/material/Button";
 import { useState } from "react";
 import SectionCard from "./SectionCard";

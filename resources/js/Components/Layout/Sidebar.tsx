@@ -6,7 +6,7 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import DashboardOutlinedIcon from "@mui/icons-material/DashboardOutlined";
 import GroupsIcon from "@mui/icons-material/Groups";
 import LogoutIcon from "@mui/icons-material/Logout";
-import PersonOutlineIcon from "@mui/icons-material/PersonOutline";
+import PersonOutlineIcon from "@mui/icons-material/PersonOutlineOutlined";
 import Avatar from "@mui/material/Avatar";
 import Box from "@mui/material/Box";
 import Divider from "@mui/material/Divider";
@@ -111,9 +111,13 @@ function NavItem({
             {!collapsed && (
                 <ListItemText
                     primary={label}
-                    primaryTypographyProps={{
-                        fontWeight: selected ? 800 : 600,
-                        fontSize: "0.95rem",
+                    slotProps={{
+                        primary: {
+                            sx: {
+                                fontWeight: selected ? 800 : 600,
+                                fontSize: "0.95rem",
+                            },
+                        },
                     }}
                 />
             )}
@@ -434,9 +438,13 @@ export default function Sidebar({
                                     </ListItemIcon>
                                     <ListItemText
                                         primary="Log out"
-                                        primaryTypographyProps={{
-                                            fontWeight: 600,
-                                            fontSize: "0.95rem",
+                                        slotProps={{
+                                            primary: {
+                                                sx: {
+                                                    fontWeight: 600,
+                                                    fontSize: "0.95rem",
+                                                },
+                                            },
                                         }}
                                     />
                                 </ListItemButton>
@@ -486,8 +494,8 @@ export default function Sidebar({
                         {!isCollapsed && (
                             <Typography
                                 color={SIDEBAR_MUTED}
-                                fontWeight={600}
                                 aria-hidden
+                                sx={{ fontWeight: 600 }}
                             >
                                 Collapse
                             </Typography>

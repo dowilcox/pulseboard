@@ -82,10 +82,13 @@ export default function GitlabProjectSearch({
             renderOption={({ key, ...props }, option) => (
                 <li key={key} {...props}>
                     <div>
-                        <Typography variant="body2" fontWeight={500}>
+                        <Typography variant="body2" sx={{ fontWeight: 500 }}>
                             {option.name}
                         </Typography>
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "text.secondary" }}
+                        >
                             {option.path_with_namespace}
                         </Typography>
                     </div>
@@ -97,8 +100,9 @@ export default function GitlabProjectSearch({
                     label="Search GitLab projects"
                     placeholder="Type to search..."
                     slotProps={{
+                        ...params.slotProps,
                         input: {
-                            ...params.InputProps,
+                            ...params.slotProps.input,
                             endAdornment: (
                                 <>
                                     {loading && (
@@ -107,7 +111,7 @@ export default function GitlabProjectSearch({
                                             aria-label="Searching projects"
                                         />
                                     )}
-                                    {params.InputProps.endAdornment}
+                                    {params.slotProps.input.endAdornment}
                                 </>
                             ),
                         },

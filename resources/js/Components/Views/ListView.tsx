@@ -119,8 +119,10 @@ const TaskRow = memo(function TaskRow({
             <TableCell>
                 <Typography
                     variant="body2"
-                    color="text.secondary"
-                    sx={{ fontVariantNumeric: "tabular-nums" }}
+                    sx={{
+                        color: "text.secondary",
+                        fontVariantNumeric: "tabular-nums",
+                    }}
                 >
                     #{task.task_number}
                 </Typography>
@@ -560,8 +562,10 @@ export default function ListView({
                                     ) : filtersActive ? (
                                         <>
                                             <Typography
-                                                color="text.secondary"
-                                                sx={{ mb: 1.5 }}
+                                                sx={{
+                                                    color: "text.secondary",
+                                                    mb: 1.5,
+                                                }}
                                             >
                                                 No tasks match the current
                                                 filters.
@@ -575,7 +579,9 @@ export default function ListView({
                                             </Button>
                                         </>
                                     ) : (
-                                        <Typography color="text.secondary">
+                                        <Typography
+                                            sx={{ color: "text.secondary" }}
+                                        >
                                             No tasks on this board yet.
                                         </Typography>
                                     )}

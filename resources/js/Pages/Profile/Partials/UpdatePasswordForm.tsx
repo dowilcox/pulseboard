@@ -52,7 +52,10 @@ export default function UpdatePasswordForm({
             <Typography variant="h6" component="h2" gutterBottom>
                 Update Password
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 3 }}
+            >
                 Ensure your account is using a long, random password to stay
                 secure.
             </Typography>
@@ -119,9 +122,9 @@ export default function UpdatePasswordForm({
                     {recentlySuccessful && (
                         <Typography
                             variant="body2"
-                            color="text.secondary"
                             role="status"
                             aria-live="polite"
+                            sx={{ color: "text.secondary" }}
                         >
                             Saved.
                         </Typography>

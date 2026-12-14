@@ -123,7 +123,7 @@ export function SnackbarProvider({ children }: PropsWithChildren) {
     }, [errors, showSnackbar]);
 
     const handleClose = (
-        _event?: React.SyntheticEvent | Event,
+        _event?: React.SyntheticEvent | Event | null,
         reason?: string,
     ) => {
         if (reason === "clickaway") return;
@@ -141,8 +141,10 @@ export function SnackbarProvider({ children }: PropsWithChildren) {
                 open={open}
                 autoHideDuration={6000}
                 onClose={handleClose}
-                TransitionProps={{ onExited: handleExited }}
                 anchorOrigin={{ vertical: "bottom", horizontal: "center" }}
+                slotProps={{
+                    transition: { onExited: handleExited },
+                }}
             >
                 {current ? (
                     <Alert

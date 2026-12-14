@@ -58,8 +58,7 @@ const MentionList = forwardRef<MentionListRef, MentionListProps>(
                 >
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        fontSize="0.8rem"
+                        sx={{ color: "text.secondary", fontSize: "0.8rem" }}
                     >
                         No users found
                     </Typography>
@@ -107,7 +106,10 @@ const MentionList = forwardRef<MentionListRef, MentionListProps>(
                         >
                             {item.name?.charAt(0).toUpperCase()}
                         </Avatar>
-                        <Typography variant="body2" fontSize="0.85rem">
+                        <Typography
+                            variant="body2"
+                            sx={{ fontSize: "0.85rem" }}
+                        >
                             {item.name}
                         </Typography>
                     </Box>

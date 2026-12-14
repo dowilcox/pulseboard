@@ -2,7 +2,7 @@ import ConfirmDialog from "@/Components/Common/ConfirmDialog";
 import { useSnackbar } from "@/Contexts/SnackbarContext";
 import type { BoardTemplate, PageProps, Team } from "@/types";
 import { useForm, usePage } from "@inertiajs/react";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import RadioButtonCheckedIcon from "@mui/icons-material/RadioButtonChecked";
 import RadioButtonUncheckedIcon from "@mui/icons-material/RadioButtonUnchecked";
 import Alert from "@mui/material/Alert";
@@ -218,8 +218,7 @@ export default function CreateBoardDialog({
                                     <Typography
                                         id="create-board-template-label"
                                         variant="body2"
-                                        fontWeight={600}
-                                        sx={{ mb: 1 }}
+                                        sx={{ fontWeight: 600, mb: 1 }}
                                     >
                                         Choose a template
                                     </Typography>
@@ -247,8 +246,10 @@ export default function CreateBoardDialog({
                                         templates.length === 0 && (
                                             <Typography
                                                 variant="body2"
-                                                color="text.secondary"
-                                                sx={{ py: 1 }}
+                                                sx={{
+                                                    color: "text.secondary",
+                                                    py: 1,
+                                                }}
                                             >
                                                 You haven't saved any board
                                                 templates yet. Save an existing
@@ -423,7 +424,7 @@ function TemplateList({
                                     slotProps={{
                                         primary: {
                                             variant: "body2",
-                                            fontWeight: 600,
+                                            sx: { fontWeight: 600 },
                                         },
                                         secondary: {
                                             variant: "caption",

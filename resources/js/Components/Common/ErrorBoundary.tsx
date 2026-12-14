@@ -46,7 +46,10 @@ export default class ErrorBoundary extends Component<Props, State> {
                     }}
                 >
                     <Alert severity="error" sx={{ mb: 3, maxWidth: 500 }}>
-                        <Typography variant="subtitle1" fontWeight={600}>
+                        <Typography
+                            variant="subtitle1"
+                            sx={{ fontWeight: 600 }}
+                        >
                             Something went wrong
                         </Typography>
                         <Typography variant="body2" sx={{ mt: 1 }}>

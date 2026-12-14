@@ -25,7 +25,10 @@ export default function ForgotPassword({ status }: ForgotPasswordProps) {
         <>
             <Head title="Forgot Password" />
 
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 2 }}
+            >
                 Forgot your password? No problem. Just let us know your email
                 address and we will email you a password reset link that will
                 allow you to choose a new one.

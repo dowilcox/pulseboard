@@ -145,7 +145,10 @@ export default function GitlabSection({
 
     return (
         <Box>
-            <Typography variant="subtitle2" fontWeight={600} sx={{ mb: 1 }}>
+            <Typography
+                variant="subtitle2"
+                sx={{ fontWeight: 600, mb: 1 }}
+            >
                 GitLab
             </Typography>
 
@@ -163,8 +166,7 @@ export default function GitlabSection({
             <Box sx={{ mb: 1.5 }}>
                 <Typography
                     variant="caption"
-                    color="text.secondary"
-                    fontWeight={600}
+                    sx={{ color: "text.secondary", fontWeight: 600 }}
                 >
                     Project
                 </Typography>
@@ -187,7 +189,7 @@ export default function GitlabSection({
                                 </Typography>
                                 <Typography
                                     variant="caption"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     {option.path_with_namespace}
                                 </Typography>
@@ -199,8 +201,9 @@ export default function GitlabSection({
                             {...params}
                             placeholder="Select a project..."
                             slotProps={{
+                                ...params.slotProps,
                                 input: {
-                                    ...params.InputProps,
+                                    ...params.slotProps.input,
                                     endAdornment: (
                                         <>
                                             {settingProject && (
@@ -209,7 +212,7 @@ export default function GitlabSection({
                                                     sx={{ mr: 1 }}
                                                 />
                                             )}
-                                            {params.InputProps.endAdornment}
+                                            {params.slotProps.input.endAdornment}
                                         </>
                                     ),
                                 },
@@ -354,7 +357,7 @@ export default function GitlabSection({
                                         secondary={
                                             <Typography
                                                 variant="caption"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {ref.state} · {ref.author}
                                             </Typography>

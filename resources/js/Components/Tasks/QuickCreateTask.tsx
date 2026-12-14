@@ -198,7 +198,7 @@ export default function QuickCreateTask({
                             <MenuItem disabled>
                                 <Typography
                                     variant="caption"
-                                    color="text.secondary"
+                                    sx={{ color: "text.secondary" }}
                                 >
                                     From template
                                 </Typography>

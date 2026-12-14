@@ -132,8 +132,7 @@ export default function RecurrenceConfig({ config, onChange }: Props) {
                     <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
                         <Typography
                             variant="caption"
-                            color="text.secondary"
-                            sx={{ minWidth: 60 }}
+                            sx={{ color: "text.secondary", minWidth: 60 }}
                         >
                             Every
                         </Typography>
@@ -179,8 +178,11 @@ export default function RecurrenceConfig({ config, onChange }: Props) {
                         <Box>
                             <Typography
                                 variant="caption"
-                                color="text.secondary"
-                                sx={{ mb: 0.5, display: "block" }}
+                                sx={{
+                                    color: "text.secondary",
+                                    mb: 0.5,
+                                    display: "block",
+                                }}
                             >
                                 On days
                             </Typography>
@@ -218,7 +220,7 @@ export default function RecurrenceConfig({ config, onChange }: Props) {
                         >
                             <Typography
                                 variant="caption"
-                                color="text.secondary"
+                                sx={{ color: "text.secondary" }}
                             >
                                 On day
                             </Typography>
@@ -242,8 +244,7 @@ export default function RecurrenceConfig({ config, onChange }: Props) {
                     <Box sx={{ display: "flex", gap: 1, alignItems: "center" }}>
                         <Typography
                             variant="caption"
-                            color="text.secondary"
-                            sx={{ minWidth: 60 }}
+                            sx={{ color: "text.secondary", minWidth: 60 }}
                         >
                             Until
                         </Typography>

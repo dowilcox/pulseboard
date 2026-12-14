@@ -309,9 +309,12 @@ export default function DependencySection({
                             {...params}
                             placeholder="Search tasks..."
                             autoFocus
-                            inputProps={{
-                                ...params.inputProps,
-                                "aria-label": `Search for ${label.toLowerCase()} task`,
+                            slotProps={{
+                                ...params.slotProps,
+                                htmlInput: {
+                                    ...params.slotProps.htmlInput,
+                                    "aria-label": `Search for ${label.toLowerCase()} task`,
+                                },
                             }}
                         />
                     )}

@@ -124,11 +124,14 @@ function MemberIdentity({
                         flexWrap: "wrap",
                     }}
                 >
-                    <Typography variant="body2" fontWeight={600} noWrap>
+                    <Typography variant="body2" noWrap sx={{ fontWeight: 600 }}>
                         {member.name}
                     </Typography>
                     {isCurrentUser && (
-                        <Typography variant="caption" color="text.secondary">
+                        <Typography
+                            variant="caption"
+                            sx={{ color: "text.secondary" }}
+                        >
                             (you)
                         </Typography>
                     )}
@@ -139,9 +142,9 @@ function MemberIdentity({
                 {!member.is_bot && (
                     <Typography
                         variant="caption"
-                        color="text.secondary"
                         noWrap
                         component="div"
+                        sx={{ color: "text.secondary" }}
                     >
                         {member.email}
                     </Typography>
@@ -541,7 +544,7 @@ function AddMemberDialog({
                                     >
                                         <Typography
                                             variant="body2"
-                                            fontWeight={500}
+                                            sx={{ fontWeight: 500 }}
                                         >
                                             {option.name}
                                             {option.is_bot ? " (Bot)" : ""}
@@ -549,7 +552,7 @@ function AddMemberDialog({
                                         {!option.is_bot && (
                                             <Typography
                                                 variant="caption"
-                                                color="text.secondary"
+                                                sx={{ color: "text.secondary" }}
                                             >
                                                 {option.email}
                                             </Typography>
@@ -570,8 +573,9 @@ function AddMemberDialog({
                                     "Type at least 2 characters."
                                 }
                                 slotProps={{
+                                    ...params.slotProps,
                                     input: {
-                                        ...params.InputProps,
+                                        ...params.slotProps.input,
                                         endAdornment: (
                                             <>
                                                 {loading ? (
@@ -579,7 +583,7 @@ function AddMemberDialog({
                                                         size={20}
                                                     />
                                                 ) : null}
-                                                {params.InputProps.endAdornment}
+                                                {params.slotProps.input.endAdornment}
                                             </>
                                         ),
                                     },

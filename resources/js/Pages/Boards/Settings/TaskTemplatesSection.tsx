@@ -86,7 +86,7 @@ export default function TaskTemplatesSection({
                         id="task-templates-heading"
                         variant="subtitle1"
                         component="h2"
-                        fontWeight={600}
+                        sx={{ fontWeight: 600 }}
                     >
                         Task templates
                     </Typography>
@@ -113,8 +113,7 @@ export default function TaskTemplatesSection({
                 {loadingTemplates ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 2 }}
+                        sx={{ color: "text.secondary", py: 2 }}
                     >
                         Loading templates…
                     </Typography>
@@ -136,8 +135,7 @@ export default function TaskTemplatesSection({
                 ) : taskTemplates.length === 0 && !showTemplateForm ? (
                     <Typography
                         variant="body2"
-                        color="text.secondary"
-                        sx={{ py: 2 }}
+                        sx={{ color: "text.secondary", py: 2 }}
                     >
                         No task templates yet.
                         {canManageTemplates &&
@@ -177,14 +175,14 @@ export default function TaskTemplatesSection({
                                 <Box sx={{ flex: "1 1 160px", minWidth: 0 }}>
                                     <Typography
                                         variant="body2"
-                                        fontWeight={500}
                                         noWrap
+                                        sx={{ fontWeight: 500 }}
                                     >
                                         {template.name}
                                     </Typography>
                                     <Typography
                                         variant="caption"
-                                        color="text.secondary"
+                                        sx={{ color: "text.secondary" }}
                                     >
                                         {[
                                             template.effort_estimate != null
@@ -273,8 +271,7 @@ export default function TaskTemplatesSection({
                             id="task-template-form-heading"
                             variant="body2"
                             component="h3"
-                            fontWeight={600}
-                            sx={{ mb: 2 }}
+                            sx={{ fontWeight: 600, mb: 2 }}
                         >
                             {editingTemplate
                                 ? `Edit “${editingTemplate.name}”`

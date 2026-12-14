@@ -11,7 +11,7 @@
 ## Tech Stack
 
 - **Backend:** Laravel 13, PHP 8.5+
-- **Frontend:** React 19, TypeScript, Inertia.js v3, MUI v6
+- **Frontend:** React 19, TypeScript, Inertia.js v3, MUI v9
 - **Database:** MySQL 8.4
 - **Cache/Queue:** Redis 8
 - **Real-time:** Laravel Reverb (WebSocket), Laravel Echo
@@ -266,7 +266,7 @@ docker compose --profile test run --rm test npm run test:run
 ### Frontend
 
 - **Inertia.js** bridges Laravel routes to React page components in `resources/js/Pages/`
-- **MUI v6** for all UI — no Tailwind. Components styled via `sx` prop
+- **MUI v9** for all UI — no Tailwind. Components styled via `sx` prop
 - **Theme:** "Harbor" with dark (default) and light color schemes (`resources/js/theme/index.ts`, design tokens in `resources/js/theme/harbor.ts`). Users choose Dark, Light or System from the account menu or Profile → Appearance; the choice is stored per user
 - **WebSocket** context provides Echo instance and connection status for real-time features
 - **TypeScript** interfaces for all backend models in `resources/js/types/index.d.ts`

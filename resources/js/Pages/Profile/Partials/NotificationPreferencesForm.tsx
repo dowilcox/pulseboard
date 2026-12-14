@@ -65,7 +65,10 @@ export default function NotificationPreferencesForm({ preferences }: Props) {
             >
                 Notification Preferences
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 3 }}>
+            <Typography
+                variant="body2"
+                sx={{ color: "text.secondary", mb: 3 }}
+            >
                 Choose which notifications you want to receive and how.
             </Typography>
 
@@ -90,8 +93,10 @@ export default function NotificationPreferencesForm({ preferences }: Props) {
                                                 handleToggle(key, "in_app")
                                             }
                                             size="small"
-                                            inputProps={{
-                                                "aria-label": `${label} in-app notification`,
+                                            slotProps={{
+                                                input: {
+                                                    "aria-label": `${label} in-app notification`,
+                                                },
                                             }}
                                         />
                                     </TableCell>
@@ -102,8 +107,10 @@ export default function NotificationPreferencesForm({ preferences }: Props) {
                                                 handleToggle(key, "email")
                                             }
                                             size="small"
-                                            inputProps={{
-                                                "aria-label": `${label} email notification`,
+                                            slotProps={{
+                                                input: {
+                                                    "aria-label": `${label} email notification`,
+                                                },
                                             }}
                                         />
                                     </TableCell>
@@ -132,9 +139,9 @@ export default function NotificationPreferencesForm({ preferences }: Props) {
 
                     <Typography
                         variant="body2"
-                        color="text.secondary"
                         role="status"
                         aria-live="polite"
+                        sx={{ color: "text.secondary" }}
                     >
                         {recentlySuccessful ? "Saved." : ""}
                     </Typography>

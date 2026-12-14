@@ -57,9 +57,8 @@ export default function SectionCard({
                                     ? "subtitle1"
                                     : "subtitle2"
                             }
-                            fontWeight={700}
                             color={tone === "danger" ? "error" : undefined}
-                            sx={{ lineHeight: 1.4 }}
+                            sx={{ fontWeight: 700, lineHeight: 1.4 }}
                         >
                             {title}
                         </Typography>

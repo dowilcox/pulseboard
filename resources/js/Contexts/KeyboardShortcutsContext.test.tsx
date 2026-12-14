@@ -317,7 +317,7 @@ describe("KeyboardShortcutsProvider", () => {
         const dialog = await screen.findByRole("dialog", {
             name: "Keyboard shortcuts",
         });
-        const toggle = within(dialog).getByRole("checkbox", {
+        const toggle = within(dialog).getByRole("switch", {
             name: "Single-key shortcuts",
         });
         expect(toggle).toBeChecked();

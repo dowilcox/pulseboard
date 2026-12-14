@@ -3,7 +3,7 @@ import type { FigmaConnection, Team } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import AddIcon from "@mui/icons-material/Add";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import ErrorIcon from "@mui/icons-material/Error";
 import InfoIcon from "@mui/icons-material/Info";
@@ -160,7 +160,10 @@ export default function FigmaIntegration({ team, connections }: Props) {
                 }
             >
                 {connections.length === 0 ? (
-                    <Typography variant="body2" color="text.secondary">
+                    <Typography
+                        variant="body2"
+                        sx={{ color: "text.secondary" }}
+                    >
                         No Figma connections yet. Add a connection to start
                         linking designs to tasks.
                     </Typography>
@@ -198,7 +201,7 @@ export default function FigmaIntegration({ team, connections }: Props) {
                                         >
                                             <Typography
                                                 variant="body2"
-                                                fontWeight={600}
+                                                sx={{ fontWeight: 600 }}
                                             >
                                                 {connection.name}
                                             </Typography>

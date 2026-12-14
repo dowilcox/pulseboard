@@ -4,7 +4,7 @@ import type { GitlabConnection, GitlabProject, Team } from "@/types";
 import { router, useForm } from "@inertiajs/react";
 import AddIcon from "@mui/icons-material/Add";
 import CheckCircleIcon from "@mui/icons-material/CheckCircle";
-import DeleteOutlineIcon from "@mui/icons-material/DeleteOutline";
+import DeleteOutlineIcon from "@mui/icons-material/DeleteOutlineOutlined";
 import EditIcon from "@mui/icons-material/Edit";
 import ErrorIcon from "@mui/icons-material/Error";
 import InfoIcon from "@mui/icons-material/Info";
@@ -80,7 +80,11 @@ function SubsectionHeader({
                 mb: 1,
             }}
         >
-            <Typography component="h3" variant="subtitle2" fontWeight={700}>
+            <Typography
+                component="h3"
+                variant="subtitle2"
+                sx={{ fontWeight: 700 }}
+            >
                 {title}
             </Typography>
             {action}
@@ -268,7 +272,10 @@ export default function GitlabProjects({
                         }
                     />
                     {connections.length === 0 ? (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
                             No GitLab connections yet. Add a connection to start
                             linking projects.
                         </Typography>
@@ -302,7 +309,7 @@ export default function GitlabProjects({
                                             >
                                                 <Typography
                                                     variant="body2"
-                                                    fontWeight={600}
+                                                    sx={{ fontWeight: 600 }}
                                                 >
                                                     {connection.name}
                                                 </Typography>
@@ -323,9 +330,11 @@ export default function GitlabProjects({
                                             </Box>
                                             <Typography
                                                 variant="caption"
-                                                color="text.secondary"
                                                 component="div"
-                                                sx={{ wordBreak: "break-all" }}
+                                                sx={{
+                                                    color: "text.secondary",
+                                                    wordBreak: "break-all",
+                                                }}
                                             >
                                                 {connection.base_url}
                                             </Typography>
@@ -439,7 +448,10 @@ export default function GitlabProjects({
                             </Alert>
                         )}
                     {projects.length === 0 ? (
-                        <Typography variant="body2" color="text.secondary">
+                        <Typography
+                            variant="body2"
+                            sx={{ color: "text.secondary" }}
+                        >
                             No GitLab projects linked to this team yet.
                         </Typography>
                     ) : (
@@ -477,8 +489,10 @@ export default function GitlabProjects({
                                                 rel="noopener noreferrer"
                                                 underline="hover"
                                                 variant="body2"
-                                                fontWeight={600}
-                                                sx={{ wordBreak: "break-word" }}
+                                                sx={{
+                                                    fontWeight: 600,
+                                                    wordBreak: "break-word",
+                                                }}
                                             >
                                                 {project.path_with_namespace}
                                             </MuiLink>
@@ -490,8 +504,8 @@ export default function GitlabProjects({
                                         </Box>
                                         <Typography
                                             variant="caption"
-                                            color="text.secondary"
                                             component="div"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             Default branch:{" "}
                                             {project.default_branch}

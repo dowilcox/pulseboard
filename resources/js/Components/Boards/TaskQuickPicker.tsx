@@ -204,8 +204,7 @@ function AssigneePicker({
                 onClose={closeOnEscape(onClose)}
                 getOptionLabel={(option) => option.name}
                 isOptionEqualToValue={(option, v) => option.id === v.id}
-                PopperComponent={InlinePopper}
-                renderTags={() => null}
+                renderValue={() => null}
                 noOptionsText="No matching members"
                 renderInput={(params) => (
                     <TextField
@@ -215,8 +214,9 @@ function AssigneePicker({
                         placeholder="Search members"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Assignees for ${label}`,
                             },
                         }}
@@ -258,6 +258,9 @@ function AssigneePicker({
                         </Box>
                     );
                 }}
+                slots={{
+                    popper: InlinePopper,
+                }}
             />
         </>
     );
@@ -292,8 +295,7 @@ function LabelPicker({
                 onClose={closeOnEscape(onClose)}
                 getOptionLabel={(option) => option.name}
                 isOptionEqualToValue={(option, v) => option.id === v.id}
-                PopperComponent={InlinePopper}
-                renderTags={() => null}
+                renderValue={() => null}
                 noOptionsText={
                     labels.length === 0
                         ? "This team has no labels yet"
@@ -307,8 +309,9 @@ function LabelPicker({
                         placeholder="Search labels"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Labels for ${label}`,
                             },
                         }}
@@ -346,6 +349,9 @@ function LabelPicker({
                             {selected && <SelectedMark />}
                         </Box>
                     );
+                }}
+                slots={{
+                    popper: InlinePopper,
                 }}
             />
         </>
@@ -521,7 +527,6 @@ function MovePicker({
                 getOptionDisabled={(option) =>
                     option.id === task.column_id || isColumnFull(option)
                 }
-                PopperComponent={InlinePopper}
                 noOptionsText="No matching columns"
                 renderInput={(params) => (
                     <TextField
@@ -531,8 +536,9 @@ function MovePicker({
                         placeholder="Search columns"
                         sx={{ px: 1.5 }}
                         slotProps={{
+                            ...params.slotProps,
                             htmlInput: {
-                                ...params.inputProps,
+                                ...params.slotProps.htmlInput,
                                 "aria-label": `Move ${label} to column`,
                             },
                         }}
@@ -580,6 +586,9 @@ function MovePicker({
                             )}
                         </Box>
                     );
+                }}
+                slots={{
+                    popper: InlinePopper,
                 }}
             />
         </>

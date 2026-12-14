@@ -66,7 +66,7 @@ export default function Boards({ adminBoards: boards }: Props) {
                             variant="outlined"
                             sx={{ p: 4, textAlign: "center" }}
                         >
-                            <Typography color="text.secondary">
+                            <Typography sx={{ color: "text.secondary" }}>
                                 No boards have been created yet.
                             </Typography>
                         </Paper>
@@ -116,7 +116,7 @@ export default function Boards({ adminBoards: boards }: Props) {
                                                             .toUpperCase()}
                                                     </Avatar>
                                                     <Typography
-                                                        fontWeight={500}
+                                                        sx={{ fontWeight: 500 }}
                                                     >
                                                         {board.name}
                                                     </Typography>
@@ -153,7 +153,9 @@ export default function Boards({ adminBoards: boards }: Props) {
                                             <TableCell>
                                                 <Typography
                                                     variant="body2"
-                                                    color="text.secondary"
+                                                    sx={{
+                                                        color: "text.secondary",
+                                                    }}
                                                 >
                                                     {new Date(
                                                         board.created_at,

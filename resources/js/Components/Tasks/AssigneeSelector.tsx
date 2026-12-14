@@ -48,9 +48,12 @@ export default function AssigneeSelector({
                     {...params}
                     size="small"
                     placeholder="Add assignees..."
-                    inputProps={{
-                        ...params.inputProps,
-                        "aria-label": "Add assignees",
+                    slotProps={{
+                        ...params.slotProps,
+                        htmlInput: {
+                            ...params.slotProps.htmlInput,
+                            "aria-label": "Add assignees",
+                        },
                     }}
                 />
             )}
@@ -77,9 +80,9 @@ export default function AssigneeSelector({
                     <Typography variant="body2">{option.name}</Typography>
                 </Box>
             )}
-            renderTags={(value, getTagProps) =>
+            renderValue={(value, getItemProps) =>
                 value.map((user, index) => {
-                    const { key, ...rest } = getTagProps({ index });
+                    const { key, ...rest } = getItemProps({ index });
                     return (
                         <Chip
                             key={key}
