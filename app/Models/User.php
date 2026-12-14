@@ -14,8 +14,23 @@ use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\DatabaseNotification;
 use Illuminate\Notifications\Notifiable;
+use Laravel\Passport\Passport;
 use Laravel\Sanctum\HasApiTokens;
 
+/**
+ * API tokens: Sanctum personal access tokens (REST API and /mcp) and, when
+ * MCP_OAUTH_ENABLED is on, Passport OAuth tokens for MCP clients (/mcp only).
+ *
+ * Only Sanctum's HasApiTokens trait is used. Passport's trait cannot sit
+ * next to it (both declare $accessToken, a fatal trait conflict), and its
+ * OAuthenticatable contract types tokens(), createToken() and
+ * withAccessToken() for Passport only. Passport's token guard needs nothing
+ * from either at runtime beyond withAccessToken(), currentAccessToken() and
+ * tokenCan(), which Sanctum's untyped versions already provide for both
+ * token types (Passport's AccessToken::can() checks scopes). So tokens(),
+ * createToken() and tokenCan() keep their Sanctum meaning, and OAuth tokens
+ * are reached through oauthAccessTokens().
+ */
 class User extends Authenticatable
 {
     /** @use HasFactory<UserFactory> */
@@ -99,7 +114,54 @@ class User extends Authenticatable
         // rather than mistaking them for system activity.
         static::deleting(function (User $user): void {
             Activity::where('user_id', $user->id)->update(['actor_deleted' => true]);
+
+            // Passport's tables have no foreign keys to users.
+            $user->revokeOAuthAccess();
         });
+
+        // Deactivation cuts off OAuth-connected MCP clients, like it deletes
+        // Sanctum tokens (Admin\UserController, RemoveTeamMember).
+        static::updated(function (User $user): void {
+            if ($user->wasChanged('deactivated_at') && $user->deactivated_at !== null) {
+                $user->revokeOAuthAccess();
+            }
+        });
+    }
+
+    /**
+     * OAuth access tokens issued to MCP clients (Passport). Not to be confused
+     * with tokens(), the user's Sanctum personal access tokens.
+     *
+     * @return HasMany<OAuthAccessToken, $this>
+     */
+    public function oauthAccessTokens(): HasMany
+    {
+        return $this->hasMany(Passport::tokenModel(), 'user_id');
+    }
+
+    /**
+     * Revoke the user's OAuth access for one client, or for every client:
+     * access tokens, their refresh tokens and unused authorization codes.
+     * Revocation takes effect on the next request. Returns the number of
+     * access tokens revoked.
+     */
+    public function revokeOAuthAccess(?string $clientId = null): int
+    {
+        $tokens = $this->oauthAccessTokens()
+            ->when($clientId !== null, fn ($query) => $query->where('client_id', $clientId));
+
+        $tokenIds = (clone $tokens)->pluck('id');
+
+        Passport::refreshTokenModel()::query()
+            ->whereIn('access_token_id', $tokenIds)
+            ->update(['revoked' => true]);
+
+        Passport::authCodeModel()::query()
+            ->where('user_id', $this->id)
+            ->when($clientId !== null, fn ($query) => $query->where('client_id', $clientId))
+            ->update(['revoked' => true]);
+
+        return $tokens->where('revoked', false)->update(['revoked' => true]);
     }
 
     protected function casts(): array

@@ -12,6 +12,7 @@ use Illuminate\Http\Middleware\AddLinkHeadersForPreloadedAssets;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Laravel\Sanctum\Http\Middleware\CheckAbilities;
+use League\OAuth2\Server\Exception\OAuthServerException;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 
@@ -44,6 +45,11 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
+        // Passport's token guard reports every bearer token it can't parse.
+        // On /mcp it runs after Sanctum (auth:sanctum,passport), so invalid
+        // or revoked tokens would fill the log; they still get a 401.
+        $exceptions->dontReport(OAuthServerException::class);
+
         // API and MCP clients (and any JSON request) get the framework's JSON
         // error responses, even without an Accept header (e.g. a 401 instead
         // of a redirect to the login page).

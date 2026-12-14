@@ -9,6 +9,7 @@ use App\Models\Task;
 use App\Models\Team;
 use App\Support\UniqueSlug;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Testing\TestResponse;
 use Tests\Feature\Mcp\Concerns\InteractsWithMcp;
 use Tests\TestCase;
@@ -16,6 +17,7 @@ use Tests\TestCase;
 /**
  * End-to-end tests against the real /mcp endpoint with Sanctum bearer
  * tokens and JSON-RPC payloads, as an MCP client (Claude Code etc.) sends them.
+ * Runs with OAuth sign-in off (the default); see McpOAuthTest for OAuth.
  */
 class McpHttpTest extends TestCase
 {
@@ -174,6 +176,20 @@ class McpHttpTest extends TestCase
     public function test_get_requests_are_not_allowed(): void
     {
         $this->get('/mcp')->assertStatus(405);
+    }
+
+    public function test_oauth_sign_in_is_off_by_default(): void
+    {
+        $this->assertFalse(config('mcp_server.oauth.enabled'));
+
+        foreach (['mcp.oauth.register', 'mcp.oauth.authorization-server', 'passport.authorizations.authorize', 'passport.token'] as $name) {
+            $this->assertFalse(Route::has($name), "Route [{$name}] should not be registered.");
+        }
+
+        // Bearer challenge without a pointer to OAuth metadata.
+        $this->rpc(null, 'tools/list')
+            ->assertUnauthorized()
+            ->assertHeader('WWW-Authenticate', 'Bearer realm="mcp", error="invalid_token"');
     }
 
     public function test_mcp_is_a_reserved_team_slug(): void

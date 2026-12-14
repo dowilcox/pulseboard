@@ -21,6 +21,7 @@ import RadioGroup from "@mui/material/RadioGroup";
 import TextField from "@mui/material/TextField";
 import Typography from "@mui/material/Typography";
 import axios from "axios";
+import ConnectedAppsSection from "./ConnectedAppsSection";
 import { type FormEvent, useCallback, useEffect, useId, useState } from "react";
 
 type AccessLevel = "read" | "write";
@@ -366,6 +367,8 @@ export default function ApiTokensSection() {
                     ))}
                 </Box>
             )}
+
+            <ConnectedAppsSection />
 
             <CreateProfileTokenDialog
                 open={createOpen}

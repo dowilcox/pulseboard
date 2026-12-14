@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\ProfileOAuthAppController;
 use App\Http\Controllers\ProfileTokenController;
 use Illuminate\Support\Facades\Route;
 
@@ -35,3 +36,14 @@ Route::delete('/profile/tokens/{token}', [
 ])
     ->whereNumber('token')
     ->name('profile.tokens.destroy');
+
+// Apps connected to the MCP server with OAuth (Claude.ai, Claude Desktop).
+Route::get('/profile/oauth-apps', [ProfileOAuthAppController::class, 'index'])->name(
+    'profile.oauth-apps.index',
+);
+Route::delete('/profile/oauth-apps/{client}', [
+    ProfileOAuthAppController::class,
+    'destroy',
+])
+    ->whereUuid('client')
+    ->name('profile.oauth-apps.destroy');
