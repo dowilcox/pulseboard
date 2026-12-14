@@ -120,7 +120,7 @@ class McpContentToolsTest extends TestCase
 
     public function test_get_team_stats(): void
     {
-        $overdue = $this->makeTask($this->board, $this->todo, $this->user, ['title' => 'Late', 'priority' => 'high', 'due_date' => now()->subDays(3)]);
+        $overdue = $this->makeTask($this->board, $this->todo, $this->user, ['title' => 'Late', 'priority' => 'high', 'due_date' => now()->subDays(3), 'effort_estimate' => 3]);
         $overdue->assignees()->attach($this->bob->id, ['assigned_at' => now()]);
         $this->makeTask($this->board, $this->done, $this->user, ['title' => 'Shipped', 'completed_at' => now()->subDay()]);
 
@@ -131,7 +131,7 @@ class McpContentToolsTest extends TestCase
         $this->assertSame(['Bob'], $payload['overdue_tasks'][0]['assignees']);
         $this->assertSame('roadmap#'.$overdue->task_number, $payload['overdue_tasks'][0]['ref']);
         $this->assertSame(1, $payload['tasks_by_priority']['high']);
-        $this->assertSame([['name' => 'Bob', 'open_tasks' => 1, 'total_effort' => 0]], $payload['workload']);
+        $this->assertSame([['name' => 'Bob', 'open_tasks' => 1, 'total_effort' => 3]], $payload['workload']);
         $this->assertSame(1, array_sum(array_column($payload['velocity'], 'completed')));
         $this->assertEqualsCanonicalizing(['To Do', 'Done'], array_column($payload['tasks_by_column'], 'column'));
 
