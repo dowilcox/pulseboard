@@ -29,4 +29,4 @@ Start with the [project README](../README.md) for installation, environment vari
 
 - [REST API v1](api.md): token authentication and abilities, rate limits, endpoint reference, response shapes, errors, CSV export.
 - [Development guide](development.md): architecture overview, local setup, tests, code style, recipes for routes, actions and pages.
-- [MUI upgrade guide](mui-upgrade-guide.md): planned MUI v6 → v9 upgrade (not started).
+- [MCP roadmap](plans/mcp-roadmap.md): planned OAuth, tool coverage and protocol work for the MCP server (not started).
