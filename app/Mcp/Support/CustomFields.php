@@ -137,6 +137,40 @@ class CustomFields
     }
 
     /**
+     * Turn agent-supplied select options into the `{id?, label, color?}`
+     * list the custom field Actions take. An option may be a plain label or
+     * an object. When editing a field, an option whose label matches an
+     * existing one (case-insensitive) keeps that option's id and color, so
+     * tasks keep their values; pass `{id, label}` to rename an option.
+     *
+     * @param  array<int, mixed>  $options
+     * @return array<int, array<string, mixed>>
+     */
+    public static function optionsInput(array $options, ?BoardCustomField $field = null): array
+    {
+        $existing = collect($field?->options ?? []);
+
+        return array_map(function (mixed $option) use ($existing) {
+            $option = is_array($option) ? $option : ['label' => is_scalar($option) ? (string) $option : ''];
+            $label = mb_strtolower(trim((string) ($option['label'] ?? '')));
+
+            if (! isset($option['id']) && $label !== '') {
+                $match = $existing->first(fn (array $o) => mb_strtolower((string) ($o['label'] ?? '')) === $label);
+
+                if ($match) {
+                    $option['id'] = $match['id'];
+                    $option['color'] ??= $match['color'] ?? null;
+                }
+            }
+
+            return array_filter(
+                array_intersect_key($option, array_flip(['id', 'label', 'color'])),
+                fn ($value) => $value !== null,
+            );
+        }, array_values($options));
+    }
+
+    /**
      * Apply list_tasks custom-field filters (all must match):
      *  - select / multi_select: an option label or id, or a list (matches any); null = empty
      *  - checkbox: true = checked, false/null = unchecked
