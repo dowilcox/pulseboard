@@ -5,6 +5,7 @@ namespace App\Mcp\Tools;
 use App\Mcp\Support\CustomFields;
 use App\Mcp\Support\OutputSchemas;
 use App\Mcp\Support\Presenter;
+use App\Models\Board;
 use App\Models\Column;
 use App\Models\Label;
 use App\Models\User;
@@ -59,6 +60,15 @@ class GetBoard extends PulseBoardTool
         ]);
 
         $board = $this->resolveBoard($user, $request->get('board'), $request->get('team'));
+
+        return $this->json(self::present($board));
+    }
+
+    /**
+     * The board structure get_board returns; also used by the board resource.
+     */
+    public static function present(Board $board): array
+    {
         $team = $board->team;
 
         $columns = $board->columns()
@@ -73,7 +83,7 @@ class GetBoard extends PulseBoardTool
             ->orderBy('name')
             ->get(['users.id', 'users.name', 'users.email', 'users.is_bot']);
 
-        return $this->json([
+        return [
             'board' => [
                 ...Presenter::board($board, $team),
                 'auto_move_to_done' => (bool) $board->setting('auto_move_to_done', false),
@@ -94,6 +104,6 @@ class GetBoard extends PulseBoardTool
                 'role' => $member->pivot->role,
                 'is_bot' => $member->is_bot ? true : null,
             ]))->values()->all(),
-        ]);
+        ];
     }
 }
