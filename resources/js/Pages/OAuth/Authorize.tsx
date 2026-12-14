@@ -35,7 +35,7 @@ const LEVEL_TEXT: Record<AccessLevel, { label: string; help: string }> = {
     },
     manage: {
         label: "Read, write and manage",
-        help: "Also change team structure such as boards, columns, labels and members, where your role allows it.",
+        help: "Also make structural changes: boards, columns, custom fields, labels and team members. Your team role still applies, so only what you could change in the app.",
     },
 };
 
@@ -67,7 +67,7 @@ export default function Authorize({
             <Typography variant="h5" component="h1" gutterBottom>
                 Connect {client.name} to PulseBoard?
             </Typography>
-            <Typography variant="body2" color="text.secondary">
+            <Typography variant="body2" sx={{ color: "text.secondary" }}>
                 <strong>{client.name}</strong> wants to use PulseBoard as{" "}
                 <strong>{auth.user.name}</strong> ({auth.user.email}). It will
                 see the teams and boards you can see, and its changes will show
@@ -116,7 +116,7 @@ export default function Authorize({
                                         </Typography>
                                         <Typography
                                             variant="body2"
-                                            color="text.secondary"
+                                            sx={{ color: "text.secondary" }}
                                         >
                                             {LEVEL_TEXT[level].help}
                                         </Typography>
@@ -128,7 +128,7 @@ export default function Authorize({
                 </FormControl>
             </Box>
 
-            <Typography variant="body2" color="text.secondary" sx={{ mt: 2 }}>
+            <Typography variant="body2" sx={{ color: "text.secondary", mt: 2 }}>
                 You can disconnect it at any time under Profile → API tokens.
             </Typography>
 

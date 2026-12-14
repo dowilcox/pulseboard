@@ -78,7 +78,7 @@ export default function ConnectedAppsSection() {
             >
                 Connected apps
             </Typography>
-            <Typography variant="body2" color="text.secondary" sx={{ mb: 2 }}>
+            <Typography variant="body2" sx={{ color: "text.secondary", mb: 2 }}>
                 AI apps such as Claude that you signed in to PulseBoard&apos;s
                 MCP server. They act as you, with the access you chose when
                 connecting.
@@ -98,7 +98,7 @@ export default function ConnectedAppsSection() {
             )}
 
             {apps !== null && apps.length === 0 && (
-                <Typography variant="body2" color="text.secondary">
+                <Typography variant="body2" sx={{ color: "text.secondary" }}>
                     No apps are connected.
                 </Typography>
             )}
@@ -151,8 +151,7 @@ export default function ConnectedAppsSection() {
                                 </Box>
                                 <Typography
                                     variant="body2"
-                                    color="text.secondary"
-                                    sx={{ mt: 0.5 }}
+                                    sx={{ color: "text.secondary", mt: 0.5 }}
                                 >
                                     Connected{" "}
                                     {app.connected_at
