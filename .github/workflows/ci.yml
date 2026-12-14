@@ -5,6 +5,8 @@ on:
   push:
     branches:
       - main
+  # The release workflow runs this as its test job.
+  workflow_call:
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -28,16 +30,23 @@ jobs:
           node-version: 24
           cache: npm
 
+      # Each check after the installs runs even when an earlier check fails, so
+      # a lint or audit failure doesn't hide the test results. The job still
+      # fails if any step fails.
       - name: Install PHP dependencies
+        id: composer
         run: composer install --no-interaction --prefer-dist
 
       - name: Install Node dependencies
+        id: npm
         run: npm ci --no-audit --no-fund
 
       - name: TypeScript check
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: npx tsc --noEmit
 
       - name: Frontend tests
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: npm run test:run
         env:
           # Vitest boots a Vite dev server, which laravel-vite-plugin refuses
@@ -45,18 +54,23 @@ jobs:
           LARAVEL_BYPASS_ENV_CHECK: 1
 
       - name: PHP lint
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: ./vendor/bin/pint --test
 
       - name: Build frontend
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: npm run build
 
       - name: Composer security audit
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: composer audit --no-dev
 
       - name: NPM security audit
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: npm audit --omit=dev
 
       - name: Run tests
+        if: ${{ !cancelled() && steps.composer.outcome == 'success' && steps.npm.outcome == 'success' }}
         run: php artisan test
         env:
           APP_ENV: testing

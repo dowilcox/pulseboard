@@ -15,59 +15,8 @@ env:
 jobs:
   test:
     name: Test
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v5
-
-      - uses: shivammathur/setup-php@v2
-        with:
-          php-version: "8.5"
-          extensions: bcmath, gd, pcntl, pdo_sqlite, redis, zip
-          coverage: none
-
-      - uses: actions/setup-node@v5
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install PHP dependencies
-        run: composer install --no-interaction --prefer-dist
-
-      - name: Install Node dependencies
-        run: npm ci --no-audit --no-fund
-
-      - name: TypeScript check
-        run: npx tsc --noEmit
-
-      - name: Frontend tests
-        run: npm run test:run
-        env:
-          # Vitest boots a Vite dev server, which laravel-vite-plugin refuses
-          # to do when CI is set.
-          LARAVEL_BYPASS_ENV_CHECK: 1
-
-      - name: PHP lint
-        run: ./vendor/bin/pint --test
-
-      - name: Build frontend
-        run: npm run build
-
-      - name: Composer security audit
-        run: composer audit --no-dev
-
-      - name: NPM security audit
-        run: npm audit --omit=dev
-
-      - name: Run tests
-        run: php artisan test
-        env:
-          APP_ENV: testing
-          APP_KEY: base64:dGVzdGluZ2tleWZvcmNpcGlwZWxpbmVydW4xMjM0NTY=
-          DB_CONNECTION: sqlite
-          DB_DATABASE: ":memory:"
-          CACHE_STORE: array
-          SESSION_DRIVER: array
-          QUEUE_CONNECTION: sync
+    # Same checks as CI on main and pull requests.
+    uses: ./.github/workflows/ci.yml
 
   build-and-push:
     name: Build & Push Image
