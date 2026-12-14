@@ -57,7 +57,7 @@
 - Auto-linking GitLab MRs to tasks via branch naming convention
 - Background sync of GitLab link states
 - REST API with Sanctum token auth (v1)
-- MCP server for AI agents
+- MCP server for AI agents, with read, write and manage tools and OAuth sign-in for Claude.ai and Claude Desktop
 
 ### Administration
 
@@ -71,6 +71,23 @@
 ## Documentation
 
 User, admin, integration and API guides live in [`docs/`](docs/README.md).
+
+## AI agents (MCP)
+
+AI agents work with PulseBoard through its MCP server at `https://<your-host>/mcp`. It is the recommended way for agents to use PulseBoard; the [REST API](docs/api.md) is for scripts and the few things MCP leaves out (deleting teams and boards, API token management, CSV export). Tools come in three tiers, matching token abilities:
+
+- **Read:** boards, tasks, comments, activity, notifications, team stats, templates, attachments and integrations. Any token.
+- **Write:** create, update, move, complete and delete tasks; assignees, labels, comments, checklists, dependencies, attachments, templates, notifications, GitLab branches and merge requests, Figma links. Needs `write`.
+- **Manage:** team name and description, boards, columns, custom fields, labels and members. Needs `manage`, and the tools are only listed for tokens that have it.
+
+Claude Code and other clients that can send a header connect with a personal access token from **Profile → API tokens**:
+
+```bash
+claude mcp add --transport http pulseboard https://<your-host>/mcp \
+  --header "Authorization: Bearer <token>"
+```
+
+Claude.ai and Claude Desktop add PulseBoard as a custom connector and sign in with OAuth, when `MCP_OAUTH_ENABLED` is on. Team roles apply on top of the token's access either way. See [docs/mcp-server.md](docs/mcp-server.md) for setup, the full tool list and security notes.
 
 ## Quick Start
 
@@ -303,9 +320,9 @@ Deleting a board or team cascades through Eloquent (not DB-level cascades) to en
 
 ### API
 
-A REST API is available at `/api/v1/` authenticated via Sanctum personal access tokens. Endpoints cover teams, boards, tasks, and comments. Tokens can be created from the user profile or via the admin panel for bot users.
+A REST API is available at `/api/v1/` authenticated via Sanctum personal access tokens. Endpoints cover teams, members, boards, columns, custom fields, labels, tasks, comments, attachments, templates and integrations; see [docs/api.md](docs/api.md). Tokens can be created from the user profile, by team admins for bot users, or via the admin panel.
 
-AI agents (Claude Code, Cursor, etc.) can connect to the MCP server at `/mcp` with the same tokens. Claude.ai and Claude Desktop can sign in with OAuth instead when `MCP_OAUTH_ENABLED` is on — see [docs/mcp-server.md](docs/mcp-server.md).
+AI agents should use the MCP server at `/mcp` instead, with the same tokens or OAuth sign-in. See [AI agents (MCP)](#ai-agents-mcp).
 
 ## Production Deployment
 

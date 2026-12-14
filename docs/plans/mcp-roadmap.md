@@ -104,9 +104,13 @@ Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (s
 
 ## Phase 4: Retire the skill and update docs
 
-- Reduce `~/.claude/skills/pulseboard-api` to a short pointer to the MCP server, or delete it. Its REST reference duplicates [REST API v1](../api.md).
-- ~~Rewrite the connection section of [MCP server](../mcp-server.md): OAuth for Claude.ai and Desktop, bearer token for Claude Code, drop the `mcp-remote` workaround.~~ Done in Phase 1. Update the tool table.
-- Update the README and the MCP line in `CLAUDE.md` for the new tools (both already describe OAuth).
+**Status: done (2026-12-14).**
+
+- **Skill:** `~/.claude/skills/pulseboard-api` (personal, outside this repository) is now an MCP-first pointer. Its `SKILL.md` tells agents to use the `pulseboard` MCP tools whenever they are available and never curl, explains how to connect (`claude mcp add` with a bearer token for Claude Code, OAuth connectors for Claude.ai and Desktop, linking to [MCP server](../mcp-server.md)), and keeps REST only as a fallback for what MCP leaves out (deleting teams and boards, token management, CSV export) or for instances without `/mcp` (before v0.7.0, or `MCP_ENABLED=false`). Its frontmatter still triggers on the same requests but says MCP is preferred.
+- **References kept as the REST fallback,** corrected against the code: Profile creates cumulative read / read and write / read, write and manage tokens; `POST /api/v1/tokens` can't exceed the calling token's abilities; rate limit 60/min (MCP: 120/min); rich text is Markdown, not HTML; the custom-field endpoints; member listings with a flat `role`; column sync with `move_tasks_to` and `delete_tasks`; `null` `sort_order` to append on move; partial `custom_fields` updates; HTML error bodies in production. They point at [REST API v1](../api.md) as the maintained version.
+- **Backup** of the previous skill: `~/.claude/skills/.trash/pulseboard-api-2026-12-14/`.
+- ~~Rewrite the connection section of [MCP server](../mcp-server.md): OAuth for Claude.ai and Desktop, bearer token for Claude Code, drop the `mcp-remote` workaround.~~ Done in Phase 1; the tool tables were updated in Phase 2.
+- **Docs:** the README has an "AI agents (MCP)" section with the three tool tiers; [REST API v1](../api.md) opens with a note sending agents to the MCP server (and now lists Profile's manage tokens and Markdown comment bodies); the MCP line in `CLAUDE.md` names the read, write and manage tiers, OAuth, and resources and prompts.
 
 ## Testing
 

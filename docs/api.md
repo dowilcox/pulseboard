@@ -4,7 +4,9 @@ PulseBoard exposes a JSON REST API under `/api/v1`, authenticated with [Laravel 
 
 The route definitions are in `routes/api.php`; controllers are in `app/Http/Controllers/Api/V1/`.
 
-Related: [MCP server](mcp-server.md) for AI agents, and [Custom fields](custom-fields.md) for the custom-field endpoints, which are documented separately.
+> **AI agents: use the [MCP server](mcp-server.md) instead.** It covers what agents need (reading boards, working on tasks and, with a `manage` token, team structure), takes friendly identifiers such as board slugs and `board#12`, and works with Claude Code, Claude.ai and Claude Desktop. Use this REST API from agents only for what MCP leaves out: deleting teams and boards, API token management and CSV export.
+
+Related: [Custom fields](custom-fields.md) for the custom-field endpoints, which are documented separately.
 
 ## Authentication
 
@@ -22,7 +24,7 @@ Always send `Accept: application/json`. Without it, some errors (for example an 
 
 | Where                          | Who                                                                              | Abilities you can choose                                                                            |
 | ------------------------------ | -------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
-| **Profile → API tokens**       | Any user, for themselves                                                         | `read`, optionally `write`                                                                          |
+| **Profile → API tokens**       | Any user, for themselves                                                         | Read only (`read`), read and write (`read`, `write`), or read, write and manage (all three)         |
 | **Team settings → API & bots** | Team admins and owners, for the team's [bot users](getting-started.md#bot-users) | `read`, optionally `write`                                                                          |
 | **Admin → API Tokens**         | App administrators, for any listed user or bot                                   | `read`, optionally `write`                                                                          |
 | `POST /api/v1/tokens`          | The authenticated user, for themselves                                           | Any of `read`, `write`, `manage` (default `["read"]`), limited to the calling token's own abilities |
@@ -37,15 +39,15 @@ From `routes/api.php`:
 Token abilities:
   read   — implicit for all GET endpoints (every token can read what its user can see)
   write  — content mutations (tasks, comments, attachments, templates, integrations, notifications)
-  manage — structural/administrative mutations (teams, members, boards, columns, labels)
+  manage — structural/administrative mutations (teams, members, boards, columns, custom fields, labels)
 ```
 
 In practice:
 
 - `GET` endpoints don't check abilities, so any valid token can read. The one exception is `GET /teams/{team}/members/search`, which requires `manage`.
-- `write` and `manage` are independent. A token with only `manage` can create boards but not tasks. Give a token both if it needs both.
+- `write` and `manage` are independent. A token with only `manage` can create boards but not tasks. Give a token both if it needs both. Profile does this for you: its "Read, write and manage" option creates a token with all three.
 - The ability check comes **in addition** to the user's role. For example, deleting a board needs the `manage` ability **and** the admin or owner role in that team.
-- The web UI only creates `read`/`write` tokens. A `manage` token can only be created through `POST /api/v1/tokens`, from a browser session or with an existing token that already has `manage`.
+- In the web UI, only **Profile → API tokens** creates `manage` tokens; bot and admin tokens are `read` or `read`+`write`. Through the API, `POST /api/v1/tokens` creates one from a browser session or with an existing token that already has `manage`.
 - A token can't hand out more than it has. When `POST /api/v1/tokens` is called with a token, every requested ability must be one the calling token holds, or the request fails with `403`. A `read` token can only create `read` tokens, and a `read`+`write` token can't create a `manage` token. Requests made with a browser session (Sanctum's stateful cookie auth) aren't limited. A token with the wildcard ability `["*"]` (Sanctum's default when a token is created in code, for example in `php artisan tinker`, without abilities) counts as holding every ability.
 - The same rule applies to `DELETE /api/v1/tokens/{id}`: a token can always revoke itself, but revoking one of your other tokens requires the calling token to hold every ability of the token being revoked.
 
@@ -104,7 +106,7 @@ Timestamps are ISO 8601 in UTC. `due_date` is `YYYY-MM-DD`. Most models serializ
 
 | Method | Path                       | Ability | Role / notes                                                                                                                                              |
 | ------ | -------------------------- | ------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| GET    | `/me`                      | —       | Returns `id, name, email, avatar_url, theme_preference, is_bot, created_at` (`theme_preference`: `dark` (default), `light` or `system`).                                                                              |
+| GET    | `/me`                      | —       | Returns `id, name, email, avatar_url, theme_preference, is_bot, created_at` (`theme_preference`: `dark` (default), `light` or `system`).                  |
 | GET    | `/me/tasks`                | —       | Tasks assigned to you. Query: `status` = `open` (default), `completed`, `all`; `per_page` 1–100 (default 50). Sorted by due date, then newest. Paginated. |
 | GET    | `/tokens`                  | —       | Your tokens: `id, name, abilities, last_used_at, created_at`.                                                                                             |
 | POST   | `/tokens`                  | —       | Body: `name` (required), `abilities` (array of `read`, `write`, `manage`; at most the calling token's abilities). Returns `plain_text_token` once.        |
@@ -231,16 +233,16 @@ Task body formats:
 
 ### Comments and attachments
 
-| Method | Path                                            | Ability | Role / notes                                                                                                       |
-| ------ | ----------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------ |
-| GET    | `.../tasks/{task}/comments`                     | —       | Member. Top-level comments with `replies`, newest first. `per_page` 1–100 (default 50). Paginated.                 |
-| POST   | `.../tasks/{task}/comments`                     | write   | Member. Body: `body` (HTML, sanitized server-side), `parent_id` (optional; replies to replies attach to the root). |
-| PUT    | `.../tasks/{task}/comments/{comment}`           | write   | Comment author only. Body: `body`.                                                                                 |
-| DELETE | `.../tasks/{task}/comments/{comment}`           | write   | Comment author, or admin.                                                                                          |
-| GET    | `.../tasks/{task}/attachments`                  | —       | Member.                                                                                                            |
-| POST   | `.../tasks/{task}/attachments`                  | write   | Member. `multipart/form-data` with a `file` field. Size and type limits as in [Attachments](tasks.md#attachments). |
-| GET    | `.../tasks/{task}/attachments/{media}/download` | —       | Member. Streams the file.                                                                                          |
-| DELETE | `.../tasks/{task}/attachments/{media}`          | write   | Member.                                                                                                            |
+| Method | Path                                            | Ability | Role / notes                                                                                                           |
+| ------ | ----------------------------------------------- | ------- | ---------------------------------------------------------------------------------------------------------------------- |
+| GET    | `.../tasks/{task}/comments`                     | —       | Member. Top-level comments with `replies`, newest first. `per_page` 1–100 (default 50). Paginated.                     |
+| POST   | `.../tasks/{task}/comments`                     | write   | Member. Body: `body` (Markdown, sanitized server-side), `parent_id` (optional; replies to replies attach to the root). |
+| PUT    | `.../tasks/{task}/comments/{comment}`           | write   | Comment author only. Body: `body`.                                                                                     |
+| DELETE | `.../tasks/{task}/comments/{comment}`           | write   | Comment author, or admin.                                                                                              |
+| GET    | `.../tasks/{task}/attachments`                  | —       | Member.                                                                                                                |
+| POST   | `.../tasks/{task}/attachments`                  | write   | Member. `multipart/form-data` with a `file` field. Size and type limits as in [Attachments](tasks.md#attachments).     |
+| GET    | `.../tasks/{task}/attachments/{media}/download` | —       | Member. Streams the file.                                                                                              |
+| DELETE | `.../tasks/{task}/attachments/{media}`          | write   | Member.                                                                                                                |
 
 `...` is `/teams/{team}/boards/{board}`.
 
