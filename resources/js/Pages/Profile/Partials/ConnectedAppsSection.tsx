@@ -74,8 +74,7 @@ export default function ConnectedAppsSection() {
                 id="connected-apps-heading"
                 variant="subtitle1"
                 component="h3"
-                fontWeight={600}
-                sx={{ mb: 0.5 }}
+                sx={{ fontWeight: 600, mb: 0.5 }}
             >
                 Connected apps
             </Typography>
@@ -135,8 +134,10 @@ export default function ConnectedAppsSection() {
                                 >
                                     <Typography
                                         variant="body2"
-                                        fontWeight={600}
-                                        sx={{ overflowWrap: "anywhere" }}
+                                        sx={{
+                                            fontWeight: 600,
+                                            overflowWrap: "anywhere",
+                                        }}
                                     >
                                         {app.name}
                                     </Typography>

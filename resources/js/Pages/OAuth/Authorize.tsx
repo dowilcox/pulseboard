@@ -110,7 +110,7 @@ export default function Authorize({
                                     <Box sx={{ pt: 1 }}>
                                         <Typography
                                             variant="body2"
-                                            fontWeight={600}
+                                            sx={{ fontWeight: 600 }}
                                         >
                                             {LEVEL_TEXT[level].label}
                                         </Typography>
