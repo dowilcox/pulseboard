@@ -5,10 +5,15 @@ namespace App\Mcp\Support;
 use App\Models\Activity;
 use App\Models\Board;
 use App\Models\BoardCustomField;
+use App\Models\BoardTemplate;
 use App\Models\Column;
 use App\Models\Comment;
+use App\Models\GitlabProject;
 use App\Models\Label;
 use App\Models\Task;
+use App\Models\TaskFigmaLink;
+use App\Models\TaskGitlabRef;
+use App\Models\TaskTemplate;
 use App\Models\Team;
 use App\Models\User;
 use Carbon\CarbonInterface;
@@ -248,6 +253,118 @@ class Presenter
         }
 
         return $value;
+    }
+
+    /**
+     * A task attachment, from Task::$attachments (media library item shape).
+     */
+    public static function attachment(array $attachment): array
+    {
+        return self::compact([
+            'id' => $attachment['id'] ?? null,
+            'filename' => $attachment['filename'] ?? null,
+            'size' => $attachment['file_size'] ?? null,
+            'mime_type' => $attachment['mime_type'] ?? null,
+            'uploaded_by' => isset($attachment['user']['id'])
+                ? ['id' => $attachment['user']['id'], 'name' => $attachment['user']['name'] ?? null]
+                : null,
+            'created_at' => $attachment['created_at'] ?? null,
+        ]);
+    }
+
+    public static function gitlabRef(TaskGitlabRef $ref): array
+    {
+        return self::compact([
+            'id' => $ref->id,
+            'type' => $ref->ref_type,
+            'iid' => $ref->gitlab_iid,
+            'branch' => $ref->gitlab_ref,
+            'title' => $ref->title,
+            'state' => $ref->state,
+            'pipeline_status' => $ref->pipeline_status,
+            'author' => $ref->author,
+            'url' => $ref->url,
+            'created_at' => self::timestamp($ref->created_at),
+        ]);
+    }
+
+    public static function gitlabProject(GitlabProject $project): array
+    {
+        return [
+            'id' => $project->id,
+            'name' => $project->name,
+            'path' => $project->path_with_namespace,
+            'default_branch' => $project->default_branch,
+            'url' => $project->web_url,
+        ];
+    }
+
+    public static function figmaLink(TaskFigmaLink $link): array
+    {
+        return self::compact([
+            'id' => $link->id,
+            'name' => $link->name,
+            'url' => $link->url,
+            'file_key' => $link->file_key,
+            'node_id' => $link->node_id,
+            'node_type' => $link->meta['node_type'] ?? null,
+            'connection' => $link->relationLoaded('figmaConnection') ? $link->figmaConnection?->name : null,
+            'last_modified_at' => self::timestamp($link->last_modified_at),
+        ]);
+    }
+
+    /**
+     * @param  Collection<string, Label>|null  $labels  Team labels keyed by id, to name the template's labels.
+     */
+    public static function taskTemplate(TaskTemplate $template, ?Collection $labels = null): array
+    {
+        $checklists = collect($template->checklists ?? []);
+
+        return self::compact([
+            'id' => $template->id,
+            'name' => $template->name,
+            'team' => $template->relationLoaded('team') ? $template->team?->slug : null,
+            'priority' => $template->priority !== 'none' ? $template->priority : null,
+            'effort_estimate' => $template->effort_estimate,
+            'labels' => $labels && ! empty($template->label_ids)
+                ? collect($template->label_ids)->map(fn ($id) => $labels->get($id)?->name)->filter()->values()->all()
+                : null,
+            'checklists' => $checklists->isNotEmpty()
+                ? $checklists->map(fn (array $list) => self::compact([
+                    'title' => $list['title'] ?? null,
+                    'items' => collect($list['items'] ?? [])->pluck('text')->values()->all(),
+                ]))->values()->all()
+                : null,
+            'description' => RichText::toMarkdown($template->description_template),
+            'created_by' => $template->relationLoaded('creator') ? $template->creator?->name : null,
+        ]);
+    }
+
+    public static function boardTemplate(BoardTemplate $template): array
+    {
+        return self::compact([
+            'id' => $template->id,
+            'name' => $template->name,
+            'description' => $template->description,
+            'columns' => collect($template->template_data['columns'] ?? [])
+                ->map(fn (array $column) => self::compact([
+                    'name' => $column['name'] ?? null,
+                    'wip_limit' => $column['wip_limit'] ?? null,
+                    'is_done_column' => ! empty($column['is_done_column']) ? true : null,
+                ]))->values()->all(),
+            'created_by' => $template->relationLoaded('creator') ? $template->creator?->name : null,
+        ]);
+    }
+
+    public static function member(User $user, ?string $role): array
+    {
+        return self::compact([
+            'id' => $user->id,
+            'name' => $user->name,
+            'email' => $user->email,
+            'role' => $role,
+            'is_bot' => $user->is_bot ? true : null,
+        ]);
     }
 
     public static function date(?CarbonInterface $date): ?string

@@ -3,9 +3,11 @@
 namespace App\Http\Controllers;
 
 use App\Actions\Boards\CreateBoardFromTemplate;
+use App\Actions\Boards\CreateBoardTemplate;
+use App\Actions\Boards\CreateBoardTemplateFromBoard;
+use App\Actions\Boards\DeleteBoardTemplate;
 use App\Models\Board;
 use App\Models\BoardTemplate;
-use App\Models\Column;
 use App\Models\Team;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
@@ -37,52 +39,24 @@ class BoardTemplateController extends Controller
             'template_data.columns.*.is_done_column' => ['required', 'boolean'],
         ]);
 
-        $template = BoardTemplate::create([
-            'name' => $validated['name'],
-            'description' => $validated['description'] ?? null,
-            'created_by' => auth()->id(),
-            'template_data' => $validated['template_data'],
-        ]);
+        $template = CreateBoardTemplate::run($request->user(), $validated);
 
         return response()->json($template->load('creator:id,name'), 201);
     }
 
-    public function createFromBoard(Team $team, Board $board): RedirectResponse
+    public function createFromBoard(Request $request, Team $team, Board $board): RedirectResponse
     {
         $this->authorize('view', $board);
 
-        $columns = $board->columns()->orderBy('sort_order')->get();
-
-        $templateData = [
-            'columns' => $columns->map(fn (Column $col) => [
-                'name' => $col->name,
-                'color' => $col->color,
-                'wip_limit' => $col->wip_limit,
-                'is_done_column' => $col->is_done_column,
-            ])->toArray(),
-        ];
-
-        $name = $board->name.' Template';
-
         // Idempotent: a repeat submit (double-click, retry) with unchanged
         // columns reuses the existing template instead of duplicating it.
-        $alreadySaved = BoardTemplate::where('created_by', auth()->id())
-            ->where('name', $name)
-            ->get()
-            ->contains(fn (BoardTemplate $template) => $template->template_data == $templateData);
+        $template = CreateBoardTemplateFromBoard::run($board, $request->user());
 
-        if ($alreadySaved) {
-            return Redirect::back()->with('success', "This board is already saved as the \"{$name}\" template.");
+        if (! $template->wasRecentlyCreated) {
+            return Redirect::back()->with('success', "This board is already saved as the \"{$template->name}\" template.");
         }
 
-        BoardTemplate::create([
-            'name' => $name,
-            'description' => 'Created from board "'.$board->name.'"',
-            'created_by' => auth()->id(),
-            'template_data' => $templateData,
-        ]);
-
-        return Redirect::back()->with('success', "Saved as the \"{$name}\" board template.");
+        return Redirect::back()->with('success', "Saved as the \"{$template->name}\" board template.");
     }
 
     /**
@@ -117,7 +91,7 @@ class BoardTemplateController extends Controller
             403,
         );
 
-        $boardTemplate->delete();
+        DeleteBoardTemplate::run($boardTemplate);
 
         return response()->json(['message' => 'Template deleted']);
     }

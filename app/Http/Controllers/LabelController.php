@@ -2,6 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Teams\CreateLabel;
+use App\Actions\Teams\DeleteLabel;
+use App\Actions\Teams\UpdateLabel;
 use App\Http\Requests\StoreLabelRequest;
 use App\Models\Label;
 use App\Models\Team;
@@ -23,7 +26,7 @@ class LabelController extends Controller
     {
         $this->authorize('update', $team);
 
-        $label = $team->labels()->create($request->validated());
+        $label = CreateLabel::run($team, $request->validated());
 
         return Redirect::back()->with('success', "Label “{$label->name}” created.");
     }
@@ -38,7 +41,7 @@ class LabelController extends Controller
             'color' => ['sometimes', 'string', 'regex:/^#[0-9a-fA-F]{6}$/'],
         ]);
 
-        $label->update($validated);
+        $label = UpdateLabel::run($label, $validated);
 
         return Redirect::back()->with('success', "Label “{$label->name}” updated.");
     }
@@ -49,7 +52,7 @@ class LabelController extends Controller
         abort_unless($label->team_id === $team->id, 404);
 
         $name = $label->name;
-        $label->delete();
+        DeleteLabel::run($label);
 
         return Redirect::back()->with('success', "Label “{$name}” deleted.");
     }

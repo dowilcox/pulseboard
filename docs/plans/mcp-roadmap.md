@@ -30,6 +30,12 @@ This is the change that turns "bearer-token server" into a server any MCP client
 
 ## Phase 2: Tool coverage parity
 
+**Status: done.** The server has 63 tools: 16 read, 30 write and 17 manage. The manage tools extend `ManageTool`, whose `shouldRegister()` (supported by `laravel/mcp` 1.3) hides them from tokens without the `manage` ability, in both `tools/list` and `tools/call`. The tool tables are in [MCP server](../mcp-server.md#tools).
+
+Label management, setting a task's GitLab project, removing GitLab refs and Figma links, board templates and clearing notifications used to be written inline in the web and REST controllers. They were moved into Actions (`CreateLabel`, `UpdateLabel`, `DeleteLabel`, `SetTaskGitlabProject`, `RemoveTaskGitlabRef`, `UnlinkFigmaFile`, `CreateBoardTemplate`, `CreateBoardTemplateFromBoard`, `DeleteBoardTemplate`, `ClearNotifications`) that both controllers and the MCP tools call, with no change in behavior.
+
+**Deliberately left out of MCP:** deleting teams and boards, API token management, and CSV export.
+
 Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (scoped to the user's teams), calls an existing Action, and relies on the same policies as the web UI and REST API.
 
 **Reads**
@@ -44,12 +50,15 @@ Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (s
 - Watch / unwatch a task (idempotent)
 - Edit and delete comments
 - Create a task from a task template; save a task as a template
+- Create and delete task templates and board templates (including from a board)
+- Clear all notifications
 - GitLab: set project, create branch, create merge request, remove ref (useful for coding agents: "start work on #42")
 - Figma: add and remove links
 - Attachments: upload as base64 with a size cap, and delete. **No upload from URL**, so the server never fetches agent-supplied URLs (SSRF).
 
 **Manage tier** (new, `$ability = 'manage'`)
 
+- Team: update name and description
 - Boards: create, update, archive, create from template
 - Columns: create, update, reorder, delete (with target column for task migration)
 - Custom fields: create, update, reorder, delete

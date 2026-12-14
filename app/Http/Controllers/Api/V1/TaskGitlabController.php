@@ -4,6 +4,8 @@ namespace App\Http\Controllers\Api\V1;
 
 use App\Actions\Gitlab\CreateBranchFromTask;
 use App\Actions\Gitlab\CreateMergeRequestFromTask;
+use App\Actions\Gitlab\RemoveTaskGitlabRef;
+use App\Actions\Gitlab\SetTaskGitlabProject;
 use App\Exceptions\GitlabApiException;
 use App\Http\Controllers\Controller;
 use App\Models\Board;
@@ -36,16 +38,8 @@ class TaskGitlabController extends Controller
             'gitlab_project_id' => ['nullable', 'exists:gitlab_projects,id'],
         ]);
 
-        $projectId = $validated['gitlab_project_id'] ?? null;
-
-        if ($projectId) {
-            // The project must belong to the task's team (404 otherwise).
-            $taskTeam = $task->board->team;
-            $taskTeam->gitlabProjects()->where('gitlab_projects.id', $projectId)->firstOrFail();
-        }
-
-        $task->update(['gitlab_project_id' => $projectId]);
-        $task->load('gitlabProject.connection');
+        // The project must belong to the task's team (404 otherwise).
+        $task = SetTaskGitlabProject::run($task, $validated['gitlab_project_id'] ?? null);
 
         return response()->json([
             'data' => [
@@ -119,7 +113,7 @@ class TaskGitlabController extends Controller
     {
         $this->authorize('update', $task);
 
-        $ref->delete();
+        RemoveTaskGitlabRef::run($ref);
 
         return response()->json(null, 204);
     }

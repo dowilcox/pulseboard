@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Actions\Notifications\ClearNotifications;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -45,7 +46,7 @@ class NotificationController extends Controller
 
     public function clearAll(Request $request): JsonResponse
     {
-        $request->user()->notifications()->delete();
+        ClearNotifications::run($request->user());
 
         return response()->json(null, 204);
     }
