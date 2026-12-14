@@ -164,3 +164,4 @@ Keep these in sync:
 
 - [CLAUDE.md](../CLAUDE.md): architecture notes and commands.
 - [REST API](api.md), [Real-time](real-time.md), [Administration](administration.md).
+- [MUI upgrade](plans/mui-upgrade.md): planned MUI v6 → v9 upgrade (not started).
