@@ -2,18 +2,18 @@
 
 PulseBoard already ships an MCP server (since v0.7.0): 23 tools and one prompt at `/mcp`, authenticated with Sanctum bearer tokens. See [MCP server](../mcp-server.md). Agents still lean on the `pulseboard-api` skill, which drives the REST API directly, because the MCP server falls short in three ways. This document is the plan to close those gaps so the MCP server becomes the primary agent interface and the skill can be retired.
 
-|              |                                                                                 |
-| ------------ | ------------------------------------------------------------------------------- |
-| **Status**   | Phases 1 (OAuth sign-in) and 2 (tool coverage) done; phases 3 and 4 planned     |
-| **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                         |
-| **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work |
-| **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1) |
+|              |                                                                                             |
+| ------------ | ------------------------------------------------------------------------------------------- |
+| **Status**   | Phases 1 (OAuth sign-in), 2 (tool coverage) and 3 (protocol features) done; phase 4 planned |
+| **Surveyed** | 2026-12-14, against `laravel/mcp` 1.3.0                                                     |
+| **Effort**   | Phase 1 is the bulk of the risk; phases 2 and 3 are mostly mechanical tool work             |
+| **Risk**     | Passport and Sanctum coexisting on `User` and on the `/mcp` route (see Phase 1)             |
 
 ## Gaps
 
 1. **Auth.** _(Solved in Phase 1.)_ Bearer tokens only. That works in Claude Code (`--header`), but Claude.ai and Claude Desktop remote connectors authenticate with OAuth and cannot send a custom `Authorization` header, so the docs point people at the `mcp-remote` bridge.
 2. **Coverage.** The skill covers about 80 REST endpoints; the MCP server has 23 tools. The whole `manage` tier (teams, members, boards, columns, labels, custom fields) is missing, and so are many content operations.
-3. **Protocol features.** No resources, no structured tool output, and only one prompt.
+3. **Protocol features.** _(Solved in Phase 3.)_ No resources, no structured tool output, and only one prompt.
 
 ## Phase 1: OAuth 2.1
 
@@ -101,6 +101,22 @@ Every tool extends `PulseBoardTool`, resolves models through `ResolvesModels` (s
 - **Structured output:** `outputSchema()` + `Response::structured()` on the core read tools (`get_board`, `get_task`, `list_tasks`, `my_tasks`).
 - **Resources:** boards and tasks as readable resources, for example `pulseboard://{team}/{board}` and `pulseboard://{team}/{board}#{n}`.
 - **Prompts:** one or two more alongside `board_standup`, such as backlog triage or "what's due this week".
+
+### Outcome (2026-12-14)
+
+**Status: done.** Details for users are in [MCP server](../mcp-server.md#structured-output) (structured output, resources, prompts).
+
+- **Structured output** on nine read tools: `whoami`, `list_teams`, `list_boards`, `get_board`, `list_tasks`, `get_task`, `search_tasks`, `my_tasks`, `list_comments`. `PulseBoardTool::json()` returns `Response::structured()` whenever a tool declares an `outputSchema()`, so a tool with a schema can't answer without `structuredContent`. laravel/mcp 1.3 mirrors structured content into a text block, and the text is byte-for-byte the JSON these tools returned before. Schema fragments live in `App\Mcp\Support\OutputSchemas` next to the `Presenter` shapes. Presenter's "drop nulls" rule maps to optional properties, never `nullable`; `get_board`'s select options were the one place that sent `null` and now drop it too.
+- **Left without schemas:** `download_attachment` (returns image content for images, and a tool with an output schema must always return structured content), and `get_board_activity`, `list_notifications`, `get_team_stats`, `list_templates`, `list_attachments`, `get_task_integrations` (loosely shaped activity details and stats, rarely chained). Write and manage tools keep text.
+- **Resources:** templates `pulseboard://{team}/{board}` and `pulseboard://{team}/{board}/tasks/{number}` (a path segment, since a `#` fragment is never sent to the server), served as **Markdown**: they are attached as context for a model or person to read, and the structured JSON is already available from the tools. They reuse `GetBoard::present()` / `GetTask::present()` and the tools' `ResolvesModels` lookups, so access is identical. Failures are reported like laravel/mcp's own unknown-URI error (`-32602`, `Resource [uri] not found.`) through a small `resources/read` subclass, since a thrown exception would otherwise become an internal error. A custom `resources/list` adds the user's active boards; `completion/complete` fills in team, board and task number. User-written text is fenced so it can't add headings.
+- **Prompts:** `triage_backlog` (unassigned, unlabelled, stale tasks with next steps; changes nothing until the user approves specific suggestions) and `due_soon` (overdue and due in N days, via `my_tasks`). Both state today's date. All three prompts complete `board` and `team`.
+- **Tests:** `McpStructuredOutputTest` checks every structured tool's real output against the schema it publishes, with a strict checker that also fails on undeclared fields; `McpResourcesTest` (over HTTP) and `McpPromptsTest`. Also checked by hand against MySQL demo data with the MCP Inspector and the TypeScript SDK client, which validates `structuredContent` with Ajv: 139 calls, every demo task through `get_task`, no mismatches.
+
+**Follow-ups:**
+
+- laravel/mcp answers invalid-params errors with HTTP 400, so the TypeScript SDK reports a missing resource as a transport error (the JSON-RPC body is in the message) rather than a JSON-RPC error. This is library behavior and applies to unknown URIs too.
+- No `resources/subscribe` or `listChanged`: boards change constantly and the server is stateless. `BoardChanged` broadcasts could drive update notifications if a stateful transport is ever added.
+- Structured output for `get_board_activity` and `get_team_stats` if a client needs it; both would need looser schemas (`details` and velocity are free-form).
 
 ## Phase 4: Retire the skill and update docs
 
