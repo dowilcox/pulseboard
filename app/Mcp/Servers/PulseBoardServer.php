@@ -5,6 +5,8 @@ namespace App\Mcp\Servers;
 use App\Mcp\Methods\ListResources;
 use App\Mcp\Methods\ReadResource;
 use App\Mcp\Prompts\BoardStandup;
+use App\Mcp\Prompts\DueSoon;
+use App\Mcp\Prompts\TriageBacklog;
 use App\Mcp\Resources\BoardResource;
 use App\Mcp\Resources\TaskResource;
 use App\Mcp\Tools\AddComment;
@@ -206,6 +208,8 @@ class PulseBoardServer extends Server
 
     protected array $prompts = [
         BoardStandup::class,
+        TriageBacklog::class,
+        DueSoon::class,
     ];
 
     protected function boot(): void
