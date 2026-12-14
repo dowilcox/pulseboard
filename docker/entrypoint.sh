@@ -118,6 +118,29 @@ if ! app_key_is_set; then
     fi
 fi
 
+# ---- Passport keys (MCP OAuth sign-in) ---------------------------------------
+# Only when MCP_OAUTH_ENABLED is on and the keys aren't supplied as
+# PASSPORT_PRIVATE_KEY / PASSPORT_PUBLIC_KEY. They sign OAuth access tokens and
+# live in storage (a volume in production), so they survive image upgrades;
+# losing them only signs out connected MCP clients. Passport refuses keys that
+# other users can read, and the chmod above loosens them, so tighten them on
+# every start.
+mcp_oauth_enabled() {
+    case "${MCP_OAUTH_ENABLED:-}" in
+        true|1) return 0 ;;
+        "") grep -qE "^MCP_OAUTH_ENABLED=[\"']?(true|1)[\"']?[[:space:]]*(#.*)?$" /var/www/html/.env 2>/dev/null ;;
+        *) return 1 ;;
+    esac
+}
+
+if mcp_oauth_enabled && [ -z "${PASSPORT_PRIVATE_KEY:-}" ]; then
+    if [ ! -f /var/www/html/storage/oauth-private.key ] || [ ! -f /var/www/html/storage/oauth-public.key ]; then
+        echo "[entrypoint] Generating Passport keys for MCP OAuth sign-in..."
+        php artisan passport:keys --force
+    fi
+    chmod 600 /var/www/html/storage/oauth-private.key /var/www/html/storage/oauth-public.key
+fi
+
 # ---- Wait for database and run migrations -----------------------------------
 wait_for_db() {
     local max_attempts=30

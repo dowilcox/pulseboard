@@ -48,8 +48,8 @@ class UniqueSlug
         'templates',
         // routes/web/teams.php
         'teams',
-        // routes/ai.php (MCP server)
-        'mcp',
+        // routes/ai.php (MCP server, OAuth sign-in and its metadata)
+        'mcp', 'oauth', '.well-known',
         // framework endpoints
         'up', 'api', 'broadcasting', 'storage', 'sanctum',
     ];

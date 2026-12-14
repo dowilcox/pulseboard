@@ -16,7 +16,7 @@ use Symfony\Component\HttpKernel\Exception\HttpExceptionInterface;
 /**
  * Base class for PulseBoard MCP tools.
  *
- * - Resolves the Sanctum-authenticated user and enforces the token ability
+ * - Resolves the token-authenticated user (Sanctum or OAuth) and enforces the token ability
  *   the tool needs ($ability), mirroring routes/api.php: reads need no extra
  *   ability, content mutations need "write".
  * - Converts expected failures (ToolException, policy denials, missing
@@ -42,7 +42,7 @@ abstract class PulseBoardTool extends Tool
         $user = $request->user();
 
         if (! $user instanceof User) {
-            return Response::error('Unauthenticated. Connect with a PulseBoard API token (Authorization: Bearer <token>).');
+            return Response::error('Unauthenticated. Connect with a PulseBoard API token (Authorization: Bearer <token>) or sign in with OAuth.');
         }
 
         // Agents often send task numbers as JSON numbers; identifiers are
@@ -72,12 +72,19 @@ abstract class PulseBoardTool extends Tool
 
     abstract protected function run(Request $request, User $user): Response;
 
+    /**
+     * Works for both token types: Sanctum personal access tokens carry
+     * abilities, OAuth (Passport) tokens carry scopes with the same names
+     * (see App\Mcp\Support\OAuthAccess), and $user->tokenCan() checks
+     * whichever token authenticated the request.
+     */
     protected function ensureTokenAbility(User $user, string $ability): void
     {
         if ($user->currentAccessToken() === null || ! $user->tokenCan($ability)) {
             throw new ToolException(
                 "Permission denied: this tool changes data and requires an API token with the \"{$ability}\" ability, "
-                .'which the current token does not have. Ask the user for a token with write access (Profile → API tokens).'
+                .'which the current token does not have. Ask the user for a token with that access (Profile → API tokens), '
+                ."or, if they connected with OAuth, to reconnect and choose \"{$ability}\" access on the consent screen."
             );
         }
     }

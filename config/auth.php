@@ -33,13 +33,23 @@ return [
     | users are actually retrieved out of your database or other storage
     | system used by the application. Typically, Eloquent is utilized.
     |
-    | Supported: "session"
+    | Supported: "session", "passport" (Laravel Passport)
+    |
+    | "passport" validates OAuth 2.1 access tokens issued to MCP clients
+    | (Claude.ai, Claude Desktop, ...) when MCP_OAUTH_ENABLED is on. It is
+    | only used on the /mcp route, next to Sanctum (see routes/ai.php); the
+    | REST API stays Sanctum-only.
     |
     */
 
     'guards' => [
         'web' => [
             'driver' => 'session',
+            'provider' => 'users',
+        ],
+
+        'passport' => [
+            'driver' => 'passport',
             'provider' => 'users',
         ],
     ],

@@ -14,3 +14,5 @@ Schedule::command('tasks:send-overdue-reminders')->dailyAt('09:00');
 Schedule::command('gitlab:sync-refs')->everyFifteenMinutes();
 Schedule::command('tasks:process-recurring')->daily()->withoutOverlapping();
 Schedule::command('notifications:send-emails')->everyFiveMinutes();
+// MCP OAuth sign-in: drop revoked and expired OAuth tokens and codes (kept 7 days).
+Schedule::command('passport:purge')->daily();

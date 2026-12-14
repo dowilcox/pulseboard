@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Mcp\Support\OAuthAccess;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -42,15 +43,21 @@ class ProfileTokenController extends Controller
         $validated = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'abilities' => ['sometimes', 'array'],
-            'abilities.*' => [Rule::in(['read', 'write'])],
+            'abilities.*' => [Rule::in(['read', 'write', 'manage'])],
         ]);
 
-        // Every token can read; write is opt-in on top of it.
-        $abilities = in_array('write', $validated['abilities'] ?? [], true)
-            ? ['read', 'write']
-            : ['read'];
+        // Every token can read. Each level includes the ones below it, the
+        // same levels the MCP OAuth consent screen offers (OAuthAccess):
+        // write adds content changes, manage adds structural changes (boards,
+        // columns, custom fields, labels, members). Team roles still apply.
+        $requested = $validated['abilities'] ?? [];
+        $level = match (true) {
+            in_array('manage', $requested, true) => 'manage',
+            in_array('write', $requested, true) => 'write',
+            default => 'read',
+        };
 
-        $token = $request->user()->createToken($validated['name'], $abilities);
+        $token = $request->user()->createToken($validated['name'], OAuthAccess::LEVELS[$level]);
 
         return Redirect::back()
             ->with('success', 'API token created. Copy it now — it won\'t be shown again.')
