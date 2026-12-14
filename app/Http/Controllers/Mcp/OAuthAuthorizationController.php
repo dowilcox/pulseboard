@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Mcp;
 use App\Mcp\Support\OAuthAccess;
 use Illuminate\Contracts\Auth\Authenticatable;
 use Illuminate\Contracts\Support\Responsable;
+use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Laravel\Passport\Client;
 use Laravel\Passport\Http\Controllers\AuthorizationController;
@@ -36,7 +37,7 @@ class OAuthAuthorizationController extends AuthorizationController
     /**
      * Passport's authorization view (registered in McpOAuthServiceProvider).
      *
-     * @param  array{client: Client, user: Authenticatable, scopes: Scope[], request: \Illuminate\Http\Request, authToken: string}  $parameters
+     * @param  array{client: Client, user: Authenticatable, scopes: Scope[], request: Request, authToken: string}  $parameters
      */
     public static function consentPage(array $parameters): Responsable
     {
